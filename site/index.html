@@ -3,58 +3,181 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Récit de données — SAÉ 3.03</title>
-  <meta name="description" content="Récit de données interactif : thèses confirmées, réfutées ou nuancées, données à l'appui.">
+  <title>Logement et bus à Limoges : récit de données · SAÉ 3.03</title>
+  <meta name="description" content="Récit de données interactif sur Limoges : chaque thèse est confirmée, réfutée ou nuancée, données à l'appui.">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/graphiques.css">
 </head>
 <body>
-  <a class="skip" href="#contenu">Aller au contenu</a>
-  <header>
-    <h1>Récit de données</h1>
-    <p>SAÉ 3.DWeb-DI.03 · BUT2 MMI DWDI · 2026-2027</p>
-    <nav aria-label="Thèses">
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="entete__interieur">
+      <p class="surtitre">Récit de données · Mobilités et territoire</p>
+      <h1>Logement et bus à Limoges, à l'épreuve des données</h1>
+      <p class="chapo">Des affirmations sur Limoges, confrontées une à une aux données publiques. Chacune finit confirmée, réfutée ou nuancée.</p>
+      <p class="credits">SAÉ 3.DWeb-DI.03 · BUT2 MMI DWDI · 2026-2027 · Omar et Magueye Ngom</p>
+    </div>
+    <nav class="sommaire" aria-label="Sommaire">
       <ul>
-        <li><a href="#these-1">Thèse 1</a></li>
-        <li><a href="#these-2">Thèse 2</a></li>
-        <li><a href="#these-3">Thèse 3</a></li>
-        <li><a href="#these-5">Thèse 5</a></li>
+        <li><a href="#these-1">Thèse 1 · Prix des logements</a></li>
         <li><a href="#iagraphie">IAgraphie</a></li>
       </ul>
     </nav>
   </header>
+
   <main id="contenu">
-    <section id="these-1" aria-labelledby="t1">
-      <h2 id="t1">Thèse 1</h2>
-      <p>Question, sources, preuves visualisées, objections et limites, verdict.</p>
-    </section>
-    <section id="these-2" aria-labelledby="t2">
-      <h2 id="t2">Thèse 2</h2>
-      <p>À rédiger.</p>
-    </section>
-    <section id="these-3" aria-labelledby="t3">
-      <h2 id="t3">Thèse 3</h2>
-      <p>À rédiger.</p>
-    </section>
-    <section id="these-5" aria-labelledby="t5">
-      <h2 id="t5">Thèse 5</h2>
-      <p>À rédiger.</p>
-    </section>
-    <section id="iagraphie" aria-labelledby="ia">
+    <article id="these-1" class="these" aria-labelledby="t1-titre">
+      <header class="these__entete">
+        <p class="these__numero">Thèse 1</p>
+        <h2 id="t1-titre">« Les prix des logements baissent à Limoges. »</h2>
+      </header>
+
+      <section aria-labelledby="t1-question">
+        <h3 id="t1-question">La question</h3>
+        <p>Les logements se vendent-ils moins cher à Limoges ? On suit toutes les ventes de la commune de juillet 2015 à juin 2026, avec le prix médian au m² : le prix du logement du milieu, que quelques ventes extrêmes ne font pas bouger.</p>
+        <p>Maisons et appartements sont suivis à part, parce qu'une maison se vend 22&nbsp;% plus cher au m². Les prix sont corrigés de l'inflation (+22&nbsp;% en 11 ans) et donnés en euros de juin 2026.</p>
+      </section>
+
+      <section aria-labelledby="t1-sources">
+        <h3 id="t1-sources">Les sources</h3>
+        <ul>
+          <li><strong>DVF</strong> (DGFiP, Etalab) : toutes les ventes passées chez le notaire, avec le prix et la surface. Les années 2015 à 2021 viennent d'anciennes livraisons gardées par l'Internet Archive.</li>
+          <li><strong>Indice des prix à la consommation</strong> (INSEE) : un indice par mois, pour corriger l'inflation.</li>
+        </ul>
+        <p>On garde 20&nbsp;864 ventes d'un seul logement. Les ventes sur plan, avec un commerce ou de plusieurs logements sont écartées.</p>
+        <details class="depliant">
+          <summary>Détail du nettoyage (2021 à 2026)</summary>
+          <div class="tableau-defilant">
+            <table>
+              <caption>13&nbsp;455 actes, 9&nbsp;575 ventes gardées</caption>
+              <thead>
+                <tr><th scope="col">Actes écartés</th><th scope="col">Nombre</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Ventes sur plan, échanges, enchères, terrains à bâtir, expropriations</td><td class="nombre">675</td></tr>
+                <tr><td>Avec un local commercial ou industriel</td><td class="nombre">1&nbsp;184</td></tr>
+                <tr><td>Sans maison ni appartement</td><td class="nombre">1&nbsp;239</td></tr>
+                <tr><td>Avec plusieurs logements</td><td class="nombre">780</td></tr>
+                <tr><td>Sans prix ou sans surface</td><td class="nombre">2</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Même nettoyage de 2015 à 2021 : 11&nbsp;289 ventes.</p>
+        </details>
+        <p class="renvoi">Détails : <a href="https://github.com/omarhadjzekri/sae3.03-dataviz/blob/main/SOURCES.md">fiches sources</a> · <a href="https://github.com/omarhadjzekri/sae3.03-dataviz/blob/main/decisions/these-1.md">journal de la thèse 1</a></p>
+      </section>
+
+      <section aria-labelledby="t1-preuve">
+        <h3 id="t1-preuve">Onze ans de prix en quatre étapes</h3>
+
+        <figure class="graphique" id="t1-figure">
+          <div class="recit" id="t1-recit">
+            <nav class="recit__nav" aria-label="Étapes du récit">
+              <button type="button" data-aller="1">1. 2016-2019</button>
+              <button type="button" data-aller="2">2. 2020-2022</button>
+              <button type="button" data-aller="3">3. Depuis 2022</button>
+              <button type="button" data-aller="4">4. La dernière année</button>
+              <button type="button" data-recit="libre" class="bouton-discret">Explorer seul</button>
+            </nav>
+            <div class="recit__etapes" aria-live="polite">
+              <section class="recit__etape" data-debut="2016-06" data-fin="2019-12" data-reference="2016-06" data-curseur="2019-12" aria-labelledby="t1-e1">
+                <h4 id="t1-e1">Quatre ans de calme</h4>
+                <p>De 2016 à 2019, les prix bougent à peine : autour de 1&nbsp;900&nbsp;€/m² pour une maison, entre 1&nbsp;380 et 1&nbsp;480&nbsp;€/m² pour un appartement.</p>
+              </section>
+              <section class="recit__etape" data-debut="2019-12" data-fin="2022-11" data-reference="2019-12" data-curseur="2022-11" aria-labelledby="t1-e2">
+                <h4 id="t1-e2">La flambée</h4>
+                <p>Puis tout monte. Entre fin 2019 et fin 2022, une maison prend 21&nbsp;% et un appartement 23&nbsp;%.</p>
+              </section>
+              <section class="recit__etape" data-debut="2022-07" data-fin="2026-06" data-reference="pic" data-curseur="2026-06" aria-labelledby="t1-e3">
+                <h4 id="t1-e3">La chute</h4>
+                <p>Depuis leur sommet de 2022, les maisons ont perdu 22&nbsp;% et les appartements 18&nbsp;%. Les bandes ne se touchent plus : la baisse ne vient pas du hasard des ventes. Les prix sont revenus au niveau de 2016.</p>
+              </section>
+              <section class="recit__etape" data-debut="2025-06" data-fin="2026-06" data-reference="2025-06" data-curseur="2026-06" aria-labelledby="t1-e4">
+                <h4 id="t1-e4">Et cette année ?</h4>
+                <p>Les maisons baissent encore de 5&nbsp;% en un an. Les appartements, eux, ne perdent que 2&nbsp;%, dans la marge d'incertitude : leur prix ne bouge plus depuis fin 2024.</p>
+              </section>
+            </div>
+            <p class="recit__suite">
+              <button type="button" data-recit="precedent">← Étape précédente</button>
+              <button type="button" data-recit="suivant">Étape suivante →</button>
+            </p>
+          </div>
+
+          <fieldset class="bascule">
+            <legend>Logements affichés</legend>
+            <label><input type="radio" name="t1-type" value="les-deux" checked> Les deux</label>
+            <label><input type="radio" name="t1-type" value="Maison"> Maisons</label>
+            <label><input type="radio" name="t1-type" value="Appartement"> Appartements</label>
+          </fieldset>
+
+          <p class="graphique__unite" id="t1-unite">Prix médian au m² sur 12 mois, en euros de juin 2026</p>
+          <div class="graphique__zone" id="t1-courbe">
+            <p class="graphique__attente">Chargement de la courbe…</p>
+          </div>
+          <p class="graphique__lecture" id="t1-lecture" aria-live="polite">Survolez la courbe ou utilisez les flèches du clavier. Un clic (ou Entrée) fixe un mois de référence.</p>
+
+          <figcaption>
+            <span class="source">Sources : DGFiP / Etalab, DVF ; INSEE, indice des prix à la consommation, base 2025. Calculs de l'équipe.</span>
+            Ventes d'un seul logement à Limoges, juillet 2015 à juin 2026. Chaque point résume les 12 mois précédents. Bande : marge d'incertitude à 95&nbsp;%. Axe à partir de 0. Pointillé : changement de livraison DVF en juillet 2021.
+          </figcaption>
+        </figure>
+
+        <details class="depliant">
+          <summary>Toutes les valeurs (tableau)</summary>
+          <div class="tableau-defilant" id="t1-tableau">
+            <p>Le tableau s'affiche une fois les données chargées.</p>
+          </div>
+        </details>
+      </section>
+
+      <section aria-labelledby="t1-limites">
+        <h3 id="t1-limites">Objections et limites</h3>
+        <dl class="objections">
+          <div>
+            <dt>Et si c'était le hasard ?</dt>
+            <dd>La bande montre de combien la médiane bougerait avec d'autres ventes tirées au hasard (1&nbsp;000 tirages). Quand deux bandes ne se touchent pas, l'écart ne s'explique pas par le hasard.</dd>
+          </div>
+          <div>
+            <dt>Et si la période arrangeait la thèse ?</dt>
+            <dd>La courbe prend les 11 ans disponibles, hausse comprise. Aucune livraison plus ancienne n'a été conservée.</dd>
+          </div>
+          <div>
+            <dt>Et avec la moyenne ?</dt>
+            <dd>Même tendance depuis le sommet : −21,5&nbsp;% pour les maisons, −17,3&nbsp;% pour les appartements.</dd>
+          </div>
+        </dl>
+        <p>Le DVF ne dit rien de l'état du bien, de son étage ni de son étiquette énergie, et on ne compte que les ventes ordinaires d'un seul logement. Les fichiers de 2015 à 2021 sont des copies de l'Internet Archive ; là où ils recoupent une autre livraison, les chiffres sont identiques.</p>
+      </section>
+
+      <section class="verdict" aria-labelledby="t1-verdict">
+        <h3 id="t1-verdict">Verdict : <span class="etiquette etiquette--nuancee">nuancée</span></h3>
+        <p class="verdict__conclusion">Les prix ont nettement baissé depuis 2022, au point de revenir au niveau de 2016. Mais aujourd'hui, seules les maisons baissent encore : les appartements ne bougent plus depuis fin 2024.</p>
+      </section>
+    </article>
+
+    <section id="iagraphie" class="iagraphie" aria-labelledby="ia">
       <h2 id="ia">IAgraphie</h2>
-      <table>
-        <caption>Usages de l'IA dans le projet</caption>
-        <thead>
-          <tr><th scope="col">Outil (modèle, version)</th><th scope="col">Nature de l'apport</th><th scope="col">Prompt principal</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>À compléter</td><td>À compléter</td><td>À compléter</td></tr>
-        </tbody>
-      </table>
+      <div class="tableau-defilant">
+        <table>
+          <caption>Usages de l'IA dans le projet</caption>
+          <thead>
+            <tr><th scope="col">Outil (modèle, version)</th><th scope="col">Nature de l'apport</th><th scope="col">Prompt principal</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>À compléter</td><td>À compléter</td><td>À compléter</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
   </main>
-  <footer>
-    <p>Sources et unités indiquées sous chaque graphique.</p>
+
+  <footer class="pied">
+    <p>Données : DGFiP, Demandes de valeurs foncières géolocalisées, Etalab, octobre 2026 ; INSEE, indice des prix à la consommation, base 2025. Licence Ouverte 2.0.</p>
+    <p>Graphiques réalisés avec <a href="https://d3js.org">D3.js</a> · <a href="https://github.com/omarhadjzekri/sae3.03-dataviz">dépôt du projet</a></p>
   </footer>
-  <script src="js/main.js" defer></script>
+
+  <script src="js/vendor/d3.min.js" defer></script>
+  <script src="js/main.js" type="module"></script>
 </body>
 </html>
