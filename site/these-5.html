@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thèse 5 · Bus et vacances scolaires à Limoges · SAÉ 3.03</title>
+  <meta name="description" content="Récit de données interactif sur Limoges : l'offre de bus baisse-t-elle fortement pendant les vacances scolaires ?">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/graphiques.css">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="entete__interieur">
+      <p class="surtitre">Récit de données · Limoges</p>
+      <h1>Logement et bus à Limoges, à l'épreuve des données</h1>
+      <p class="chapo">On vérifie des idées reçues sur Limoges avec les données publiques. Verdict pour chacune : confirmée, réfutée ou nuancée.</p>
+    </div>
+  </header>
+
+  <nav class="sommaire" aria-label="Navigation">
+    <ul>
+      <li><a href="index.html">Thèse 1 · Prix des logements</a></li>
+      <li><a href="these-5.html" aria-current="page">Thèse 5 · Bus et vacances scolaires</a></li>
+      <li><a href="#iagraphie">IAgraphie</a></li>
+    </ul>
+  </nav>
+
+  <main id="contenu">
+    <article id="these-5" class="these" aria-labelledby="t5-titre">
+      <header class="these__entete">
+        <p class="these__numero">Thèse 5</p>
+        <h2 id="t5-titre">« L'offre de bus à Limoges baisse fortement pendant les vacances scolaires. »</h2>
+      </header>
+
+      <section aria-labelledby="t5-question">
+        <h3 id="t5-question">La question</h3>
+        <p>Le réseau TCL fait-il circuler beaucoup moins de bus pendant les vacances scolaires&nbsp;? On compte les passages de bus prévus chaque jour aux arrêts situés dans la commune de Limoges, du 1<sup>er</sup>&nbsp;septembre 2025 au 31&nbsp;août 2026 (l'année scolaire complète après la restructuration de septembre 2025). On compare uniquement les jours de semaine ordinaires, du lundi au vendredi, entre la période scolaire (174&nbsp;jours) et les 5&nbsp;grandes vacances (76&nbsp;jours). Les week-ends, les jours fériés et deux jours isolés (pont de l'Ascension du 15&nbsp;mai et pré-rentrée du 31&nbsp;août) sont écartés de la comparaison.</p>
+      </section>
+
+      <section aria-labelledby="t5-sources">
+        <h3 id="t5-sources">Les sources</h3>
+        <ul>
+          <li><strong>Horaires GTFS du réseau TCL</strong> (Limoges Métropole) : 13&nbsp;versions archivées couvrant toute l'année 2025-2026.</li>
+          <li><strong>Calendrier scolaire</strong> (Ministère de l'Éducation nationale) : dates officielles de la zone A (académie de Limoges).</li>
+          <li><strong>Contour de la commune de Limoges</strong> (IGN, Admin-Express) : pour ne garder que les arrêts situés dans Limoges (code 87085).</li>
+          <li><strong>Rapports d'exploitation</strong> (STCLM) : pour situer la restructuration de septembre 2025 et les évolutions du réseau.</li>
+        </ul>
+        <p class="renvoi">Détails : <a href="https://github.com/omarhadjzekri/sae3.03-dataviz/blob/main/SOURCES.md">fiches sources</a> · <a href="https://github.com/omarhadjzekri/sae3.03-dataviz/blob/main/decisions/these-5.md">journal de la thèse 5</a></p>
+      </section>
+
+      <section aria-labelledby="t5-preuve">
+        <h3 id="t5-preuve">La preuve</h3>
+
+        <figure class="graphique" id="t5-figure">
+          <div class="graphique__controles">
+            <button type="button" class="bouton-filtre" id="t5-toggle-exclus" aria-pressed="false">Afficher les week-ends et jours fériés</button>
+          </div>
+
+          <p class="graphique__unite" id="t5-unite-courbe">Passages de bus prévus par jour dans Limoges (septembre 2025 – août 2026)</p>
+          <div class="graphique__zone" id="t5-courbe">
+            <p class="graphique__attente">Chargement de la courbe…</p>
+          </div>
+          <p class="graphique__aide">Survolez la courbe ou utilisez les flèches. Les bandes jaunes marquent les 5 vacances scolaires.</p>
+          <p class="visuellement-cache" id="t5-lecture" aria-live="polite"></p>
+
+          <p class="graphique__sous-titre" id="t5-unite-barres">Moyenne par jour de semaine ordinaire, selon la période</p>
+          <div class="graphique__zone graphique__zone--barres" id="t5-barres">
+            <p class="graphique__attente">Chargement des barres…</p>
+          </div>
+          <p class="visuellement-cache" id="t5-lecture-barres" aria-live="polite"></p>
+
+          <figcaption id="t5-description">
+            <span class="source">Sources : GTFS TCL (transport.data.gouv.fr) ; calendrier scolaire zone A ; contour IGN de Limoges (87085). Calculs de l'équipe.</span>
+            Passages prévus aux arrêts situés dans la commune de Limoges, du 1<sup>er</sup>&nbsp;septembre 2025 au 31&nbsp;août 2026. Par défaut, les 115&nbsp;jours exclus (104&nbsp;week-ends, 9&nbsp;jours fériés, 15&nbsp;mai et 31&nbsp;août) sont masqués sur la courbe et écartés des moyennes. Axes à partir de 0.
+          </figcaption>
+        </figure>
+
+        <details class="depliant">
+          <summary>Voir les valeurs en tableau</summary>
+          <div class="tableau-defilant" id="t5-tableau">
+            <p>Le tableau s'affiche une fois les données chargées.</p>
+          </div>
+        </details>
+      </section>
+
+      <section aria-labelledby="t5-limites">
+        <h3 id="t5-limites">Objections et limites</h3>
+        <dl class="objections">
+          <div>
+            <dt>Et les week-ends ou jours fériés&nbsp;?</dt>
+            <dd>Ils ont des horaires réduits toute l'année : les exclure des moyennes évite de gonfler la baisse, et le bouton permet de les voir.</dd>
+          </div>
+          <div>
+            <dt>Et les communes voisines&nbsp;?</dt>
+            <dd>Seuls les arrêts situés dans Limoges (87085) sont comptés, pas ceux du reste de l'agglomération.</dd>
+          </div>
+          <div>
+            <dt>Et la fréquentation réelle&nbsp;?</dt>
+            <dd>Le GTFS mesure l'offre prévue, pas les bus supprimés le jour même ni le nombre de voyageurs (non publié par période).</dd>
+          </div>
+        </dl>
+        <p>Le réseau évolue peu sur l'année étudiée : fin des lignes 14, 21 et 22 en octobre 2025, ajout de la ligne AERO en mars 2026. Deux jours isolés où calendrier scolaire et horaires TCL divergent ou ne forment pas de vacances (pont du 15&nbsp;mai et pré-rentrée du 31&nbsp;août) sont écartés des moyennes.</p>
+      </section>
+
+      <section class="verdict" aria-labelledby="t5-verdict">
+        <h3 id="t5-verdict">Verdict <span class="tampon">Nuancée</span></h3>
+        <p class="verdict__conclusion">L'offre de bus baisse bien pendant toutes les vacances scolaires, mais dans deux proportions très différentes : autour de −16&nbsp;% aux petites vacances, contre −29&nbsp;% en été.</p>
+      </section>
+    </article>
+
+    <section id="iagraphie" class="iagraphie" aria-labelledby="ia">
+      <h2 id="ia">IAgraphie</h2>
+      <p>Ce projet suit la charte de bon usage de l'IA de l'Université de Limoges (Règlement général des études 2026-2027, annexe 7, section 3). L'équipe prend les décisions : sources, nettoyage des données, choix du graphique, verdict. Chacune est écrite dans le journal de décisions (dossier <code>decisions/</code> du dépôt) avant d'être appliquée. L'IA a servi à exécuter ces décisions, ce que résume le tableau.</p>
+      <p>Degré d'intervention de l'IA : <span class="picto">NIA</span> sans IA, <span class="picto">AIA</span> aidé par l'IA, <span class="picto">GIA</span> généré par l'IA puis relu par l'équipe.</p>
+      <div class="tableau-defilant">
+        <table>
+          <caption>Usages de l'IA pour la thèse 5</caption>
+          <thead>
+            <tr><th scope="col">Partie</th><th scope="col">Outil (modèle, version)</th><th scope="col">Nature de l'apport</th><th scope="col">Prompt principal</th><th scope="col">Degré</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Décisions</th>
+              <td>Aucun</td>
+              <td>Cadrage, sources, périmètre communal, exclusions, choix des graphiques, pronostic et verdict, décidés par l'équipe</td>
+              <td>Sans objet</td>
+              <td><span class="picto">NIA</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Scripts de préparation</th>
+              <td>Claude Code (Claude Opus 5.5)</td>
+              <td>Script Python de <code>scripts/these-5/</code> : filtrage des arrêts dans Limoges (S6) et comptage des passages par jour sur les 13 archives GTFS</td>
+              <td>« Compte les passages prévus chaque jour aux arrêts situés dans Limoges selon T5-006 » (résumé)</td>
+              <td><span class="picto">GIA</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Courbe, barres et page web</th>
+              <td>Antigravity (Gemini 4 Hydrogen)</td>
+              <td>Code D3.js de la courbe quotidienne, des barres par période, du tableau des moyennes, page <code>these-5.html</code> et mise à jour des journaux</td>
+              <td>« Fais exactement comme pour la thèse 1 mais pour la thèse 5, en 2 pages différentes » (résumé)</td>
+              <td><span class="picto">GIA</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Citation</h3>
+      <p class="citation">Anthropic. (2026). <cite>Claude Code</cite> (Claude Opus 5.5) [Modèle de langage]. https://claude.com/claude-code</p>
+      <p class="citation">Google. (2026). <cite>Antigravity</cite> (Gemini 4 Hydrogen) [Modèle de langage].</p>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <p>SAÉ 3.DWeb-DI.03 · BUT2 MMI · Omar et Magueye Ngom</p>
+    <p>Données sous Licence Ouverte 2.0 · Graphique avec <a href="https://d3js.org">D3.js</a> · <a href="https://github.com/omarhadjzekri/sae3.03-dataviz">dépôt du projet</a></p>
+  </footer>
+
+  <script src="js/vendor/d3.min.js" defer></script>
+  <script src="js/main.js" type="module"></script>
+</body>
+</html>
