@@ -32,6 +32,16 @@ python scripts/these-1/04_telecharger_inflation.py
 python scripts/these-1/05_courbe_mensuelle.py
 ```
 
+## Thèse 5
+
+| Script | Ce qu'il fait | Durée |
+|---|---|---|
+| `these-5/01_passages_quotidiens.py` | Compte les passages de bus prévus chaque jour aux arrêts situés dans Limoges (S2 + S3 + S6) du 01/09/2025 au 31/08/2026 et classe les jours : écrit `data/processed/these-5-passages-quotidiens.csv` | quelques secondes |
+
+```
+python scripts/these-5/01_passages_quotidiens.py
+```
+
 ## Thèses 2, 3 et 5
 
 | Script | Source | Ce qu'il écrit dans `data/raw/` | Durée |

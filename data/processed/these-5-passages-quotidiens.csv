@@ -1,0 +1,366 @@
+date,categorie,periode,passages_limoges,courses_reseau,version_gtfs
+2025-09-01,periode_scolaire,Période scolaire,43635,2109,2025-08-27
+2025-09-02,periode_scolaire,Période scolaire,43635,2109,2025-08-27
+2025-09-03,periode_scolaire,Période scolaire,43655,2114,2025-08-27
+2025-09-04,periode_scolaire,Période scolaire,43635,2109,2025-08-27
+2025-09-05,periode_scolaire,Période scolaire,43616,2108,2025-08-27
+2025-09-06,jour_exclu,Week-end,31185,1490,2025-08-27
+2025-09-07,jour_exclu,Week-end,8206,265,2025-08-27
+2025-09-08,periode_scolaire,Période scolaire,43635,2109,2025-08-27
+2025-09-09,periode_scolaire,Période scolaire,43635,2109,2025-08-27
+2025-09-10,periode_scolaire,Période scolaire,43655,2114,2025-08-27
+2025-09-11,periode_scolaire,Période scolaire,43635,2109,2025-08-27
+2025-09-12,periode_scolaire,Période scolaire,43616,2108,2025-08-27
+2025-09-13,jour_exclu,Week-end,31185,1490,2025-08-27
+2025-09-14,jour_exclu,Week-end,8206,265,2025-08-27
+2025-09-15,periode_scolaire,Période scolaire,43635,2109,2025-08-27
+2025-09-16,periode_scolaire,Période scolaire,43635,2109,2025-08-27
+2025-09-17,periode_scolaire,Période scolaire,43655,2114,2025-08-27
+2025-09-18,periode_scolaire,Période scolaire,43635,2109,2025-08-27
+2025-09-19,periode_scolaire,Période scolaire,43616,2108,2025-08-27
+2025-09-20,jour_exclu,Week-end,31185,1490,2025-08-27
+2025-09-21,jour_exclu,Week-end,8206,265,2025-08-27
+2025-09-22,periode_scolaire,Période scolaire,43635,2109,2025-08-27
+2025-09-23,periode_scolaire,Période scolaire,43635,2109,2025-08-27
+2025-09-24,periode_scolaire,Période scolaire,43655,2114,2025-08-27
+2025-09-25,periode_scolaire,Période scolaire,43635,2109,2025-08-27
+2025-09-26,periode_scolaire,Période scolaire,43616,2108,2025-08-27
+2025-09-27,jour_exclu,Week-end,31185,1490,2025-08-27
+2025-09-28,jour_exclu,Week-end,8206,265,2025-08-27
+2025-09-29,periode_scolaire,Période scolaire,43635,2109,2025-08-27
+2025-09-30,periode_scolaire,Période scolaire,43635,2109,2025-08-27
+2025-10-01,periode_scolaire,Période scolaire,43655,2114,2025-08-27
+2025-10-02,periode_scolaire,Période scolaire,43635,2109,2025-08-27
+2025-10-03,periode_scolaire,Période scolaire,43616,2108,2025-08-27
+2025-10-04,jour_exclu,Week-end,31185,1490,2025-08-27
+2025-10-05,jour_exclu,Week-end,8206,265,2025-08-27
+2025-10-06,periode_scolaire,Période scolaire,43635,2109,2025-08-27
+2025-10-07,periode_scolaire,Période scolaire,43635,2109,2025-08-27
+2025-10-08,periode_scolaire,Période scolaire,43655,2114,2025-08-27
+2025-10-09,periode_scolaire,Période scolaire,43635,2109,2025-08-27
+2025-10-10,periode_scolaire,Période scolaire,43616,2108,2025-08-27
+2025-10-11,jour_exclu,Week-end,31185,1490,2025-10-10
+2025-10-12,jour_exclu,Week-end,8206,265,2025-10-10
+2025-10-13,periode_scolaire,Période scolaire,43635,2109,2025-10-10
+2025-10-14,periode_scolaire,Période scolaire,43635,2109,2025-10-10
+2025-10-15,periode_scolaire,Période scolaire,43655,2114,2025-10-10
+2025-10-16,periode_scolaire,Période scolaire,43635,2109,2025-10-10
+2025-10-17,periode_scolaire,Période scolaire,43616,2108,2025-10-10
+2025-10-18,jour_exclu,Week-end,31185,1490,2025-10-10
+2025-10-19,jour_exclu,Week-end,8206,265,2025-10-10
+2025-10-20,grande_vacance,Toussaint,36302,1741,2025-10-10
+2025-10-21,grande_vacance,Toussaint,36302,1741,2025-10-10
+2025-10-22,grande_vacance,Toussaint,36302,1741,2025-10-10
+2025-10-23,grande_vacance,Toussaint,36302,1741,2025-10-10
+2025-10-24,grande_vacance,Toussaint,36302,1741,2025-10-10
+2025-10-25,jour_exclu,Week-end,31185,1490,2025-10-10
+2025-10-26,jour_exclu,Week-end,8206,265,2025-10-10
+2025-10-27,grande_vacance,Toussaint,36302,1741,2025-10-10
+2025-10-28,grande_vacance,Toussaint,36302,1741,2025-10-10
+2025-10-29,grande_vacance,Toussaint,36302,1741,2025-10-10
+2025-10-30,grande_vacance,Toussaint,36302,1741,2025-10-10
+2025-10-31,grande_vacance,Toussaint,36302,1741,2025-10-10
+2025-11-01,jour_exclu,Week-end,8206,265,2025-10-10
+2025-11-02,jour_exclu,Week-end,8206,265,2025-10-10
+2025-11-03,periode_scolaire,Période scolaire,43768,2120,2025-10-10
+2025-11-04,periode_scolaire,Période scolaire,43768,2120,2025-10-10
+2025-11-05,periode_scolaire,Période scolaire,43788,2125,2025-10-10
+2025-11-06,periode_scolaire,Période scolaire,43768,2120,2025-10-10
+2025-11-07,periode_scolaire,Période scolaire,43749,2119,2025-10-10
+2025-11-08,jour_exclu,Week-end,31314,1501,2025-10-10
+2025-11-09,jour_exclu,Week-end,8206,265,2025-10-10
+2025-11-10,periode_scolaire,Période scolaire,43768,2120,2025-10-10
+2025-11-11,jour_exclu,Jour férié,8206,265,2025-10-10
+2025-11-12,periode_scolaire,Période scolaire,43788,2125,2025-10-10
+2025-11-13,periode_scolaire,Période scolaire,43768,2120,2025-10-10
+2025-11-14,periode_scolaire,Période scolaire,43749,2119,2025-10-10
+2025-11-15,jour_exclu,Week-end,31314,1501,2025-10-10
+2025-11-16,jour_exclu,Week-end,8206,265,2025-10-10
+2025-11-17,periode_scolaire,Période scolaire,43768,2120,2025-10-10
+2025-11-18,periode_scolaire,Période scolaire,43768,2120,2025-10-10
+2025-11-19,periode_scolaire,Période scolaire,43788,2125,2025-10-10
+2025-11-20,periode_scolaire,Période scolaire,43768,2120,2025-11-19
+2025-11-21,periode_scolaire,Période scolaire,43749,2119,2025-11-19
+2025-11-22,jour_exclu,Week-end,31314,1501,2025-11-19
+2025-11-23,jour_exclu,Week-end,8206,265,2025-11-19
+2025-11-24,periode_scolaire,Période scolaire,43768,2120,2025-11-19
+2025-11-25,periode_scolaire,Période scolaire,43768,2120,2025-11-19
+2025-11-26,periode_scolaire,Période scolaire,43788,2125,2025-11-19
+2025-11-27,periode_scolaire,Période scolaire,43768,2120,2025-11-19
+2025-11-28,periode_scolaire,Période scolaire,43749,2119,2025-11-19
+2025-11-29,jour_exclu,Week-end,31314,1501,2025-11-19
+2025-11-30,jour_exclu,Week-end,8206,265,2025-11-19
+2025-12-01,periode_scolaire,Période scolaire,43768,2120,2025-11-19
+2025-12-02,periode_scolaire,Période scolaire,43768,2120,2025-11-19
+2025-12-03,periode_scolaire,Période scolaire,43788,2125,2025-11-19
+2025-12-04,periode_scolaire,Période scolaire,43666,2120,2025-12-03
+2025-12-05,periode_scolaire,Période scolaire,43647,2119,2025-12-03
+2025-12-06,jour_exclu,Week-end,31266,1501,2025-12-03
+2025-12-07,jour_exclu,Week-end,8206,265,2025-12-03
+2025-12-08,periode_scolaire,Période scolaire,43666,2120,2025-12-03
+2025-12-09,periode_scolaire,Période scolaire,43666,2120,2025-12-03
+2025-12-10,periode_scolaire,Période scolaire,43686,2125,2025-12-03
+2025-12-11,periode_scolaire,Période scolaire,43666,2120,2025-12-03
+2025-12-12,periode_scolaire,Période scolaire,43647,2119,2025-12-03
+2025-12-13,jour_exclu,Week-end,31266,1501,2025-12-03
+2025-12-14,jour_exclu,Week-end,8206,265,2025-12-03
+2025-12-15,periode_scolaire,Période scolaire,43666,2120,2025-12-03
+2025-12-16,periode_scolaire,Période scolaire,43666,2120,2025-12-03
+2025-12-17,periode_scolaire,Période scolaire,43686,2125,2025-12-03
+2025-12-18,periode_scolaire,Période scolaire,43666,2120,2025-12-03
+2025-12-19,periode_scolaire,Période scolaire,43647,2119,2025-12-03
+2025-12-20,jour_exclu,Week-end,31266,1501,2025-12-03
+2025-12-21,jour_exclu,Week-end,8206,265,2025-12-03
+2025-12-22,grande_vacance,Noël,36379,1754,2025-12-03
+2025-12-23,grande_vacance,Noël,36379,1754,2025-12-03
+2025-12-24,grande_vacance,Noël,36379,1754,2025-12-03
+2025-12-25,jour_exclu,Jour férié,8206,265,2025-12-03
+2025-12-26,grande_vacance,Noël,36379,1754,2025-12-03
+2025-12-27,jour_exclu,Week-end,31266,1501,2025-12-03
+2025-12-28,jour_exclu,Week-end,8206,265,2025-12-03
+2025-12-29,grande_vacance,Noël,36379,1754,2025-12-03
+2025-12-30,grande_vacance,Noël,36379,1754,2025-12-03
+2025-12-31,grande_vacance,Noël,36379,1754,2025-12-03
+2026-01-01,jour_exclu,Jour férié,8206,265,2025-12-03
+2026-01-02,grande_vacance,Noël,36379,1754,2025-12-03
+2026-01-03,jour_exclu,Week-end,31266,1501,2025-12-03
+2026-01-04,jour_exclu,Week-end,8206,265,2025-12-03
+2026-01-05,periode_scolaire,Période scolaire,43666,2120,2025-12-03
+2026-01-06,periode_scolaire,Période scolaire,43666,2120,2025-12-03
+2026-01-07,periode_scolaire,Période scolaire,43686,2125,2025-12-03
+2026-01-08,periode_scolaire,Période scolaire,43666,2120,2026-01-07
+2026-01-09,periode_scolaire,Période scolaire,43647,2119,2026-01-07
+2026-01-10,jour_exclu,Week-end,31266,1501,2026-01-07
+2026-01-11,jour_exclu,Week-end,8206,265,2026-01-07
+2026-01-12,periode_scolaire,Période scolaire,43666,2120,2026-01-07
+2026-01-13,periode_scolaire,Période scolaire,43666,2120,2026-01-07
+2026-01-14,periode_scolaire,Période scolaire,43686,2125,2026-01-07
+2026-01-15,periode_scolaire,Période scolaire,43666,2120,2026-01-07
+2026-01-16,periode_scolaire,Période scolaire,43647,2119,2026-01-07
+2026-01-17,jour_exclu,Week-end,31266,1501,2026-01-07
+2026-01-18,jour_exclu,Week-end,8206,265,2026-01-07
+2026-01-19,periode_scolaire,Période scolaire,43666,2120,2026-01-07
+2026-01-20,periode_scolaire,Période scolaire,43666,2120,2026-01-07
+2026-01-21,periode_scolaire,Période scolaire,43686,2125,2026-01-07
+2026-01-22,periode_scolaire,Période scolaire,43666,2120,2026-01-07
+2026-01-23,periode_scolaire,Période scolaire,43647,2119,2026-01-07
+2026-01-24,jour_exclu,Week-end,31266,1501,2026-01-07
+2026-01-25,jour_exclu,Week-end,8206,265,2026-01-07
+2026-01-26,periode_scolaire,Période scolaire,43666,2120,2026-01-07
+2026-01-27,periode_scolaire,Période scolaire,43666,2120,2026-01-07
+2026-01-28,periode_scolaire,Période scolaire,43686,2125,2026-01-07
+2026-01-29,periode_scolaire,Période scolaire,43666,2120,2026-01-07
+2026-01-30,periode_scolaire,Période scolaire,43647,2119,2026-01-07
+2026-01-31,jour_exclu,Week-end,31266,1501,2026-01-07
+2026-02-01,jour_exclu,Week-end,8206,265,2026-01-07
+2026-02-02,periode_scolaire,Période scolaire,43666,2120,2026-01-07
+2026-02-03,periode_scolaire,Période scolaire,43666,2120,2026-01-07
+2026-02-04,periode_scolaire,Période scolaire,43686,2125,2026-01-07
+2026-02-05,periode_scolaire,Période scolaire,43666,2120,2026-02-04
+2026-02-06,periode_scolaire,Période scolaire,43647,2119,2026-02-04
+2026-02-07,jour_exclu,Week-end,31266,1501,2026-02-04
+2026-02-08,jour_exclu,Week-end,8206,265,2026-02-04
+2026-02-09,grande_vacance,Hiver,36379,1754,2026-02-04
+2026-02-10,grande_vacance,Hiver,36379,1754,2026-02-04
+2026-02-11,grande_vacance,Hiver,36379,1754,2026-02-04
+2026-02-12,grande_vacance,Hiver,36379,1754,2026-02-04
+2026-02-13,grande_vacance,Hiver,36379,1754,2026-02-04
+2026-02-14,jour_exclu,Week-end,31266,1501,2026-02-04
+2026-02-15,jour_exclu,Week-end,8206,265,2026-02-04
+2026-02-16,grande_vacance,Hiver,36379,1754,2026-02-04
+2026-02-17,grande_vacance,Hiver,36379,1754,2026-02-04
+2026-02-18,grande_vacance,Hiver,36379,1754,2026-02-04
+2026-02-19,grande_vacance,Hiver,36379,1754,2026-02-04
+2026-02-20,grande_vacance,Hiver,36379,1754,2026-02-04
+2026-02-21,jour_exclu,Week-end,31266,1501,2026-02-04
+2026-02-22,jour_exclu,Week-end,8206,265,2026-02-04
+2026-02-23,periode_scolaire,Période scolaire,43666,2120,2026-02-04
+2026-02-24,periode_scolaire,Période scolaire,43666,2120,2026-02-04
+2026-02-25,periode_scolaire,Période scolaire,43686,2125,2026-02-04
+2026-02-26,periode_scolaire,Période scolaire,43666,2120,2026-02-04
+2026-02-27,periode_scolaire,Période scolaire,43647,2119,2026-02-04
+2026-02-28,jour_exclu,Week-end,31266,1501,2026-02-04
+2026-03-01,jour_exclu,Week-end,8206,265,2026-02-04
+2026-03-02,periode_scolaire,Période scolaire,43666,2120,2026-02-04
+2026-03-03,periode_scolaire,Période scolaire,43666,2120,2026-02-04
+2026-03-04,periode_scolaire,Période scolaire,43686,2125,2026-02-04
+2026-03-05,periode_scolaire,Période scolaire,43666,2120,2026-02-04
+2026-03-06,periode_scolaire,Période scolaire,43647,2119,2026-02-04
+2026-03-07,jour_exclu,Week-end,31266,1501,2026-02-04
+2026-03-08,jour_exclu,Week-end,8206,265,2026-02-04
+2026-03-09,periode_scolaire,Période scolaire,43666,2120,2026-02-04
+2026-03-10,periode_scolaire,Période scolaire,43666,2120,2026-02-04
+2026-03-11,periode_scolaire,Période scolaire,43686,2125,2026-02-04
+2026-03-12,periode_scolaire,Période scolaire,43666,2120,2026-02-04
+2026-03-13,periode_scolaire,Période scolaire,43647,2119,2026-02-04
+2026-03-14,jour_exclu,Week-end,31266,1501,2026-02-04
+2026-03-15,jour_exclu,Week-end,8206,265,2026-02-04
+2026-03-16,periode_scolaire,Période scolaire,43666,2120,2026-02-04
+2026-03-17,periode_scolaire,Période scolaire,43666,2120,2026-02-04
+2026-03-18,periode_scolaire,Période scolaire,43686,2125,2026-02-04
+2026-03-19,periode_scolaire,Période scolaire,43666,2120,2026-02-04
+2026-03-20,periode_scolaire,Période scolaire,43647,2119,2026-02-04
+2026-03-21,jour_exclu,Week-end,31266,1501,2026-03-20
+2026-03-22,jour_exclu,Week-end,8206,265,2026-03-20
+2026-03-23,periode_scolaire,Période scolaire,43666,2120,2026-03-20
+2026-03-24,periode_scolaire,Période scolaire,43666,2120,2026-03-20
+2026-03-25,periode_scolaire,Période scolaire,43686,2125,2026-03-20
+2026-03-26,periode_scolaire,Période scolaire,43666,2120,2026-03-20
+2026-03-27,periode_scolaire,Période scolaire,43647,2119,2026-03-20
+2026-03-28,jour_exclu,Week-end,31266,1501,2026-03-20
+2026-03-29,jour_exclu,Week-end,8206,265,2026-03-20
+2026-03-30,periode_scolaire,Période scolaire,43666,2120,2026-03-20
+2026-03-31,periode_scolaire,Période scolaire,43666,2120,2026-03-20
+2026-04-01,periode_scolaire,Période scolaire,43686,2125,2026-03-20
+2026-04-02,periode_scolaire,Période scolaire,43666,2120,2026-04-01
+2026-04-03,periode_scolaire,Période scolaire,43647,2119,2026-04-01
+2026-04-04,jour_exclu,Week-end,31266,1501,2026-04-01
+2026-04-05,jour_exclu,Week-end,8206,265,2026-04-01
+2026-04-06,jour_exclu,Jour férié,8206,265,2026-04-01
+2026-04-07,grande_vacance,Printemps,36379,1754,2026-04-01
+2026-04-08,grande_vacance,Printemps,36379,1754,2026-04-01
+2026-04-09,grande_vacance,Printemps,36379,1754,2026-04-01
+2026-04-10,grande_vacance,Printemps,36379,1754,2026-04-01
+2026-04-11,jour_exclu,Week-end,31266,1501,2026-04-01
+2026-04-12,jour_exclu,Week-end,8206,265,2026-04-01
+2026-04-13,grande_vacance,Printemps,36379,1754,2026-04-01
+2026-04-14,grande_vacance,Printemps,36379,1754,2026-04-01
+2026-04-15,grande_vacance,Printemps,36379,1754,2026-04-01
+2026-04-16,grande_vacance,Printemps,36379,1754,2026-04-01
+2026-04-17,grande_vacance,Printemps,36379,1754,2026-04-01
+2026-04-18,jour_exclu,Week-end,31266,1501,2026-04-17
+2026-04-19,jour_exclu,Week-end,8206,265,2026-04-17
+2026-04-20,periode_scolaire,Période scolaire,43852,2128,2026-04-17
+2026-04-21,periode_scolaire,Période scolaire,43852,2128,2026-04-17
+2026-04-22,periode_scolaire,Période scolaire,43872,2133,2026-04-17
+2026-04-23,periode_scolaire,Période scolaire,43852,2128,2026-04-17
+2026-04-24,periode_scolaire,Période scolaire,43833,2127,2026-04-17
+2026-04-25,jour_exclu,Week-end,31527,1507,2026-04-17
+2026-04-26,jour_exclu,Week-end,8212,267,2026-04-17
+2026-04-27,periode_scolaire,Période scolaire,43852,2128,2026-04-17
+2026-04-28,periode_scolaire,Période scolaire,43852,2128,2026-04-17
+2026-04-29,periode_scolaire,Période scolaire,43872,2133,2026-04-17
+2026-04-30,periode_scolaire,Période scolaire,43852,2128,2026-04-17
+2026-05-01,jour_exclu,Jour férié,0,0,2026-04-17
+2026-05-02,jour_exclu,Week-end,31527,1507,2026-04-17
+2026-05-03,jour_exclu,Week-end,8212,267,2026-04-17
+2026-05-04,periode_scolaire,Période scolaire,43852,2128,2026-04-17
+2026-05-05,periode_scolaire,Période scolaire,43852,2128,2026-04-17
+2026-05-06,periode_scolaire,Période scolaire,43872,2133,2026-04-17
+2026-05-07,periode_scolaire,Période scolaire,43852,2128,2026-04-17
+2026-05-08,jour_exclu,Jour férié,8212,267,2026-04-17
+2026-05-09,jour_exclu,Week-end,31527,1507,2026-04-17
+2026-05-10,jour_exclu,Week-end,8212,267,2026-04-17
+2026-05-11,periode_scolaire,Période scolaire,43852,2128,2026-04-17
+2026-05-12,periode_scolaire,Période scolaire,43852,2128,2026-04-17
+2026-05-13,periode_scolaire,Période scolaire,43872,2133,2026-04-17
+2026-05-14,jour_exclu,Jour férié,8212,267,2026-04-17
+2026-05-15,jour_exclu,Pont de l'Ascension,36565,1762,2026-04-17
+2026-05-16,jour_exclu,Week-end,31527,1507,2026-04-17
+2026-05-17,jour_exclu,Week-end,8212,267,2026-04-17
+2026-05-18,periode_scolaire,Période scolaire,43852,2128,2026-04-17
+2026-05-19,periode_scolaire,Période scolaire,43852,2128,2026-04-17
+2026-05-20,periode_scolaire,Période scolaire,43872,2133,2026-04-17
+2026-05-21,periode_scolaire,Période scolaire,43852,2128,2026-04-17
+2026-05-22,periode_scolaire,Période scolaire,43833,2127,2026-04-17
+2026-05-23,jour_exclu,Week-end,31527,1507,2026-04-17
+2026-05-24,jour_exclu,Week-end,8212,267,2026-04-17
+2026-05-25,jour_exclu,Jour férié,8212,267,2026-04-17
+2026-05-26,periode_scolaire,Période scolaire,43852,2128,2026-04-17
+2026-05-27,periode_scolaire,Période scolaire,43872,2133,2026-04-17
+2026-05-28,periode_scolaire,Période scolaire,43852,2128,2026-04-17
+2026-05-29,periode_scolaire,Période scolaire,43833,2127,2026-04-17
+2026-05-30,jour_exclu,Week-end,31527,1507,2026-04-17
+2026-05-31,jour_exclu,Week-end,8212,267,2026-04-17
+2026-06-01,periode_scolaire,Période scolaire,43852,2128,2026-04-17
+2026-06-02,periode_scolaire,Période scolaire,43852,2128,2026-04-17
+2026-06-03,periode_scolaire,Période scolaire,43872,2133,2026-04-17
+2026-06-04,periode_scolaire,Période scolaire,43852,2128,2026-04-17
+2026-06-05,periode_scolaire,Période scolaire,43833,2127,2026-04-17
+2026-06-06,jour_exclu,Week-end,31527,1507,2026-04-17
+2026-06-07,jour_exclu,Week-end,8212,267,2026-04-17
+2026-06-08,periode_scolaire,Période scolaire,43852,2128,2026-04-17
+2026-06-09,periode_scolaire,Période scolaire,43852,2128,2026-04-17
+2026-06-10,periode_scolaire,Période scolaire,43872,2133,2026-04-17
+2026-06-11,periode_scolaire,Période scolaire,43852,2128,2026-04-17
+2026-06-12,periode_scolaire,Période scolaire,43833,2127,2026-04-17
+2026-06-13,jour_exclu,Week-end,31527,1507,2026-06-12
+2026-06-14,jour_exclu,Week-end,8212,267,2026-06-12
+2026-06-15,periode_scolaire,Période scolaire,41625,2016,2026-06-12
+2026-06-16,periode_scolaire,Période scolaire,41625,2016,2026-06-12
+2026-06-17,periode_scolaire,Période scolaire,41645,2021,2026-06-12
+2026-06-18,periode_scolaire,Période scolaire,41625,2016,2026-06-12
+2026-06-19,periode_scolaire,Période scolaire,41606,2015,2026-06-12
+2026-06-20,jour_exclu,Week-end,31527,1507,2026-06-12
+2026-06-21,jour_exclu,Week-end,8212,267,2026-06-12
+2026-06-22,periode_scolaire,Période scolaire,41625,2016,2026-06-12
+2026-06-23,periode_scolaire,Période scolaire,41625,2016,2026-06-12
+2026-06-24,periode_scolaire,Période scolaire,41645,2021,2026-06-12
+2026-06-25,periode_scolaire,Période scolaire,41625,2016,2026-06-12
+2026-06-26,periode_scolaire,Période scolaire,41606,2015,2026-06-12
+2026-06-27,jour_exclu,Week-end,31527,1507,2026-06-12
+2026-06-28,jour_exclu,Week-end,8212,267,2026-06-12
+2026-06-29,periode_scolaire,Période scolaire,41625,2016,2026-06-12
+2026-06-30,periode_scolaire,Période scolaire,41625,2016,2026-06-12
+2026-07-01,periode_scolaire,Période scolaire,41645,2021,2026-06-12
+2026-07-02,periode_scolaire,Période scolaire,41625,2016,2026-06-12
+2026-07-03,periode_scolaire,Période scolaire,41606,2015,2026-06-12
+2026-07-04,jour_exclu,Week-end,30779,1468,2026-06-12
+2026-07-05,jour_exclu,Week-end,8212,267,2026-06-12
+2026-07-06,grande_vacance,Été,30815,1478,2026-06-12
+2026-07-07,grande_vacance,Été,30815,1478,2026-06-12
+2026-07-08,grande_vacance,Été,30815,1478,2026-06-12
+2026-07-09,grande_vacance,Été,30815,1478,2026-06-12
+2026-07-10,grande_vacance,Été,30815,1478,2026-06-12
+2026-07-11,jour_exclu,Week-end,30779,1468,2026-07-10
+2026-07-12,jour_exclu,Week-end,8212,267,2026-07-10
+2026-07-13,grande_vacance,Été,30815,1478,2026-07-10
+2026-07-14,jour_exclu,Jour férié,8212,267,2026-07-10
+2026-07-15,grande_vacance,Été,30815,1478,2026-07-10
+2026-07-16,grande_vacance,Été,30815,1478,2026-07-10
+2026-07-17,grande_vacance,Été,30815,1478,2026-07-10
+2026-07-18,jour_exclu,Week-end,30779,1468,2026-07-10
+2026-07-19,jour_exclu,Week-end,8212,267,2026-07-10
+2026-07-20,grande_vacance,Été,30815,1478,2026-07-10
+2026-07-21,grande_vacance,Été,30815,1478,2026-07-10
+2026-07-22,grande_vacance,Été,30815,1478,2026-07-10
+2026-07-23,grande_vacance,Été,30815,1478,2026-07-10
+2026-07-24,grande_vacance,Été,30815,1478,2026-07-10
+2026-07-25,jour_exclu,Week-end,30779,1468,2026-07-10
+2026-07-26,jour_exclu,Week-end,8212,267,2026-07-10
+2026-07-27,grande_vacance,Été,30815,1478,2026-07-10
+2026-07-28,grande_vacance,Été,30815,1478,2026-07-10
+2026-07-29,grande_vacance,Été,30815,1478,2026-07-10
+2026-07-30,grande_vacance,Été,30815,1478,2026-07-10
+2026-07-31,grande_vacance,Été,30815,1478,2026-07-10
+2026-08-01,jour_exclu,Week-end,30779,1468,2026-07-31
+2026-08-02,jour_exclu,Week-end,8212,267,2026-07-31
+2026-08-03,grande_vacance,Été,30815,1478,2026-07-31
+2026-08-04,grande_vacance,Été,30815,1478,2026-07-31
+2026-08-05,grande_vacance,Été,30815,1478,2026-07-31
+2026-08-06,grande_vacance,Été,30815,1478,2026-07-31
+2026-08-07,grande_vacance,Été,30815,1478,2026-07-31
+2026-08-08,jour_exclu,Week-end,30779,1468,2026-07-31
+2026-08-09,jour_exclu,Week-end,8212,267,2026-07-31
+2026-08-10,grande_vacance,Été,30815,1478,2026-07-31
+2026-08-11,grande_vacance,Été,30815,1478,2026-07-31
+2026-08-12,grande_vacance,Été,30815,1478,2026-07-31
+2026-08-13,grande_vacance,Été,30815,1478,2026-07-31
+2026-08-14,grande_vacance,Été,30815,1478,2026-07-31
+2026-08-15,jour_exclu,Week-end,8212,267,2026-07-31
+2026-08-16,jour_exclu,Week-end,8212,267,2026-07-31
+2026-08-17,grande_vacance,Été,30815,1478,2026-07-31
+2026-08-18,grande_vacance,Été,30815,1478,2026-08-17
+2026-08-19,grande_vacance,Été,30815,1478,2026-08-17
+2026-08-20,grande_vacance,Été,30815,1478,2026-08-17
+2026-08-21,grande_vacance,Été,30815,1478,2026-08-17
+2026-08-22,jour_exclu,Week-end,30779,1468,2026-08-17
+2026-08-23,jour_exclu,Week-end,8212,267,2026-08-17
+2026-08-24,grande_vacance,Été,30815,1478,2026-08-17
+2026-08-25,grande_vacance,Été,30815,1478,2026-08-17
+2026-08-26,grande_vacance,Été,30815,1478,2026-08-17
+2026-08-27,grande_vacance,Été,30815,1478,2026-08-17
+2026-08-28,grande_vacance,Été,30815,1478,2026-08-17
+2026-08-29,jour_exclu,Week-end,30779,1468,2026-08-17
+2026-08-30,jour_exclu,Week-end,8212,267,2026-08-17
+2026-08-31,jour_exclu,Pré-rentrée,43852,2128,2026-08-17
