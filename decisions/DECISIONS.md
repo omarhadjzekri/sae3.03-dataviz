@@ -51,6 +51,11 @@ Paquet : **Mobilités et territoire**.
 - **Alternatives écartées :** rester en euros courants (sur 11 ans, les prix à la consommation ont augmenté de 22 %, ce qui fausse la comparaison) ; l'indice des prix harmonisé (IPCH), fait pour comparer les pays européens.
 - **Raison :** c'est la mesure officielle de l'inflation en France, publiée chaque mois par un organisme public, et la seule source en plus dont T1 a besoin.
 
+### D-008 — 2026-12-14 08:57 — Ajout de la source S6 (contour de la commune de Limoges)
+- **Décision :** ajouter S6, le contour officiel GeoJSON de la commune de Limoges (`87085`, IGN / Etalab), pour filtrer les arrêts de S2 situés dans Limoges en T5. Détail dans [SOURCES.md](../SOURCES.md) et en T5-006.
+- **Alternatives écartées :** garder tout le réseau TCL de Limoges Métropole (en contradiction avec le périmètre « Limoges uniquement » de T1).
+- **Raison :** S2 ne contient pas la commune des arrêts ; ce petit fichier officiel de 33 Ko permet de rester cohérent avec T1 sans dépendance externe.
+
 ### Classement des thèses par difficulté (du plus au moins dur)
 
 - [Thèse 2](these-2.md) : À Limoges, un logement proche d'une ligne de bus fréquente se vend plus cher.

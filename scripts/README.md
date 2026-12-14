@@ -40,6 +40,7 @@ python scripts/these-1/05_courbe_mensuelle.py
 | `autres-theses/03_telecharger_calendrier.py` | S3 — Calendrier scolaire de Limoges | `s3_calendrier/calendrier_scolaire_limoges.csv` | quelques secondes |
 | `autres-theses/04_telecharger_rapports.py` | S4 — Rapports annuels STCLM 2022, 2023 et 2025 | `s4_rapports/rapport_stclm_<année>.pdf` | quelques secondes |
 | `autres-theses/05_verifier_sources.py` | S1 à S4 | Rien : affiche chaque chiffre de SOURCES.md recalculé, avec [OK] ou [ÉCART] | environ 1 minute |
+| `autres-theses/06_telecharger_contour.py` | S6 — Contour de la commune de Limoges (`87085`) | `s6_contour/limoges_87085.geojson` | quelques secondes |
 
 `05_verifier_sources.py` a besoin des 4 sources, S1 comprise (`these-1/01_telecharger_dvf.py`).
 
@@ -48,6 +49,7 @@ python scripts/autres-theses/02_telecharger_gtfs.py
 python scripts/autres-theses/03_telecharger_calendrier.py
 python scripts/autres-theses/04_telecharger_rapports.py
 python scripts/autres-theses/05_verifier_sources.py
+python scripts/autres-theses/06_telecharger_contour.py
 ```
 
 Un fichier déjà présent n'est pas retéléchargé. L'option `--ecraser` force un nouveau téléchargement.
@@ -58,7 +60,8 @@ Un fichier déjà présent n'est pas retéléchargé. L'option `--ecraser` force
 - **S2 :** pour un jour donné, on utilise la dernière version publiée avant ce jour. Par défaut, le script ne télécharge que les versions utiles : une pour chaque jour de T5 (du 01/09/2025 au 31/08/2026) et celles des jours qui servent aux vérifications de T2 et T3 (liste dans `commun.py`). `--toutes` télécharge les 205 versions. Les versions publiées après le 07/12/2026, date de téléchargement de SOURCES.md, sont ignorées.
 - **S3 :** export CSV (séparateur `;`) limité à Limoges. Les dates sont en heure universelle (UTC) : voir SOURCES.md.
 - **S4 :** les chiffres utilisés sont recopiés à la main depuis les pages citées dans SOURCES.md. Le script ne fait que télécharger les PDF.
+- **S6 :** fichier GeoJSON du contour officiel de la commune de Limoges (`87085`), utilisé pour filtrer les arrêts de S2 en T5.
 
 ### Ce qui est versionné dans Git
 
-Les fichiers lourds (archives GTFS `.zip`, PDF, fichiers `.csv.gz`) sont exclus par `.gitignore` : il suffit de relancer les scripts pour les retrouver. Les petits fichiers bruts sont versionnés, pour garder une trace exacte des données utilisées : l'extrait DVF de Limoges, la liste des versions GTFS et le calendrier scolaire.
+Les fichiers lourds (archives GTFS `.zip`, PDF, fichiers `.csv.gz`) sont exclus par `.gitignore` : il suffit de relancer les scripts pour les retrouver. Les petits fichiers bruts sont versionnés, pour garder une trace exacte des données utilisées : l'extrait DVF de Limoges, la liste des versions GTFS, le calendrier scolaire, l'indice des prix et le contour de Limoges.

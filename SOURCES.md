@@ -1,6 +1,6 @@
 # Fiches sources
 
-Cinq sources couvrent les quatre thèses traitées (T1, T2, T3, T5). Toutes sont gratuites et téléchargeables sans clé d'accès. S1, S2, S3 et S5 sont des données brutes ; S4 est un rapport en PDF qui sert de contexte.
+Six sources couvrent les quatre thèses traitées (T1, T2, T3, T5). Toutes sont gratuites et téléchargeables sans clé d'accès. S1, S2, S3, S5 et S6 sont des données brutes ; S4 est un rapport en PDF qui sert de contexte.
 
 | Code | Source | Producteur | Thèses |
 |---|---|---|---|
@@ -9,6 +9,7 @@ Cinq sources couvrent les quatre thèses traitées (T1, T2, T3, T5). Toutes sont
 | S3 | Calendrier scolaire de Limoges | Ministère de l'Éducation nationale | T5 |
 | S4 | Rapports annuels de l'exploitant du réseau TCL | STCLM, publiés par Limoges Métropole | T2, T5 (contexte) |
 | S5 | Indice des prix à la consommation | INSEE | T1 |
+| S6 | Contour officiel de la commune de Limoges (`87085`) | IGN / Etalab (`geo.api.gouv.fr`) | T5 |
 
 ---
 
@@ -92,7 +93,7 @@ Licence Ouverte 2.0 : réutilisation libre, à condition de citer « DGFiP, Dema
   Usage : compter les passages de bus selon la distance au centre-ville.
   Définition du centre-ville : la zone à moins de 1 km de l'hôtel de ville (place Léon-Betoulle, latitude 45,8271, longitude 1,2594, d'après la Base Adresse Nationale). Ce cercle englobe l'hypercentre (place Winston-Churchill à ~640 m ; la gare des Bénédictins, à ~1,2 km, reste en dehors) ; l'hôtel de ville étant situé au bord sud des boulevards, le cercle déborde toutefois au sud de la Vienne. On prend l'hôtel de ville et non la place Winston-Churchill, où se croisent la plupart des lignes de bus, pour ne pas choisir un centre qui favorise d'avance la thèse ; dans T3, le rayon est aussi testé à 1,5 et 2 km.
 - **T5** « L'offre de bus à Limoges baisse fortement pendant les vacances scolaires. »
-  Usage : comparer le nombre de courses les jours de vacances et les jours d'école, du 01/09/2025 au 31/08/2026.
+  Usage : compter les passages aux arrêts situés dans la commune de Limoges (filtrés avec S6) les jours de vacances et les jours d'école, du 01/09/2025 au 31/08/2026.
 
 ### Producteur et lien
 
@@ -336,3 +337,43 @@ Licence Ouverte 2.0 : réutilisation libre, à condition de citer « INSEE, indi
 - C'est la mesure officielle de l'inflation en France, publiée chaque mois.
 - La série hors tabac est celle qui sert en France à revaloriser les contrats (pensions alimentaires, rentes).
 - Alternatives écartées : l'indice des prix harmonisé (IPCH), fait pour comparer les pays européens ; l'indice du coût de la construction, qui suit le prix de construire et non la valeur de l'euro.
+
+---
+
+## S6 — Contour de la commune de Limoges (`87085`)
+
+### Thèse(s) concernée(s)
+
+- **T5** « L'offre de bus à Limoges baisse fortement pendant les vacances scolaires. »
+  Usage : filtrer les arrêts de S2 situés à l'intérieur de la commune de Limoges (`87085`), sans compter ceux des communes voisines.
+
+### Producteur et lien
+
+- **Producteur :** IGN (Admin Express), diffusé par Etalab via l'API Découpage administratif.
+- **Lien :** <https://geo.api.gouv.fr/communes/87085?fields=nom,code,contour&geometry=contour&format=geojson>
+- **Téléchargé le :** 14/12/2026.
+
+### Couverture
+
+- **Lieu :** commune de Limoges (code INSEE `87085`).
+
+### Granularité
+
+Un polygone GeoJSON (`Polygon`, 1 602 sommets) décrivant les limites administratives de la commune.
+
+### Format et accès
+
+- Un fichier GeoJSON de 33 Ko (`33 424` octets), téléchargeable directement sans clé d'accès.
+
+### Licence
+
+Licence Ouverte 2.0 : réutilisation libre en citant « IGN / Etalab, API Découpage administratif ».
+
+### Limites repérées
+
+- Un arrêt placé exactement à la limite communale peut dépendre de la précision de ses coordonnées GPS dans le GTFS.
+- Ne dit pas où circulent les bus entre deux arrêts : sert uniquement à savoir si un arrêt est dans Limoges.
+
+### Pourquoi celle-ci
+
+- C'est la référence officielle la plus légère et directe pour isoler la commune de Limoges sans télécharger les contours de toute la France.

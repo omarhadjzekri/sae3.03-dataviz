@@ -18,6 +18,7 @@ DOSSIER_S2_VERSIONS = DOSSIER_S2 / "versions"
 DOSSIER_S3 = RAW / "s3_calendrier"
 DOSSIER_S4 = RAW / "s4_rapports"
 DOSSIER_S5 = RAW / "s5_inflation"
+DOSSIER_S6 = RAW / "s6_contour"
 
 # Nom générique, sans information personnelle
 USER_AGENT = "sae303-dataviz-scripts/1.0"
