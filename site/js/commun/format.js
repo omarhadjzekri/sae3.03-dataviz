@@ -59,3 +59,21 @@ export function lireMois(texte) {
   const [annee, mois] = texte.split("-").map(Number);
   return new Date(annee, mois - 1, 1);
 }
+
+const JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+
+/** « 2025-09-01 » → Date */
+export function lireJour(texte) {
+  const [annee, mois, jour] = texte.split("-").map(Number);
+  return new Date(annee, mois - 1, jour);
+}
+
+/** Date → « lundi 1 septembre 2025 » */
+export function formatJour(date) {
+  return `${JOURS[date.getDay()]} ${date.getDate()} ${MOIS[date.getMonth()]} ${date.getFullYear()}`;
+}
+
+/** Date → « 1 sept. 2025 » */
+export function formatJourCourt(date) {
+  return `${date.getDate()} ${MOIS_COURTS[date.getMonth()]} ${date.getFullYear()}`;
+}
