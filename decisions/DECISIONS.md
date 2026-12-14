@@ -4,6 +4,8 @@ Chaque entrée est **numérotée et horodatée** (AAAA-MM-JJ HH:MM) et écrite *
 
 Paquet : **Mobilités et territoire**.
 
+**Récit en ligne (premier livrable, thèse 1) :** <https://omarhadjzekri.github.io/sae3.03-dataviz/site/>
+
 ## Journaux par thèse
 
 - [Thèse 1](these-1.md) : Les prix des logements baissent à Limoges.
