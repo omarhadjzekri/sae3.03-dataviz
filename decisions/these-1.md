@@ -67,7 +67,20 @@ Statut : traitée
 
 ## 6. Après exécution : pronostic vs résultats
 
-À remplir après exécution.
+Médiane des 12 derniers mois, en euros de juin 2026 (`data/processed/these-1-prix-mensuels.csv`).
+
+| | Juin 2016 | Juin 2019 | Plus haut niveau | Juin 2025 | Juin 2026 |
+|---|---|---|---|---|---|
+| Maisons | 1 867 € | 1 920 € | 2 334 € (novembre 2022) | 1 920 € | 1 823 € |
+| Appartements | 1 455 € | 1 455 € | 1 847 € (juillet 2022) | 1 532 € | 1 506 € |
+
+1. **Les 12 derniers mois sont-ils plus bas que ceux d'avant ?** Maisons : oui, −5 %, et les bandes de juin 2025 et de juin 2026 sont séparées. Appartements : −2 %, les bandes se chevauchent : le prix est stable depuis fin 2024 (1 550 € en décembre 2024).
+2. **La baisse dépasse-t-elle la marge d'incertitude ?** Depuis le plus haut niveau de 2022, oui pour les deux : −22 % pour les maisons, −18 % pour les appartements, bandes séparées.
+3. **La baisse efface-t-elle la hausse d'avant ?** Presque entièrement : de juin 2016 au plus haut niveau, les maisons avaient pris 25 % et les appartements 27 %. En juin 2026, les maisons sont 2 % sous juin 2016 et les appartements 3 % au-dessus ; dans les deux cas, les bandes de juin 2016 et de juin 2026 se chevauchent.
+
+- **Pronostic :** nuancée, confiance moyenne. Hausse jusqu'en 2022 puis baisse, sans revenir aux prix d'avant 2020.
+- **Ce qui s'est passé :** la hausse jusqu'en 2022 et la baisse ensuite sont confirmées. L'écart avec le pronostic : les prix reviennent au niveau d'avant 2020, ce que nous n'attendions pas. Les maisons passent même sous juin 2019 (bandes séparées), le cas « confirmée sans réserve » de la partie 4 ; les appartements restent au niveau de juin 2019 (bandes qui se chevauchent) et ne baissent plus depuis fin 2024.
+- **Verdict : nuancée.** Les prix des logements ont nettement baissé à Limoges depuis 2022 et la baisse efface la hausse de 2016 à 2022. Mais elle ne vaut plus aujourd'hui que pour les maisons : le prix des appartements est stable depuis fin 2024.
 
 ## Entrées
 
