@@ -33,7 +33,7 @@ Pour refaire les données à partir des fichiers bruts : [scripts/README.md](scr
 | 1 | Traitée : récit en ligne, verdict « nuancée » | [journal](decisions/these-1.md), `site/`, `scripts/these-1/` |
 | 2, 3 | En cours | journaux dans `decisions/` |
 | 4 | Écartée (D-004) | [journal](decisions/these-4.md) |
-| 5 | Traitée : récit en ligne, verdict « nuancée » | [journal](decisions/these-5.md), `site/`, `scripts/these-5/` |
+| 5 | Traitée : récit en ligne, verdict « confirmée » | [journal](decisions/these-5.md), `site/`, `scripts/these-5/` |
 
 ## Thèses du paquet
 
