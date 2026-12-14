@@ -6,15 +6,14 @@ Statut : traitée
 
 ## 1. Cadrage (espace, temps, critères pour trancher)
 
-- **Espace :** tout le réseau TCL de Limoges Métropole.
-- **Temps :** du 01/09/2025 au 31/08/2026, soit exactement l'année scolaire 2025-2026 avec toutes ses vacances. La période commence juste après la restructuration du réseau de septembre 2025, donc tout se passe sur le même réseau ; seuls changements : la fin des lignes 14, 21 et 22 en octobre 2025 et l'ajout de la ligne AERO en mars 2026 (voir [SOURCES.md](../SOURCES.md), fiches S2 et S4).
+- **Espace :** tout le réseau TCL de Limoges Métropole (comme en Thèse 3). Contrairement aux ventes DVF (Thèse 1), les fichiers GTFS (S2) ne contiennent pas la commune des arrêts : isoler la commune de Limoges seule demanderait une source géographique supplémentaire, et les lignes urbaines traversent l'agglomération.
+- **Temps :** du 01/09/2025 au 31/08/2026, soit l'année scolaire 2025-2026 avec toutes ses vacances. La période commence juste après la restructuration du réseau de septembre 2025, donc tout se passe sur le même réseau ; seuls changements : la fin des lignes 14, 21 et 22 en octobre 2025 et l'ajout de la ligne AERO en mars 2026 (voir [SOURCES.md](../SOURCES.md), fiches S2 et S4).
 - **Ce qu'on mesure :** le nombre de courses de bus (un bus qui fait un trajet d'un bout à l'autre de sa ligne) prévues chaque jour.
-- **Jours comparés :** uniquement les jours de semaine (lundi à vendredi), sans les jours fériés (repérés dans S2 : ils ont l'offre d'un dimanche, voir SOURCES.md). Le samedi et le dimanche ont leurs propres horaires toute l'année, les mélanger fausserait la comparaison. Le vendredi du pont de l'Ascension (15/05/2026, présent dans S3) est exclu de la période scolaire et traité à part (horaires de vacances). Le lundi 31/08/2026 est dans les vacances d'été selon S3, mais le réseau TCL y reprend déjà les horaires scolaires (pré-rentrée des enseignants) : comme le 15/05/2026, il est exclu des moyennes et traité à part.
-- **Critère pour trancher :** on compare la moyenne des courses par jour de semaine pendant chaque grande période de vacances (Toussaint, Noël, hiver, printemps, été) à la moyenne en période scolaire.
-  - Confirmée si l'offre baisse d'au moins 25 % pendant toutes les grandes périodes de vacances.
-  - Nuancée si l'offre baisse d'au moins 10 % sur au moins une période de vacances, sans atteindre 25 % partout (par exemple baisse ≥ 25 % en été seulement, ou baisse comprise entre 10 % et 24 %).
-  - Réfutée si la baisse est inférieure à 10 % (ou absente) sur toutes les périodes de vacances.
-- Le seuil de 25 % traduit « fortement » : une baisse d'un quart, c'est un bus sur quatre en moins, ce qu'un usager remarque.
+- **Jours comparés :** uniquement les jours de semaine ordinaires (lundi à vendredi) entre la période scolaire et les 5 grandes périodes de vacances (Toussaint, Noël, hiver, printemps, été). Pour garder une comparaison simple et sans biais, on exclut entièrement :
+  - les week-ends (horaires propres toute l'année) ;
+  - les jours fériés en semaine (repérés dans S2 par une offre réduite de type dimanche ou nulle le 1er mai) ;
+  - les deux jours isolés où calendrier scolaire et horaires TCL ne coïncident pas ou ne forment pas de vraies vacances : le vendredi du pont de l'Ascension (15/05/2026) et le lundi de pré-rentrée (31/08/2026).
+- **Comment on tranche :** il n'y a pas de seuil chiffré (comme en Thèse 1, décision T1-006). Les consignes demandent un verdict (confirmée, réfutée ou nuancée) argumenté par les visualisations : ce sont la courbe et les barres par période qui servent d'argument, selon l'ampleur de la baisse observée en été et pendant les petites vacances.
 
 ## 2. Données retenues et justification
 
@@ -28,21 +27,21 @@ Statut : traitée
 | Visualisation | Pour | Contre |
 |---|---|---|
 | Courbe du nombre de courses jour par jour sur l'année, vacances surlignées | Montre toute l'année d'un coup, les baisses se voient | Les week-ends et jours fériés font des creux qui brouillent la lecture |
-| Barres : moyenne des courses par jour de semaine, période scolaire contre chaque vacance | Donne un chiffre précis par période, tranche directement | Cache les variations à l'intérieur d'une période |
+| Barres : moyenne des courses par jour de semaine ordinaire, période scolaire contre chaque grande vacance | Donne un chiffre précis par période, tranche directement | Cache les variations à l'intérieur d'une période |
 | Calendrier (une case par jour, couleur selon le nombre de courses) | Se lit comme un agenda | Difficile de comparer des valeurs précises par la couleur |
 
-**Choix retenu :** la courbe jour par jour, limitée aux jours de semaine, avec les vacances surlignées, et les barres par période juste en dessous pour donner les chiffres. L'axe des courses part de 0. Interaction : afficher aussi les samedis et les dimanches, et survoler un jour pour voir sa date et son nombre de courses.
+**Choix retenu :** la courbe jour par jour, limitée par défaut aux jours de semaine ordinaires (hors week-ends et jours fériés), avec les 5 grandes vacances surlignées, et les barres par période juste en dessous pour donner les moyennes. L'axe des courses part de 0. Interaction : afficher ou masquer les week-ends et jours fériés sur la courbe, et survoler un jour pour voir sa date et son nombre de courses.
 
 ## 4. Pronostic (verdict pressenti, confiance, ce qui ferait changer d'avis)
 
 - **Verdict pressenti :** nuancée. Les réseaux urbains réduisent en général leur offre pendant les vacances, surtout en été, quand les lignes scolaires ne circulent plus. Pendant les petites vacances, la baisse devrait être plus faible.
 - **Confiance :** forte pour la baisse en été, moyenne pour les petites vacances.
-- **Ce qui ferait changer d'avis :** une baisse d'au moins 25 % pendant toutes les vacances (thèse confirmée), ou une offre identique toute l'année (thèse réfutée).
+- **Ce qui ferait changer d'avis :** une baisse nette et marquée pendant toutes les périodes de vacances (thèse confirmée), ou une offre presque au même niveau toute l'année (thèse réfutée).
 - **Attention :** en vérifiant que les archives couvraient bien la période (SOURCES.md), on a déjà compté les courses jour par jour. Ce pronostic n'est donc pas fait à l'aveugle.
 
 ## 5. Choix techniques (stack, librairies, justification)
 
-- **Préparation des données :** script Python avec les modules standard (`csv`, `datetime`). Pour chaque jour, il lit le calendrier de la bonne version du GTFS, compte les courses et ajoute le type de jour (vacances ou période scolaire, férié ou non). Le résultat tient dans un petit fichier CSV de 365 lignes, une par jour.
+- **Préparation des données :** script Python avec les modules standard (`csv`, `datetime`, `zipfile`, `io`). Pour chaque jour, il lit le calendrier de la bonne version du GTFS, compte les courses et ajoute le type de jour (période scolaire, grande vacance ou jour exclu). Le résultat tient dans un petit fichier CSV de 365 lignes, une par jour.
 - **Visualisation :** D3.js pour la courbe et les barres, avec l'interaction sur les jours affichés et le survol.
 
 ## 6. Après exécution : pronostic vs résultats
@@ -70,3 +69,8 @@ Statut : traitée
 - **Décision :** exclure le lundi 31/08/2026 des moyennes et le traiter à part, comme le vendredi 15/05/2026 (remplace le classement en vacances d'été de T5-003). Un jour de semaine est férié quand il a l'offre d'un dimanche dans S2.
 - **Alternatives écartées :** garder le 31/08/2026 dans les vacances d'été (il a l'offre d'un jour d'école, ce qui ferait monter la moyenne de l'été) ; le classer en période scolaire (S3 le place dans les vacances) ; ajouter une liste officielle des jours fériés (écartée en D-003).
 - **Raison :** les deux jours où S3 et les horaires TCL ne disent pas la même chose sont traités de la même façon, et les jours fériés se repèrent sans source en plus.
+
+### T5-005 — 2026-12-14 08:31 — Abandon des seuils chiffrés et simplification des exclusions
+- **Décision :** retirer les seuils de 10 % et 25 % et la règle automatique de T5-001 et T5-003 (le verdict est argumenté à partir des graphiques, comme en T1-006) ; exclure entièrement les jours fériés en semaine (offre de type dimanche ou nulle le 1er mai), le 15/05/2026 et le 31/08/2026 des moyennes et de la courbe par défaut (sans les traiter à part) ; garder l'ensemble du réseau TCL de S2 en justifiant l'impossibilité d'isoler la commune seule sans nouvelle source.
+- **Alternatives écartées :** garder des seuils arbitraires de 10 % et 25 % (même défaut qu'en T1-006 : un chiffre fixé à l'avance décide à la place de l'analyse visuelle) ; ajouter un contour GeoJSON externe pour filtrer la commune de Limoges dans S2 (alourdit le projet avec une source supplémentaire pour des lignes qui traversent l'agglomération) ; analyser à part deux jours isolés (15/05 et 31/08).
+- **Raison :** se concentrer sur une comparaison simple et lisible des jours ouvrés ordinaires entre période scolaire et les 5 grandes périodes de vacances, sans seuils artificiels ni source en plus.
