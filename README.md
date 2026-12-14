@@ -14,6 +14,26 @@ Concevoir des visualisations de données pour le web et une application interact
 **Paquet de thèses :** Mobilités et territoire  
 **Récit en ligne :** _lien GitHub Pages / Netlify à ajouter_
 
+## Voir le récit en local
+
+Le site lit ses données dans `data/processed/` : il faut le servir depuis la racine du dépôt, pas ouvrir `index.html` directement.
+
+```
+python -m http.server 8000
+```
+
+Puis ouvrir <http://localhost:8000/site/>.
+
+Pour refaire les données à partir des fichiers bruts : [scripts/README.md](scripts/README.md).
+
+## Avancement
+
+| Thèse | Statut | Où lire |
+|---|---|---|
+| 1 | Traitée : récit en ligne, verdict « nuancée » | [journal](decisions/these-1.md), `site/`, `scripts/these-1/` |
+| 2, 3, 5 | En cours | journaux dans `decisions/` |
+| 4 | Écartée (D-004) | [journal](decisions/these-4.md) |
+
 ## Thèses du paquet
 
 Ordre du sujet (non classé par difficulté : le classement est la décision D-001).
