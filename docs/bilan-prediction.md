@@ -8,4 +8,4 @@ Classement prévu par difficulté (D-001), de la plus difficile à la plus simpl
 | 2 | | | | |
 | 3 | | | | |
 | 4 | Écartée (D-004) | Sans objet | Sans objet | Sans objet |
-| 5 | | | | |
+| 5 | 3ᵉ sur 4 | Nuancée, confiance forte en été et moyenne aux petites vacances : baisse nette en été, plus faible aux petites vacances | Nuancée : −29,2 % en été (30 815 passages/j contre 43 535 en période scolaire) et −16,4 % à −16,6 % aux quatre petites vacances | Pronostic confirmé sur le sens et les deux paliers. Plus structuré que prévu pour le calcul : il a fallu croiser 13 versions GTFS archivées, le calendrier scolaire et le contour officiel de la commune de Limoges (S6, T5-006) |
