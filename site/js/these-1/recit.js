@@ -9,34 +9,34 @@
 export function creerRecit({ conteneur, courbe }) {
   const etapes = [...conteneur.querySelectorAll(".recit__etape")];
   const boutonsEtape = [...conteneur.querySelectorAll("[data-aller]")];
-  const precedent = conteneur.querySelector("[data-recit='precedent']");
-  const suivant = conteneur.querySelector("[data-recit='suivant']");
   const libre = conteneur.querySelector("[data-recit='libre']");
-  let actuelle = 0;
 
   function afficher(index) {
-    actuelle = Math.max(0, Math.min(etapes.length - 1, index));
+    const actuelle = Math.max(0, Math.min(etapes.length - 1, index));
     etapes.forEach((etape, i) => {
       etape.hidden = i !== actuelle;
     });
     boutonsEtape.forEach((bouton, i) => {
       bouton.setAttribute("aria-pressed", String(i === actuelle));
     });
-    precedent.disabled = actuelle === 0;
-    suivant.disabled = actuelle === etapes.length - 1;
     libre.setAttribute("aria-pressed", "false");
     courbe.montrerEtape({ ...etapes[actuelle].dataset });
   }
 
   boutonsEtape.forEach((bouton, i) => bouton.addEventListener("click", () => afficher(i)));
-  precedent.addEventListener("click", () => afficher(actuelle - 1));
-  suivant.addEventListener("click", () => afficher(actuelle + 1));
-  libre.addEventListener("click", () => {
+  function passerEnLibre() {
+    etapes.forEach((etape) => {
+      etape.hidden = true;
+    });
     boutonsEtape.forEach((bouton) => bouton.setAttribute("aria-pressed", "false"));
     libre.setAttribute("aria-pressed", "true");
     courbe.montrerEtape(null);
-  });
+  }
+
+  libre.addEventListener("click", passerEnLibre);
 
   conteneur.classList.add("recit--actif");
   afficher(0);
+
+  return { passerEnLibre };
 }

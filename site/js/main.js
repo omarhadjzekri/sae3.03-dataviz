@@ -13,10 +13,10 @@ async function these1() {
     const courbe = creerCourbePrix({
       zone,
       lecture: document.getElementById("t1-lecture"),
-      boutonsType: [...document.querySelectorAll("input[name='t1-type']")],
       series
     });
-    creerRecit({ conteneur: document.getElementById("t1-recit"), courbe });
+    const recit = creerRecit({ conteneur: document.getElementById("t1-recit"), courbe });
+    courbe.surEchap = recit.passerEnLibre;
     dessinerTableau(document.getElementById("t1-tableau"), series);
   } catch (erreur) {
     const message = document.createElement("p");

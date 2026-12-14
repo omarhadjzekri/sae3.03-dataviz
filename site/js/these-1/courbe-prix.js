@@ -1,9 +1,8 @@
 // Thèse 1 — courbe du prix médian au m² sur 12 mois glissants (D3, SVG)
 //
 // Interactions (journal, T1-010) :
-// - afficher les maisons, les appartements ou les deux ;
-// - survoler un mois (souris, toucher ou flèches du clavier) pour lire sa médiane et sa marge ;
-// - fixer un mois de référence (clic, Entrée) pour lire l'écart en % et savoir si les bandes se chevauchent ;
+// - survoler un mois (souris, toucher ou flèches du clavier) pour lire sa médiane ;
+// - fixer un mois de référence (clic, Entrée) pour lire l'écart en % ;
 // - les étapes du récit (recit.js) surlignent une période et posent une comparaison.
 
 import {
@@ -18,7 +17,6 @@ import {
 
 const d3 = window.d3;
 
-const CHANGEMENT_LIVRAISON = lireMois("2021-07");
 const MARGES = { haut: 28, droite: 104, bas: 34, gauche: 54 };
 const MARGES_ETROIT = { haut: 28, droite: 12, bas: 34, gauche: 46 };
 
@@ -27,12 +25,11 @@ function bandesSeChevauchent(a, b) {
   return a.basse <= b.haute && b.basse <= a.haute;
 }
 
-export function creerCourbePrix({ zone, lecture, boutonsType, series }) {
+export function creerCourbePrix({ zone, lecture, series }) {
   const mois = series[0].points.map((p) => p.date);
   const indexDe = new Map(series[0].points.map((p, i) => [p.cle, i]));
 
   const etat = {
-    visibles: new Set(series.map((s) => s.type)),
     curseur: null,
     references: new Map(),
     periode: null
@@ -58,7 +55,6 @@ export function creerCourbePrix({ zone, lecture, boutonsType, series }) {
     axeX: svg.append("g").attr("class", "axe axe--x"),
     axeY: svg.append("g").attr("class", "axe axe--y"),
     periode: svg.append("rect").attr("class", "periode"),
-    livraison: svg.append("g").attr("class", "repere-livraison"),
     series: svg.append("g").attr("class", "series"),
     reference: svg.append("g").attr("class", "reference"),
     curseur: svg.append("g").attr("class", "curseur").attr("visibility", "hidden"),
@@ -84,7 +80,7 @@ export function creerCourbePrix({ zone, lecture, boutonsType, series }) {
       .domain(d3.extent(mois))
       .range([m.gauche, largeur - m.droite]);
 
-    // Axe des prix à partir de 0, même échelle quel que soit le filtre.
+    // Axe des prix à partir de 0, pour ne pas grossir une petite variation.
     const maximum = d3.max(series, (s) => d3.max(s.points, (p) => p.haute));
     y = d3.scaleLinear()
       .domain([0, maximum])
@@ -111,20 +107,6 @@ export function creerCourbePrix({ zone, lecture, boutonsType, series }) {
     calques.axeX
       .attr("transform", `translate(0,${hauteur - m.bas})`)
       .call(d3.axisBottom(x).tickValues(annees).tickFormat(d3.timeFormat("%Y")).tickSizeOuter(0));
-
-    // Repère du changement de livraison DVF
-    const xLivraison = x(CHANGEMENT_LIVRAISON);
-    calques.livraison.selectAll("*").remove();
-    calques.livraison.append("line")
-      .attr("x1", xLivraison).attr("x2", xLivraison)
-      .attr("y1", m.haut - 10).attr("y2", hauteur - m.bas);
-    calques.livraison.append("text")
-      .attr("x", xLivraison + 5).attr("y", m.haut - 12)
-      .text(etroit ? "Livraison 2026 →" : "Livraison d'octobre 2026 →");
-    calques.livraison.append("text")
-      .attr("x", xLivraison - 5).attr("y", m.haut - 12)
-      .attr("text-anchor", "end")
-      .text(etroit ? "← Archives" : "← Anciennes livraisons");
 
     // Séries : bande d'incertitude, ligne, étiquette directe
     const aire = d3.area()
@@ -165,14 +147,7 @@ export function creerCourbePrix({ zone, lecture, boutonsType, series }) {
 
   // Mise à jour sans redessiner les axes ----------------------------------------------
 
-  function seriesVisibles() {
-    return series.filter((s) => etat.visibles.has(s.type));
-  }
-
   function mettreAJour() {
-    calques.series.selectAll("g.serie")
-      .attr("display", (s) => (etat.visibles.has(s.type) ? null : "none"));
-
     dessinerPeriode();
     dessinerReferences();
     dessinerCurseur();
@@ -194,35 +169,7 @@ export function creerCourbePrix({ zone, lecture, boutonsType, series }) {
   }
 
   function dessinerReferences() {
-    const visibles = seriesVisibles().filter((s) => etat.references.has(s.type));
-    const datesDistinctes = [...new Set(visibles.map((s) => etat.references.get(s.type)))];
-
-    calques.reference
-      .selectAll("line")
-      .data(datesDistinctes)
-      .join("line")
-      .attr("x1", (cle) => x(lireMois(cle)))
-      .attr("x2", (cle) => x(lireMois(cle)))
-      .attr("y1", dims.m.haut)
-      .attr("y2", dims.hauteur - dims.m.bas);
-
-    // Une étiquette par mois de référence, empilées si les types n'ont pas le même mois
-    const plusieurs = datesDistinctes.length > 1;
-    calques.reference
-      .selectAll("text")
-      .data(datesDistinctes)
-      .join("text")
-      .attr("x", (cle) => x(lireMois(cle)))
-      .attr("y", (cle, i) => dims.hauteur - dims.m.bas - 6 - i * 14)
-      .attr("text-anchor", (cle) => (x(lireMois(cle)) > dims.largeur / 2 ? "end" : "start"))
-      .attr("dx", (cle) => (x(lireMois(cle)) > dims.largeur / 2 ? -4 : 4))
-      .text((cle) => {
-        const types = visibles
-          .filter((s) => etat.references.get(s.type) === cle)
-          .map((s) => s.libelle.toLowerCase());
-        const pour = plusieurs ? ` ${types.join(", ")}` : "";
-        return `Référence${pour} : ${formatMoisCourt(lireMois(cle))}`;
-      });
+    const visibles = series.filter((s) => etat.references.has(s.type));
 
     calques.reference
       .selectAll("circle")
@@ -253,7 +200,7 @@ export function creerCourbePrix({ zone, lecture, boutonsType, series }) {
 
     calques.curseur
       .selectAll("circle")
-      .data(seriesVisibles(), (s) => s.type)
+      .data(series, (s) => s.type)
       .join("circle")
       .attr("class", (s) => `serie--${s.type}`)
       .attr("r", 5)
@@ -294,7 +241,7 @@ export function creerCourbePrix({ zone, lecture, boutonsType, series }) {
       return;
     }
     const date = mois[etat.curseur];
-    const phrases = seriesVisibles().map((serie) => {
+    const phrases = series.map((serie) => {
       const point = serie.points[etat.curseur];
       const comparaison = comparer(serie, point);
       let phrase = `${serie.libelle} : ${formatPrixM2(point.mediane)}, marge de ${formatNombre(point.basse)} à ${formatNombre(point.haute)}`;
@@ -310,9 +257,9 @@ export function creerCourbePrix({ zone, lecture, boutonsType, series }) {
     const date = mois[etat.curseur];
     const titre = document.createElement("p");
     titre.className = "infobulle__mois";
-    titre.textContent = `12 mois jusqu'à ${formatMois(date)}`;
+    titre.textContent = formatMois(date);
 
-    const lignes = seriesVisibles().map((serie) => {
+    const lignes = series.map((serie) => {
       const point = serie.points[etat.curseur];
       const bloc = document.createElement("p");
       bloc.className = "infobulle__ligne";
@@ -327,7 +274,7 @@ export function creerCourbePrix({ zone, lecture, boutonsType, series }) {
       valeur.textContent = formatPrixM2(point.mediane);
       const detail = document.createElement("span");
       detail.className = "infobulle__detail";
-      detail.textContent = `${serie.libelle} · marge de ${formatNombre(point.basse)} à ${formatNombre(point.haute)} · ${formatNombre(point.ventes)} ventes`;
+      detail.textContent = serie.libelle;
       texte.append(valeur, " ", detail);
 
       const comparaison = comparer(serie, point);
@@ -336,7 +283,7 @@ export function creerCourbePrix({ zone, lecture, boutonsType, series }) {
         ecart.className = "infobulle__ecart";
         ecart.textContent = comparaison.estReference
           ? "Mois de référence"
-          : `${formatEcart(comparaison.ecart)} vs ${formatMoisCourt(comparaison.reference.date)} · ${comparaison.chevauchement ? "bandes qui se chevauchent" : "bandes séparées"}`;
+          : `${formatEcart(comparaison.ecart)} vs ${formatMoisCourt(comparaison.reference.date)}`;
         texte.append(ecart);
       }
 
@@ -450,7 +397,12 @@ export function creerCourbePrix({ zone, lecture, boutonsType, series }) {
       fixerReference(cleMois(mois[actuel]));
       montrer(actuel, { bulle: true });
     } else if (evenement.key === "Escape") {
-      montrerEtape(null);
+      // Retour à l'exploration libre, boutons du récit compris.
+      if (api.surEchap) {
+        api.surEchap();
+      } else {
+        montrerEtape(null);
+      }
     }
   });
 
@@ -464,18 +416,6 @@ export function creerCourbePrix({ zone, lecture, boutonsType, series }) {
     infobulle.hidden = true;
   });
 
-  boutonsType.forEach((bouton) => {
-    bouton.addEventListener("change", () => {
-      etat.visibles = bouton.value === "les-deux"
-        ? new Set(series.map((s) => s.type))
-        : new Set([bouton.value]);
-      mettreAJour();
-      if (!infobulle.hidden) {
-        remplirInfobulle();
-      }
-    });
-  });
-
   // Redessin à chaque changement de largeur
   let largeurPrecedente = 0;
   new ResizeObserver(() => {
@@ -486,7 +426,9 @@ export function creerCourbePrix({ zone, lecture, boutonsType, series }) {
     }
   }).observe(zone);
 
+  const api = { montrerEtape, surEchap: null };
+
   dessiner();
 
-  return { montrerEtape };
+  return api;
 }

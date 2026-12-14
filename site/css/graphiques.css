@@ -5,151 +5,81 @@
 .graphique {
   /* La figure déborde de la colonne de texte sur grand écran */
   width: min(var(--largeur-large), calc(100vw - 2 * var(--marge)));
-  margin: 1.5rem 0;
+  margin: 1.5rem 0 2rem;
   margin-left: 50%;
   padding: clamp(1rem, 3vw, 1.75rem);
-  border: 1px solid var(--filet);
-  border-radius: var(--rayon);
-  background: var(--fond-carte);
+  border: 3px solid var(--encre);
+  background: var(--carte);
+  box-shadow: var(--ombre);
   transform: translateX(-50%);
 }
 
-/* Récit guidé : étapes au-dessus du graphique */
+/* Récit guidé : onglets d'étapes ----------------------------------------------- */
 
 .recit {
   margin-bottom: 1.25rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--filet);
 }
 
+/* Les filets entre onglets viennent de l'écart de la grille sur fond noir */
 .recit__nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-bottom: 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  gap: 2px;
+  margin-bottom: 1rem;
+  border: var(--trait);
+  background: var(--encre);
 }
 
-.recit__nav button,
-.recit__suite button {
-  padding: 0.35rem 0.8rem;
-  border: 1px solid var(--cobalt);
-  border-radius: 999px;
-  font: inherit;
-  font-size: 0.9rem;
-  color: var(--cobalt);
-  background: var(--fond-carte);
+.recit__nav button {
+  padding: 0.5rem 0.8rem;
+  border: 0;
+  font-family: var(--police-titre);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--encre);
+  background: var(--carte);
   cursor: pointer;
 }
 
-.recit__nav button:hover,
-.recit__suite button:hover:enabled {
-  background: #e8eef7;
+.recit__nav button:hover {
+  background: var(--jaune-pale);
 }
 
 .recit__nav button[aria-pressed="true"] {
-  color: #ffffff;
-  background: var(--cobalt);
-}
-
-.recit__nav .bouton-discret {
-  border-color: var(--filet);
-  color: var(--encre-douce);
-}
-
-.recit__nav .bouton-discret[aria-pressed="true"] {
-  border-color: var(--encre-douce);
-  color: #ffffff;
-  background: var(--encre-douce);
-}
-
-.recit__suite button:disabled {
-  border-color: var(--filet);
-  color: var(--encre-douce);
-  cursor: default;
-  opacity: 0.6;
+  color: var(--carte);
+  background: var(--encre);
 }
 
 .recit__etape h4 {
-  margin: 0 0 0.25rem;
-  font-family: var(--police-titre);
-  font-size: 1.25rem;
+  margin: 0 0 0.3rem;
+  font-size: clamp(1.6rem, 3.5vw, 2.1rem);
+  text-transform: uppercase;
 }
 
 .recit__etape p {
-  max-width: 40rem;
-  margin: 0 0 0.75rem;
-  font-size: 1.05rem;
+  max-width: 38rem;
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.55;
 }
 
-/* Sans JavaScript, les boutons ne servent à rien : on ne les montre qu'une fois le récit actif */
-.recit:not(.recit--actif) .recit__nav,
-.recit:not(.recit--actif) .recit__suite {
+/* Sans JavaScript, toutes les étapes se lisent comme un texte, sans onglets */
+.recit:not(.recit--actif) .recit__nav {
   display: none;
 }
 
-.recit__suite {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0;
+.recit:not(.recit--actif) .recit__etape + .recit__etape {
+  margin-top: 1rem;
 }
 
-/* Filtre maisons / appartements */
-
-.bascule {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-  margin: 0 0 1rem;
-  padding: 0;
-  border: 0;
-}
-
-.bascule legend {
-  width: 100%;
-  margin: 0 0 0.35rem;
-  padding: 0;
-  font-size: 0.8rem;
-  font-weight: 650;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--encre-douce);
-}
-
-.bascule label {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.35rem 0.8rem;
-  border: 1px solid var(--filet);
-  border-radius: 999px;
-  font-size: 0.95rem;
-  cursor: pointer;
-}
-
-.bascule input {
-  accent-color: var(--cobalt);
-  margin: 0;
-}
-
-.bascule label:has(input:checked) {
-  border-color: var(--cobalt);
-  background: #e8eef7;
-}
-
-.bascule label:has(input:focus-visible) {
-  outline: 3px solid var(--cobalt);
-  outline-offset: 2px;
-}
-
-/* Zone de dessin */
+/* Zone de dessin ----------------------------------------------------------------- */
 
 .graphique__unite {
   margin: 0 0 0.25rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--encre-douce);
+  font-family: var(--police-titre);
+  font-size: 0.95rem;
+  font-weight: 700;
 }
 
 .graphique__zone {
@@ -172,20 +102,21 @@
 
 .graphique__attente {
   padding: 6rem 0;
+  font-family: var(--police-titre);
   text-align: center;
+}
+
+.graphique__aide {
+  margin: 0.5rem 0 1rem;
+  font-family: var(--police-titre);
+  font-size: 0.85rem;
   color: var(--encre-douce);
 }
 
-.graphique__lecture {
-  min-height: 3.2em;
-  margin: 0.75rem 0 1rem;
-  padding: 0.6rem 0.9rem;
-  border-radius: var(--rayon);
-  font-size: 0.95rem;
-  background: var(--fond-doux);
-}
-
 .graphique figcaption {
+  padding-top: 0.75rem;
+  border-top: var(--trait);
+  font-family: var(--police-titre);
   font-size: 0.85rem;
   line-height: 1.5;
   color: var(--encre-douce);
@@ -193,25 +124,26 @@
 
 .graphique figcaption .source {
   display: block;
-  margin-bottom: 0.35rem;
-  font-weight: 600;
+  font-weight: 700;
+  color: var(--encre);
 }
 
-/* Éléments SVG */
+/* Éléments SVG ------------------------------------------------------------------- */
 
 .axe text {
-  font-family: var(--police-texte);
+  font-family: var(--police-titre);
   font-size: 12px;
-  fill: var(--encre-douce);
+  fill: var(--encre);
 }
 
 .axe line,
 .axe path {
-  stroke: var(--filet);
+  stroke: var(--encre);
 }
 
 .grille line {
-  stroke: #ece6da;
+  stroke: #ddd8ca;
+  stroke-dasharray: 2 3;
 }
 
 .serie--Maison {
@@ -224,81 +156,58 @@
 
 .serie__bande {
   fill: currentcolor;
-  fill-opacity: 0.16;
+  fill-opacity: 0.18;
 }
 
 .serie__ligne {
   fill: none;
   stroke: currentcolor;
-  stroke-width: 2.25;
+  stroke-width: 3;
   stroke-linejoin: round;
   stroke-linecap: round;
 }
 
 .serie__etiquette {
-  font-family: var(--police-texte);
-  font-size: 13px;
-  font-weight: 650;
+  font-family: var(--police-titre);
+  font-size: 15px;
+  font-weight: 700;
   fill: var(--encre);
 }
 
-.serie__repere {
-  fill: currentcolor;
-}
-
 .periode {
-  fill: #f3e7c9;
-  fill-opacity: 0.6;
-}
-
-.repere-livraison line {
-  stroke: var(--encre-douce);
-  stroke-dasharray: 4 4;
-}
-
-.repere-livraison text,
-.reference text {
-  font-family: var(--police-texte);
-  font-size: 11px;
-  fill: var(--encre-douce);
-}
-
-.reference line {
-  stroke: var(--encre);
-  stroke-width: 1.5;
+  fill: var(--jaune-pale);
 }
 
 .reference circle {
-  fill: var(--fond-carte);
+  fill: var(--carte);
   stroke: currentcolor;
-  stroke-width: 2.5;
+  stroke-width: 3;
 }
 
 .curseur line {
   stroke: var(--encre);
-  stroke-width: 1;
+  stroke-width: 1.5;
 }
 
 .curseur circle {
   fill: currentcolor;
-  stroke: var(--fond-carte);
+  stroke: var(--carte);
   stroke-width: 2;
 }
 
-/* Infobulle */
+/* Infobulle ---------------------------------------------------------------------- */
 
 .infobulle {
   position: absolute;
   z-index: 2;
-  min-width: 13rem;
-  max-width: 17rem;
-  padding: 0.6rem 0.75rem;
-  border: 1px solid var(--filet);
-  border-radius: var(--rayon);
-  font-size: 0.85rem;
-  line-height: 1.4;
-  background: var(--fond-carte);
-  box-shadow: 0 4px 14px rgb(29 36 48 / 15%);
+  min-width: 10rem;
+  padding: 0.5rem 0.7rem;
+  border: var(--trait);
+  font-family: var(--police-titre);
+  font-size: 0.9rem;
+  line-height: 1.35;
+  background: var(--carte);
+  box-shadow: 4px 4px 0 var(--encre);
   pointer-events: none;
 }
 
@@ -307,15 +216,16 @@
 }
 
 .infobulle__mois {
-  margin: 0 0 0.35rem;
+  margin: 0 0 0.3rem;
   font-weight: 700;
+  text-transform: uppercase;
 }
 
 .infobulle__ligne {
   display: grid;
   grid-template-columns: 1rem 1fr;
   gap: 0.4rem;
-  margin: 0.3rem 0 0;
+  margin: 0.25rem 0 0;
 }
 
 .infobulle__cle {
@@ -323,7 +233,6 @@
   height: 0;
   margin-top: 0.6em;
   border-top: 3px solid currentcolor;
-  border-radius: 2px;
 }
 
 .infobulle__valeur {
@@ -332,13 +241,12 @@
 }
 
 .infobulle__detail {
-  display: block;
   color: var(--encre-douce);
 }
 
 .infobulle__ecart {
   display: block;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 @media (forced-colors: active) {
