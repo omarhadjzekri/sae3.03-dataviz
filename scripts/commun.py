@@ -4,9 +4,14 @@ Seulement la bibliothèque standard de Python (3.10 ou plus récent).
 """
 
 import shutil
+import sys
 import time
 import urllib.request
 from pathlib import Path
+
+# Affichage en UTF-8 : la console Windows ne sait pas écrire « → » ou « — » sans cela.
+sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
 
 # Racine du dépôt (le dossier qui contient scripts/)
 RACINE = Path(__file__).resolve().parent.parent
