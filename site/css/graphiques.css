@@ -154,6 +154,89 @@
   color: var(--serie-appartement);
 }
 
+.serie--Bus,
+.serie--Scolaire {
+  color: var(--serie-appartement);
+}
+
+.serie--Vacances {
+  color: var(--serie-maison);
+}
+
+.graphique__controles {
+  margin: 0 0 1rem;
+}
+
+.bouton-filtre {
+  padding: 0.45rem 0.9rem;
+  border: var(--trait);
+  font-family: var(--police-titre);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--encre);
+  background: var(--carte);
+  box-shadow: 3px 3px 0 var(--encre);
+  cursor: pointer;
+}
+
+.bouton-filtre:hover {
+  background: var(--jaune-pale);
+}
+
+.bouton-filtre[aria-pressed="true"] {
+  color: var(--carte);
+  background: var(--encre);
+}
+
+.vacance-bande__nom {
+  font-family: var(--police-titre);
+  font-size: 12px;
+  font-weight: 700;
+  fill: var(--encre-douce);
+}
+
+.points-exclus circle {
+  fill: var(--encre-douce);
+  fill-opacity: 0.7;
+}
+
+.graphique__sous-titre {
+  margin: 1.5rem 0 0.25rem;
+  font-family: var(--police-titre);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.graphique__zone--barres {
+  min-height: 14rem;
+}
+
+.barre__rect {
+  fill: currentcolor;
+}
+
+.barre--active .barre__rect {
+  stroke: var(--encre);
+  stroke-width: 2.5;
+}
+
+.barre__valeur,
+.barre__ecart {
+  font-family: var(--police-titre);
+  font-variant-numeric: tabular-nums;
+  fill: var(--encre);
+}
+
+.barre__valeur {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.barre__ecart {
+  font-size: 11px;
+  fill: var(--encre-douce);
+}
+
 .serie__bande {
   fill: currentcolor;
   fill-opacity: 0.18;

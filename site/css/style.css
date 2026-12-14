@@ -235,7 +235,8 @@ mark {
   background: var(--carte);
 }
 
-.sommaire a:hover {
+.sommaire a:hover,
+.sommaire a[aria-current="page"] {
   color: var(--papier);
   background: var(--encre);
 }
@@ -254,6 +255,7 @@ main {
   padding: clamp(3rem, 8vw, 5rem) 0;
 }
 
+.these + .these,
 .these + .iagraphie {
   border-top: var(--trait);
 }
