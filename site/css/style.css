@@ -1,52 +1,368 @@
+/* ==========================================================================
+   Récit de données — styles généraux
+   Palette inspirée de la porcelaine de Limoges : fond blanc cassé,
+   encre bleu de cobalt, rouge de tuile pour les accents.
+   ========================================================================== */
+
 :root {
-  --fond: #ffffff;
-  --texte: #1a1a1a;
-  --accent: #0072b2;
-  --max: 46rem;
+  /* Couleurs */
+  --fond: #fbf8f2;
+  --fond-carte: #ffffff;
+  --fond-doux: #f1ece2;
+  --encre: #1d2430;
+  --encre-douce: #4a5361;
+  --filet: #d9d1c3;
+  --cobalt: #1f4e8c;
+  --cobalt-fonce: #163a69;
+  --tuile: #a8431a;
+
+  /* Couleurs des séries (palette vérifiée pour le daltonisme) */
+  --serie-maison: #c0501f;
+  --serie-appartement: #1f5fa8;
+
+  /* Étiquettes de verdict */
+  --nuancee: #7a5300;
+  --nuancee-fond: #fbecc5;
+
+  /* Typographie */
+  --police-titre: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --police-texte: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Mise en page */
+  --largeur-texte: 44rem;
+  --largeur-large: 62rem;
+  --marge: clamp(1rem, 4vw, 2rem);
+  --rayon: 0.5rem;
 }
 
-* { box-sizing: border-box; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
 
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
-  line-height: 1.6;
-  color: var(--texte);
+  font-family: var(--police-texte);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--encre);
   background: var(--fond);
 }
 
-header, main, footer {
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: 1rem;
+h1,
+h2,
+h3 {
+  font-family: var(--police-titre);
+  line-height: 1.2;
+  color: var(--encre);
 }
 
-nav ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  padding: 0;
-  list-style: none;
+h1 {
+  margin: 0.25rem 0 1rem;
+  font-size: clamp(2rem, 5vw, 3.1rem);
 }
 
-a { color: var(--accent); }
+h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+}
 
-a:focus-visible {
-  outline: 3px solid var(--accent);
+h3 {
+  margin: 2.5rem 0 0.75rem;
+  font-size: 1.4rem;
+}
+
+p,
+ul,
+ol,
+dl {
+  margin: 0 0 1rem;
+}
+
+li + li {
+  margin-top: 0.35rem;
+}
+
+a {
+  color: var(--cobalt);
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  color: var(--cobalt-fonce);
+}
+
+:focus-visible {
+  outline: 3px solid var(--cobalt);
   outline-offset: 2px;
 }
 
-.skip {
-  position: absolute;
-  left: -999px;
+strong {
+  font-weight: 650;
 }
 
-.skip:focus { left: 1rem; top: 1rem; }
+/* Lien d'évitement --------------------------------------------------------- */
 
-table { width: 100%; border-collapse: collapse; }
+.evitement {
+  position: absolute;
+  top: -10rem;
+  left: 1rem;
+  z-index: 10;
+  padding: 0.5rem 1rem;
+  background: var(--encre);
+  color: var(--fond);
+}
 
-th, td {
-  padding: 0.5rem;
-  border: 1px solid #cccccc;
+.evitement:focus {
+  top: 1rem;
+}
+
+/* En-tête ------------------------------------------------------------------ */
+
+.entete {
+  border-bottom: 1px solid var(--filet);
+  background: var(--fond-doux);
+}
+
+.entete__interieur {
+  max-width: var(--largeur-texte);
+  margin: 0 auto;
+  padding: clamp(2rem, 7vw, 4.5rem) var(--marge) 1.5rem;
+}
+
+.surtitre,
+.these__numero {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tuile);
+}
+
+.chapo {
+  font-size: 1.2rem;
+  color: var(--encre-douce);
+}
+
+.credits {
+  font-size: 0.9rem;
+  color: var(--encre-douce);
+}
+
+.sommaire {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  border-top: 1px solid var(--filet);
+  background: var(--fond-doux);
+}
+
+.sommaire ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  max-width: var(--largeur-texte);
+  margin: 0 auto;
+  padding: 0.6rem var(--marge);
+  list-style: none;
+}
+
+.sommaire li + li {
+  margin-top: 0;
+}
+
+.sommaire a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sommaire a:hover {
+  text-decoration: underline;
+}
+
+/* Contenu ------------------------------------------------------------------ */
+
+main {
+  padding: 0 var(--marge);
+  overflow-x: clip;
+}
+
+.these,
+.iagraphie {
+  max-width: var(--largeur-texte);
+  margin: 0 auto;
+  padding: 3rem 0;
+}
+
+.these + .iagraphie {
+  border-top: 1px solid var(--filet);
+}
+
+.these__entete {
+  margin-bottom: 1.5rem;
+}
+
+.these__entete h2 {
+  margin-top: 0.25rem;
+}
+
+.sources,
+.objections {
+  display: grid;
+  gap: 1rem;
+}
+
+.sources div,
+.objections div {
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--cobalt);
+  border-radius: 0 var(--rayon) var(--rayon) 0;
+  background: var(--fond-carte);
+}
+
+.objections div {
+  border-left-color: var(--filet);
+}
+
+dt {
+  font-weight: 650;
+}
+
+dd {
+  margin: 0.25rem 0 0;
+}
+
+.renvoi {
+  font-size: 0.95rem;
+  color: var(--encre-douce);
+}
+
+.limites {
+  margin-top: 1.5rem;
+}
+
+/* Dépliants et tableaux ---------------------------------------------------- */
+
+.depliant {
+  margin: 1rem 0;
+  border: 1px solid var(--filet);
+  border-radius: var(--rayon);
+  background: var(--fond-carte);
+}
+
+.depliant summary {
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.depliant[open] summary {
+  border-bottom: 1px solid var(--filet);
+}
+
+.depliant > p,
+.depliant > .tableau-defilant {
+  margin: 0;
+  padding: 0.75rem 1rem;
+}
+
+.tableau-defilant {
+  max-height: 28rem;
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+caption {
+  padding-bottom: 0.5rem;
+  font-weight: 600;
   text-align: left;
+}
+
+th,
+td {
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid var(--filet);
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th {
+  position: sticky;
+  top: 0;
+  background: var(--fond-doux);
+}
+
+.nombre {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Verdict ------------------------------------------------------------------ */
+
+.verdict {
+  margin-top: 2.5rem;
+  padding: 0.5rem 1.5rem 1rem;
+  border: 2px solid var(--encre);
+  border-radius: var(--rayon);
+  background: var(--fond-carte);
+}
+
+.verdict h3 {
+  margin-top: 1rem;
+}
+
+.etiquette {
+  display: inline-block;
+  padding: 0.1em 0.5em;
+  border-radius: 999px;
+  font-family: var(--police-texte);
+  font-size: 0.85em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.etiquette--nuancee {
+  color: var(--nuancee);
+  background: var(--nuancee-fond);
+}
+
+.verdict__conclusion {
+  font-family: var(--police-titre);
+  font-size: 1.2rem;
+}
+
+/* Pied de page ------------------------------------------------------------- */
+
+.pied {
+  padding: 2rem var(--marge);
+  border-top: 1px solid var(--filet);
+  background: var(--fond-doux);
+  font-size: 0.9rem;
+  color: var(--encre-douce);
+  text-align: center;
+}
+
+.pied p {
+  max-width: var(--largeur-texte);
+  margin: 0 auto 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

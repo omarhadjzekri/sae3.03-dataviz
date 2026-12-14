@@ -1,0 +1,353 @@
+/* ==========================================================================
+   Graphiques — styles communs à toutes les visualisations
+   ========================================================================== */
+
+.graphique {
+  /* La figure déborde de la colonne de texte sur grand écran */
+  width: min(var(--largeur-large), calc(100vw - 2 * var(--marge)));
+  margin: 1.5rem 0;
+  margin-left: 50%;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid var(--filet);
+  border-radius: var(--rayon);
+  background: var(--fond-carte);
+  transform: translateX(-50%);
+}
+
+/* Récit guidé : étapes au-dessus du graphique */
+
+.recit {
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--filet);
+}
+
+.recit__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.recit__nav button,
+.recit__suite button {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--cobalt);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--cobalt);
+  background: var(--fond-carte);
+  cursor: pointer;
+}
+
+.recit__nav button:hover,
+.recit__suite button:hover:enabled {
+  background: #e8eef7;
+}
+
+.recit__nav button[aria-pressed="true"] {
+  color: #ffffff;
+  background: var(--cobalt);
+}
+
+.recit__nav .bouton-discret {
+  border-color: var(--filet);
+  color: var(--encre-douce);
+}
+
+.recit__nav .bouton-discret[aria-pressed="true"] {
+  border-color: var(--encre-douce);
+  color: #ffffff;
+  background: var(--encre-douce);
+}
+
+.recit__suite button:disabled {
+  border-color: var(--filet);
+  color: var(--encre-douce);
+  cursor: default;
+  opacity: 0.6;
+}
+
+.recit__etape h4 {
+  margin: 0 0 0.25rem;
+  font-family: var(--police-titre);
+  font-size: 1.25rem;
+}
+
+.recit__etape p {
+  max-width: 40rem;
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+}
+
+/* Sans JavaScript, les boutons ne servent à rien : on ne les montre qu'une fois le récit actif */
+.recit:not(.recit--actif) .recit__nav,
+.recit:not(.recit--actif) .recit__suite {
+  display: none;
+}
+
+.recit__suite {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+/* Filtre maisons / appartements */
+
+.bascule {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+}
+
+.bascule legend {
+  width: 100%;
+  margin: 0 0 0.35rem;
+  padding: 0;
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--encre-douce);
+}
+
+.bascule label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--filet);
+  border-radius: 999px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.bascule input {
+  accent-color: var(--cobalt);
+  margin: 0;
+}
+
+.bascule label:has(input:checked) {
+  border-color: var(--cobalt);
+  background: #e8eef7;
+}
+
+.bascule label:has(input:focus-visible) {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+/* Zone de dessin */
+
+.graphique__unite {
+  margin: 0 0 0.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--encre-douce);
+}
+
+.graphique__zone {
+  position: relative;
+  min-height: 18rem;
+}
+
+.graphique__zone svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  touch-action: pan-y;
+}
+
+.graphique__zone svg:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 4px;
+}
+
+.graphique__attente {
+  padding: 6rem 0;
+  text-align: center;
+  color: var(--encre-douce);
+}
+
+.graphique__lecture {
+  min-height: 3.2em;
+  margin: 0.75rem 0 1rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--rayon);
+  font-size: 0.95rem;
+  background: var(--fond-doux);
+}
+
+.graphique figcaption {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--encre-douce);
+}
+
+.graphique figcaption .source {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+/* Éléments SVG */
+
+.axe text {
+  font-family: var(--police-texte);
+  font-size: 12px;
+  fill: var(--encre-douce);
+}
+
+.axe line,
+.axe path {
+  stroke: var(--filet);
+}
+
+.grille line {
+  stroke: #ece6da;
+}
+
+.serie--Maison {
+  color: var(--serie-maison);
+}
+
+.serie--Appartement {
+  color: var(--serie-appartement);
+}
+
+.serie__bande {
+  fill: currentcolor;
+  fill-opacity: 0.16;
+}
+
+.serie__ligne {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.25;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.serie__etiquette {
+  font-family: var(--police-texte);
+  font-size: 13px;
+  font-weight: 650;
+  fill: var(--encre);
+}
+
+.serie__repere {
+  fill: currentcolor;
+}
+
+.periode {
+  fill: #f3e7c9;
+  fill-opacity: 0.6;
+}
+
+.repere-livraison line {
+  stroke: var(--encre-douce);
+  stroke-dasharray: 4 4;
+}
+
+.repere-livraison text,
+.reference text {
+  font-family: var(--police-texte);
+  font-size: 11px;
+  fill: var(--encre-douce);
+}
+
+.reference line {
+  stroke: var(--encre);
+  stroke-width: 1.5;
+}
+
+.reference circle {
+  fill: var(--fond-carte);
+  stroke: currentcolor;
+  stroke-width: 2.5;
+}
+
+.curseur line {
+  stroke: var(--encre);
+  stroke-width: 1;
+}
+
+.curseur circle {
+  fill: currentcolor;
+  stroke: var(--fond-carte);
+  stroke-width: 2;
+}
+
+/* Infobulle */
+
+.infobulle {
+  position: absolute;
+  z-index: 2;
+  min-width: 13rem;
+  max-width: 17rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--filet);
+  border-radius: var(--rayon);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  background: var(--fond-carte);
+  box-shadow: 0 4px 14px rgb(29 36 48 / 15%);
+  pointer-events: none;
+}
+
+.infobulle[hidden] {
+  display: none;
+}
+
+.infobulle__mois {
+  margin: 0 0 0.35rem;
+  font-weight: 700;
+}
+
+.infobulle__ligne {
+  display: grid;
+  grid-template-columns: 1rem 1fr;
+  gap: 0.4rem;
+  margin: 0.3rem 0 0;
+}
+
+.infobulle__cle {
+  width: 1rem;
+  height: 0;
+  margin-top: 0.6em;
+  border-top: 3px solid currentcolor;
+  border-radius: 2px;
+}
+
+.infobulle__valeur {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.infobulle__detail {
+  display: block;
+  color: var(--encre-douce);
+}
+
+.infobulle__ecart {
+  display: block;
+  font-weight: 600;
+}
+
+@media (forced-colors: active) {
+  .serie__ligne,
+  .reference circle {
+    stroke: CanvasText;
+  }
+
+  .serie__bande {
+    fill: GrayText;
+  }
+}
