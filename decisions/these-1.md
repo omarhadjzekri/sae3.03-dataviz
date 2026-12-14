@@ -52,7 +52,7 @@ Statut : traitée
 | Barres du prix par année | Simple | Ne montre pas le moment du retournement |
 | Carte des prix par quartier | Montre où sont les prix | Ne montre pas l'évolution dans le temps, qui est la question |
 
-**Choix retenu :** la médiane des 12 derniers mois, mois par mois, en euros de juin 2026, de juillet 2015 à juin 2026, une ligne pour les maisons et une pour les appartements, avec la bande d'incertitude à 95 %. Une ligne verticale marque juillet 2021, où l'on passe des anciennes livraisons à celle d'octobre 2026. L'axe des prix part de 0, pour ne pas grossir une petite variation. Interaction : afficher maisons, appartements ou les deux, survoler un mois (à la souris ou au clavier) pour lire sa médiane et sa marge d'incertitude, et suivre un récit en quatre étapes (voir T1-010).
+**Choix retenu :** la médiane des 12 derniers mois, mois par mois, en euros de juin 2026, de juillet 2015 à juin 2026, une ligne pour les maisons et une pour les appartements, toujours affichées ensemble, avec la bande d'incertitude à 95 %. La légende indique que les ventes d'avant juillet 2021 viennent des anciennes livraisons. L'axe des prix part de 0, pour ne pas grossir une petite variation. Interaction : suivre un récit en quatre étapes, survoler un mois (à la souris ou au clavier) pour lire sa médiane et sa marge d'incertitude, et fixer un mois de référence pour lire l'écart en % (voir T1-010 et T1-011).
 
 ## 4. Pronostic (verdict pressenti, confiance, ce qui ferait changer d'avis)
 
@@ -133,3 +133,8 @@ Médiane des 12 derniers mois, en euros de juin 2026 (`data/processed/these-1-pr
 - **Décision :** la courbe se lit d'abord comme un récit en quatre étapes : 2016-2019 (prix stables), 2020-2022 (hausse), depuis 2022 (baisse depuis le plus haut niveau), la dernière année (juin 2025 / juin 2026). Chaque étape surligne sa période, fixe un mois de référence et affiche l'écart en % et si les bandes d'incertitude se chevauchent. Le lecteur peut ensuite explorer seul : choix maisons / appartements / les deux, survol à la souris ou au clavier (flèches), clic ou touche Entrée pour fixer sa propre référence. Un tableau de toutes les valeurs sert d'alternative textuelle.
 - **Alternatives écartées :** le survol seul (le lecteur doit calculer l'écart et comparer les bandes de tête) ; un curseur pour choisir la période affichée (permet de montrer une période qui arrange la thèse, piège cité par les consignes) ; un bouton pour revenir aux euros courants (écarté en T1-009).
 - **Raison :** les trois questions du cadrage (partie 1) se lisent directement sur la courbe, dans l'ordre du récit : hausse puis baisse, bandes séparées ou non, baisse sur les 12 derniers mois.
+
+### T1-011 — 2026-12-14 15:45 — Courbe simplifiée sur le site
+- **Décision :** retirer le choix maisons / appartements / les deux : les deux courbes restent toujours affichées. Retirer la ligne verticale de juillet 2021 et écrire dans la légende que les ventes d'avant juillet 2021 viennent des anciennes livraisons (modifie T1-010 et la partie 3).
+- **Alternatives écartées :** garder le choix (masquer une courbe ne prouve rien de plus, et le verdict compare justement les deux types) ; garder la ligne verticale (une marque de plus sur la courbe, alors qu'aucun saut n'apparaît en juillet 2021, voir T1-008).
+- **Raison :** les consignes demandent une interaction qui sert la démonstration, pas une interaction décorative. Le récit en quatre étapes, le survol et le mois de référence suffisent à répondre aux trois questions du cadrage.
