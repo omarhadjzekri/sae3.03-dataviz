@@ -47,7 +47,24 @@ Statut : traitée
 
 ## 6. Après exécution : pronostic vs résultats
 
-À remplir après exécution.
+Passages de bus prévus par jour aux arrêts situés dans Limoges, jours de semaine ordinaires (`data/processed/these-5-passages-quotidiens.csv`).
+
+| Période | Jours comptés | Moyenne (passages/j) | Écart vs période scolaire |
+|---|---|---|---|
+| Période scolaire | 174 | 43 535 | — |
+| Toussaint | 10 | 36 302 | −16,6 % |
+| Noël | 8 | 36 379 | −16,4 % |
+| Hiver | 10 | 36 379 | −16,4 % |
+| Printemps | 9 | 36 379 | −16,4 % |
+| Été | 39 | 30 815 | −29,2 % |
+
+1. **L'offre baisse-t-elle pendant toutes les vacances ?** Oui : il n'y a aucune vacance au niveau de la période scolaire. En semaine ordinaire, la période scolaire tourne autour de 43 535 passages par jour (de 41 606 à 43 872), contre 36 302 à 36 379 aux petites vacances et 30 815 en été.
+2. **La baisse est-elle la même partout ?** Non : elle se fait en deux paliers nets. Les quatre petites vacances sont quasi identiques (−16,4 % à −16,6 %), tandis que l'été creuse beaucoup plus (−29,2 %, soit près d'un tiers de passages en moins).
+3. **Et les jours exclus (115 jours) ?** 104 week-ends (8 206 à 31 527 passages), 9 jours fériés en semaine (0 le 1er mai, jusqu'à 8 212), le pont de l'Ascension le 15 mai (36 565, niveau petites vacances) et la pré-rentrée du 31 août (43 852, niveau scolaire).
+
+- **Pronostic :** nuancée, confiance forte pour l'été et moyenne pour les petites vacances. Baisse marquée en été, plus modérée aux petites vacances.
+- **Ce qui s'est passé :** le pronostic est confirmé dans le sens comme dans l'ordre de grandeur : −29,2 % en été et −16,4 % à −16,6 % aux petites vacances.
+- **Verdict : nuancée.** L'offre de bus baisse bien pendant toutes les vacances scolaires à Limoges, mais la baisse n'est forte qu'en été (−29 %), et nettement plus modérée pendant les quatre petites vacances (−16 %).
 
 ## Entrées
 
