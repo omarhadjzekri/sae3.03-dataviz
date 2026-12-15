@@ -9,7 +9,7 @@ Six sources couvrent les quatre thèses traitées (T1, T2, T3, T5). Toutes sont 
 | S3 | Calendrier scolaire de Limoges | Ministère de l'Éducation nationale | T5 |
 | S4 | Rapports annuels de l'exploitant du réseau TCL | STCLM, publiés par Limoges Métropole | T2, T5 (contexte) |
 | S5 | Indice des prix à la consommation | INSEE | T1 |
-| S6 | Contour officiel de la commune de Limoges (`87085`) | IGN / Etalab (`geo.api.gouv.fr`) | T5 |
+| S6 | Contour officiel de la commune de Limoges (`87085`) | IGN / Etalab (`geo.api.gouv.fr`) | T3, T5 |
 
 ---
 
@@ -90,8 +90,8 @@ Licence Ouverte 2.0 : réutilisation libre, à condition de citer « DGFiP, Dema
 - **T2** « À Limoges, un logement proche d'une ligne de bus fréquente se vend plus cher. »
   Usage : repérer les arrêts desservis par des lignes fréquentes.
 - **T3** « Le réseau de bus de Limoges concentre son offre dans le centre-ville. »
-  Usage : compter les passages de bus selon la distance au centre-ville.
-  Définition du centre-ville : la zone à moins de 1 km de l'hôtel de ville (place Léon-Betoulle, latitude 45,8271, longitude 1,2594, d'après la Base Adresse Nationale). Ce cercle englobe l'hypercentre (place Winston-Churchill à ~640 m ; la gare des Bénédictins, à ~1,2 km, reste en dehors) ; l'hôtel de ville étant situé au bord sud des boulevards, le cercle déborde toutefois au sud de la Vienne. On prend l'hôtel de ville et non la place Winston-Churchill, où se croisent la plupart des lignes de bus, pour ne pas choisir un centre qui favorise d'avance la thèse ; dans T3, le rayon est aussi testé à 1,5 et 2 km.
+  Usage : compter les passages de bus aux arrêts situés dans la commune de Limoges (filtrés avec S6) le mardi 24/11/2026 (version du 20/11/2026), selon leur distance au centre-ville.
+  Définition du centre-ville : la zone à moins de 1 km de l'arrêt *Mairie* de S2, devant l'hôtel de ville (latitude 45,8272, longitude 1,2601). Ce cercle englobe l'hypercentre (place Winston-Churchill à 675 m ; la gare des Bénédictins, à 1,1 km, reste en dehors) ; l'hôtel de ville étant situé au bord sud des boulevards, le cercle déborde toutefois au sud de la Vienne. On prend l'hôtel de ville et non la place Winston-Churchill, où se croisent la plupart des lignes de bus, pour ne pas choisir un centre qui favorise d'avance la thèse ; sur le site, le rayon se règle de 0,5 à 2,5 km (T3-001, T3-002).
 - **T5** « L'offre de bus à Limoges baisse fortement pendant les vacances scolaires. »
   Usage : compter les passages aux arrêts situés dans la commune de Limoges (filtrés avec S6) les jours de vacances et les jours d'école, du 01/09/2025 au 31/08/2026.
 
@@ -344,6 +344,8 @@ Licence Ouverte 2.0 : réutilisation libre, à condition de citer « INSEE, indi
 
 ### Thèse(s) concernée(s)
 
+- **T3** « Le réseau de bus de Limoges concentre son offre dans le centre-ville. »
+  Usage : ne garder que les arrêts de S2 situés dans Limoges, dessiner la commune sur la carte et calculer sa surface (79,75 km²).
 - **T5** « L'offre de bus à Limoges baisse fortement pendant les vacances scolaires. »
   Usage : filtrer les arrêts de S2 situés à l'intérieur de la commune de Limoges (`87085`), sans compter ceux des communes voisines.
 
@@ -372,7 +374,7 @@ Licence Ouverte 2.0 : réutilisation libre en citant « IGN / Etalab, API Décou
 ### Limites repérées
 
 - Un arrêt placé exactement à la limite communale peut dépendre de la précision de ses coordonnées GPS dans le GTFS.
-- Ne dit pas où circulent les bus entre deux arrêts : sert uniquement à savoir si un arrêt est dans Limoges.
+- Ne dit pas où circulent les bus entre deux arrêts : sert seulement à savoir si un arrêt est dans Limoges et, en T3, à dessiner la commune et à calculer sa surface.
 
 ### Pourquoi celle-ci
 
