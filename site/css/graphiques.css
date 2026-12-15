@@ -342,3 +342,177 @@
     fill: GrayText;
   }
 }
+
+/* Thèse 3 — carte et barres de concentration -------------------------------------- */
+
+.controle-rayon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  font-family: var(--police-titre);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.controle-rayon input[type="range"] {
+  width: min(16rem, 100%);
+  accent-color: var(--serie-maison);
+  cursor: pointer;
+}
+
+.controle-rayon__valeur {
+  padding: 0.15rem 0.5rem;
+  border: var(--trait);
+  background: var(--jaune-pale);
+  font-variant-numeric: tabular-nums;
+}
+
+.carte-barre {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin: 0.5rem 0 0.75rem;
+}
+
+.legende-carte {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  font-family: var(--police-titre);
+  font-size: 0.88rem;
+}
+
+.carte-outils {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.graphique__zone--carte svg {
+  overflow: hidden;
+  border: var(--trait);
+  background: #f8f5ec;
+  cursor: grab;
+  touch-action: none;
+}
+
+.graphique__zone--carte svg:active {
+  cursor: grabbing;
+}
+
+.legende-carte__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.legende-carte__pastille {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--encre);
+}
+
+.legende-carte__pastille--centre {
+  background: var(--serie-maison);
+}
+
+.legende-carte__pastille--hors {
+  background: var(--serie-appartement);
+}
+
+.commune__contour {
+  fill: var(--papier);
+  stroke: var(--encre);
+  stroke-width: 2;
+}
+
+.centre__cercle {
+  fill: var(--jaune-pale);
+  fill-opacity: 0.45;
+  stroke: var(--serie-maison);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 4;
+  pointer-events: none;
+}
+
+.arret {
+  fill-opacity: 0.78;
+  stroke: var(--carte);
+  stroke-width: 1;
+  cursor: pointer;
+}
+
+.arret--centre {
+  fill: var(--serie-maison);
+}
+
+.arret--hors {
+  fill: var(--serie-appartement);
+}
+
+.arret--actif {
+  fill-opacity: 1;
+  stroke: var(--encre);
+  stroke-width: 2.5;
+}
+
+.mairie__repere {
+  fill: var(--jaune);
+  stroke: var(--encre);
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+
+.carte__etiquette {
+  font-family: var(--police-titre);
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--encre);
+  paint-order: stroke;
+  stroke: var(--carte);
+  stroke-width: 3px;
+  pointer-events: none;
+}
+
+.resume-concentration {
+  margin: 0.5rem 0 0.75rem;
+  padding: 0.6rem 0.85rem;
+  border-left: 4px solid var(--serie-maison);
+  background: var(--jaune-pale);
+  font-family: var(--police-titre);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.barre-centre {
+  fill: var(--serie-maison);
+}
+
+.barre-hors {
+  fill: var(--serie-appartement);
+  fill-opacity: 0.25;
+}
+
+.barre-label-centre,
+.barre-label-hors {
+  font-family: var(--police-titre);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.barre-label--clair {
+  fill: var(--carte);
+}
+
+.barre-label--sombre {
+  fill: var(--encre);
+}
+
+.barre-label-hors {
+  fill: var(--encre-douce);
+}

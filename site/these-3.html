@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thèse 3 · Concentration des bus au centre-ville · SAÉ 3.03</title>
+  <meta name="description" content="Récit de données interactif sur Limoges : le réseau de bus concentre-t-il son offre dans le centre-ville ?">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/graphiques.css">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="entete__interieur">
+      <p class="surtitre">Récit de données · Limoges</p>
+      <h1>Logement et bus à Limoges, à l'épreuve des données</h1>
+      <p class="chapo">On vérifie des idées reçues sur Limoges avec les données publiques. Verdict pour chacune : confirmée, réfutée ou nuancée.</p>
+    </div>
+  </header>
+
+  <nav class="sommaire" aria-label="Navigation">
+    <ul>
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="these-1.html">Thèse 1 · Prix des logements</a></li>
+      <li><a href="these-3.html" aria-current="page">Thèse 3 · Bus et centre-ville</a></li>
+      <li><a href="these-5.html">Thèse 5 · Bus et vacances scolaires</a></li>
+      <li><a href="iagraphie.html">IAgraphie</a></li>
+    </ul>
+  </nav>
+
+  <main id="contenu">
+    <article id="these-3" class="these" aria-labelledby="t3-titre">
+      <header class="these__entete">
+        <p class="these__numero">Thèse 3</p>
+        <h2 id="t3-titre">« Le réseau de bus de Limoges concentre son offre dans le centre-ville. »</h2>
+      </header>
+
+      <section aria-labelledby="t3-question">
+        <h3 id="t3-question">La question</h3>
+        <p>Le réseau TCL dessert-il surtout le cœur de Limoges au détriment du reste de la commune&nbsp;? Aucun contour officiel du «&nbsp;centre-ville&nbsp;» n'existe dans les données publiques. On mesure donc l'offre prévue sur un jour de semaine scolaire ordinaire (mardi 24&nbsp;novembre 2026) aux 274&nbsp;zones d'arrêt situées dans Limoges, et on compare l'intérieur et l'extérieur d'un cercle centré sur l'Hôtel de Ville (arrêt <em>Mairie</em>), avec un rayon réglable de 500&nbsp;m à 2&nbsp;500&nbsp;m (1&nbsp;000&nbsp;m par défaut).</p>
+      </section>
+
+      <section aria-labelledby="t3-sources">
+        <h3 id="t3-sources">Les sources</h3>
+        <ul>
+          <li><strong>Horaires GTFS du réseau TCL</strong> (Limoges Métropole) : version publiée le 20&nbsp;novembre 2026, pour compter les passages prévus et les lignes à chaque arrêt.</li>
+          <li><strong>Contour de la commune de Limoges</strong> (IGN, Admin-Express) : pour ne garder que les arrêts situés dans Limoges (code 87085, 79,75&nbsp;km²).</li>
+        </ul>
+        <p class="renvoi">Détails : <a href="https://github.com/omarhadjzekri/sae3.03-dataviz/blob/main/SOURCES.md">fiches sources</a> · <a href="https://github.com/omarhadjzekri/sae3.03-dataviz/blob/main/decisions/these-3.md">journal de la thèse 3</a></p>
+      </section>
+
+      <section aria-labelledby="t3-preuve">
+        <h3 id="t3-preuve">La preuve</h3>
+
+        <figure class="graphique" id="t3-figure">
+          <div class="graphique__controles">
+            <label class="controle-rayon" for="t3-rayon">
+              <span>Rayon du centre-ville autour de l'Hôtel de Ville :</span>
+              <input type="range" id="t3-rayon" min="500" max="2500" step="250" value="1000">
+              <output class="controle-rayon__valeur" id="t3-rayon-valeur" for="t3-rayon">1 000 m</output>
+            </label>
+          </div>
+
+          <div class="carte-barre">
+            <div class="legende-carte" aria-hidden="true">
+              <span class="legende-carte__item"><span class="legende-carte__pastille legende-carte__pastille--centre"></span> Arrêts dans le rayon</span>
+              <span class="legende-carte__item"><span class="legende-carte__pastille legende-carte__pastille--hors"></span> Arrêts hors rayon</span>
+              <span class="legende-carte__item">★ Hôtel de Ville (Mairie)</span>
+            </div>
+            <div class="carte-outils" role="group" aria-label="Contrôles de zoom de la carte">
+              <button type="button" class="bouton-filtre" id="t3-zoom-centre">Zoom centre-ville</button>
+              <button type="button" class="bouton-filtre" id="t3-zoom-reset">Vue entière</button>
+              <button type="button" class="bouton-filtre" id="t3-zoom-plus" aria-label="Zoomer">+</button>
+              <button type="button" class="bouton-filtre" id="t3-zoom-moins" aria-label="Dézoomer">−</button>
+            </div>
+          </div>
+
+          <p class="graphique__unite" id="t3-unite-carte">Passages de bus par zone d'arrêt dans Limoges (mardi 24 novembre 2026)</p>
+          <div class="graphique__zone graphique__zone--carte" id="t3-carte">
+            <p class="graphique__attente">Chargement de la carte…</p>
+          </div>
+          <p class="graphique__aide">Molette ou boutons pour zoomer, cliquer-glisser pour déplacer la carte, survoler un arrêt pour lire ses passages.</p>
+          <p class="visuellement-cache" id="t3-lecture" aria-live="polite"></p>
+
+          <p class="graphique__sous-titre" id="t3-unite-barres">Part du centre-ville dans la surface, les arrêts et les passages</p>
+          <p class="resume-concentration" id="t3-resume"></p>
+          <div class="graphique__zone graphique__zone--barres" id="t3-barres">
+            <p class="graphique__attente">Chargement des barres…</p>
+          </div>
+          <p class="visuellement-cache" id="t3-lecture-barres" aria-live="polite"></p>
+
+          <figcaption id="t3-description">
+            <span class="source">Sources : GTFS TCL du 20/11/2026 (transport.data.gouv.fr) ; contour IGN de Limoges (87085). Calculs de l'équipe.</span>
+            274&nbsp;zones d'arrêt actives (43&nbsp;852&nbsp;passages prévus) dans la commune de Limoges (79,75&nbsp;km²) le mardi 24&nbsp;novembre 2026. La surface des cercles est proportionnelle au nombre de passages.
+          </figcaption>
+        </figure>
+
+        <details class="depliant">
+          <summary>Voir les valeurs selon le rayon</summary>
+          <div class="tableau-defilant" id="t3-tableau">
+            <p>Le tableau s'affiche une fois les données chargées.</p>
+          </div>
+        </details>
+      </section>
+
+      <section aria-labelledby="t3-limites">
+        <h3 id="t3-limites">Objections et limites</h3>
+        <dl class="objections">
+          <div>
+            <dt>Pourquoi un cercle autour de l'Hôtel de Ville&nbsp;?</dt>
+            <dd>Aucune donnée ouverte ne délimite le «&nbsp;centre-ville&nbsp;». Un rayon réglable permet de vérifier que le constat reste vrai à 500&nbsp;m, 1&nbsp;km, 1,5&nbsp;km ou 2&nbsp;km.</dd>
+          </div>
+          <div>
+            <dt>Et les quartiers périphériques densément peuplés&nbsp;?</dt>
+            <dd>La thèse porte sur la concentration spatiale de l'offre de bus, pas sur le nombre de passages par habitant. On repère toutefois des pôles relais hors centre (La Bastide, St-Lazare, Le Cluzeau).</dd>
+          </div>
+          <div>
+            <dt>Et les communes voisines de l'agglomération&nbsp;?</dt>
+            <dd>Comme pour les thèses 1 et 5, l'étude se limite à la commune de Limoges (87085).</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="verdict" aria-labelledby="t3-verdict">
+        <h3 id="t3-verdict">Verdict <span class="tampon">Confirmée</span></h3>
+        <p class="verdict__conclusion">Dans un rayon de 1&nbsp;km autour de l'Hôtel de Ville (3,9&nbsp;% de la surface de Limoges), 8,4&nbsp;% des arrêts concentrent 21,3&nbsp;% des passages quotidiens, avec en moyenne trois fois plus de bus par arrêt qu'ailleurs dans la commune (407 contre 137).</p>
+      </section>
+
+      <nav class="suite" aria-label="Thèses voisines">
+        <a href="these-1.html">← Thèse précédente : prix des logements</a>
+        <a href="these-5.html">Thèse suivante : bus et vacances scolaires →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="pied">
+    <p>SAÉ 3.DWeb-DI.03 · BUT2 MMI · Omar et Magueye Ngom</p>
+    <p>Données sous Licence Ouverte 2.0 · Graphique avec <a href="https://d3js.org">D3.js</a> · <a href="https://github.com/omarhadjzekri/sae3.03-dataviz">dépôt du projet</a></p>
+  </footer>
+
+  <script src="js/vendor/d3.min.js" defer></script>
+  <script src="js/main.js" type="module"></script>
+</body>
+</html>
