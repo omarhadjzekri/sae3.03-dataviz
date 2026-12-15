@@ -92,7 +92,7 @@
 
           <figcaption id="t3-description">
             <span class="source">Sources : GTFS TCL du 20/11/2026 (transport.data.gouv.fr) ; contour IGN de Limoges (87085). Calculs de l'équipe.</span>
-            274&nbsp;zones d'arrêt actives (43&nbsp;852&nbsp;passages prévus) dans la commune de Limoges (79,75&nbsp;km²) le mardi 24&nbsp;novembre 2026. La surface des cercles est proportionnelle au nombre de passages.
+            274&nbsp;zones d'arrêt actives (43&nbsp;852&nbsp;passages prévus) dans la commune de Limoges (79,75&nbsp;km²) le mardi 24&nbsp;novembre 2026. La taille des cercles croît avec le nombre de passages (rayon minimal de 2&nbsp;pixels pour que les petits arrêts restent visibles).
           </figcaption>
         </figure>
 
@@ -112,6 +112,10 @@
             <dd>Aucune donnée ouverte ne délimite le «&nbsp;centre-ville&nbsp;». Un rayon réglable permet de vérifier que le constat reste vrai à 500&nbsp;m, 1&nbsp;km, 1,5&nbsp;km ou 2&nbsp;km.</dd>
           </div>
           <div>
+            <dt>À 1&nbsp;km, 79&nbsp;% des passages ont lieu hors du centre-ville&nbsp;: est-ce vraiment une concentration&nbsp;?</dt>
+            <dd>Oui, au sens de la thèse&nbsp;: le centre-ville ne couvre que 3,9&nbsp;% de la surface et 8,4&nbsp;% des arrêts, mais reçoit 21,3&nbsp;% des passages. Le reste de la commune est bien desservi en volume, parce qu'il est 25&nbsp;fois plus grand, mais chacun de ses arrêts voit passer trois fois moins de bus.</dd>
+          </div>
+          <div>
             <dt>Et les quartiers périphériques densément peuplés&nbsp;?</dt>
             <dd>La thèse porte sur la concentration spatiale de l'offre de bus, pas sur le nombre de passages par habitant. On repère toutefois des pôles relais hors centre (La Bastide, St-Lazare, Le Cluzeau).</dd>
           </div>
@@ -124,7 +128,7 @@
 
       <section class="verdict" aria-labelledby="t3-verdict">
         <h3 id="t3-verdict">Verdict <span class="tampon">Confirmée</span></h3>
-        <p class="verdict__conclusion">Dans un rayon de 1&nbsp;km autour de l'Hôtel de Ville (3,9&nbsp;% de la surface de Limoges), 8,4&nbsp;% des arrêts concentrent 21,3&nbsp;% des passages quotidiens, avec en moyenne trois fois plus de bus par arrêt qu'ailleurs dans la commune (407 contre 137).</p>
+        <p class="verdict__conclusion">Dans un rayon de 1&nbsp;km autour de l'Hôtel de Ville (3,9&nbsp;% de la surface de Limoges), 8,4&nbsp;% des arrêts concentrent 21,3&nbsp;% des passages quotidiens, avec en moyenne trois fois plus de bus par arrêt qu'ailleurs dans la commune (407 contre 137). Le constat ne dépend pas du rayon choisi&nbsp;: de 500&nbsp;m à 2,5&nbsp;km, un arrêt du centre voit passer 2,3 à 3,2&nbsp;fois plus de bus qu'un arrêt hors centre.</p>
       </section>
 
       <nav class="suite" aria-label="Thèses voisines">

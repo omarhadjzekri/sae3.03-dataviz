@@ -3,7 +3,7 @@
 import { formatNombre } from "../commun/format.js";
 import { calculerConcentration } from "./donnees.js";
 
-const RAYONS_TABLEAU = [500, 1000, 1250, 1500, 2000, 2500];
+const RAYONS_TABLEAU = [500, 750, 1000, 1250, 1500, 1750, 2000, 2250, 2500];
 
 function cellule(balise, texte, attributs = {}) {
   const element = document.createElement(balise);
