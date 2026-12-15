@@ -4,7 +4,7 @@ Chaque entrée est **numérotée et horodatée** (AAAA-MM-JJ HH:MM) et écrite *
 
 Paquet : **Mobilités et territoire**.
 
-**Récit en ligne (premier livrable, thèse 1) :** <https://omarhadjzekri.github.io/sae3.03-dataviz/site/>
+**Récit en ligne :** <https://omarhadjzekri.github.io/sae3.03-dataviz/site/>
 
 ## Journaux par thèse
 
@@ -57,6 +57,11 @@ Paquet : **Mobilités et territoire**.
 - **Décision :** ajouter S6, le contour officiel GeoJSON de la commune de Limoges (`87085`, IGN / Etalab), pour filtrer les arrêts de S2 situés dans Limoges en T5. Détail dans [SOURCES.md](../SOURCES.md) et en T5-006.
 - **Alternatives écartées :** garder tout le réseau TCL de Limoges Métropole (en contradiction avec le périmètre « Limoges uniquement » de T1).
 - **Raison :** S2 ne contient pas la commune des arrêts ; ce petit fichier officiel de 33 Ko permet de rester cohérent avec T1 sans dépendance externe.
+
+### D-009 — 2026-12-15 08:30 — Organisation des pages du récit
+- **Décision :** le site compte une page d'accueil (`index.html`) qui présente les cinq thèses et leur état (verdict, en cours ou écartée), une page par thèse traitée (`these-1.html`, `these-5.html`, puis 2 et 3), et une IAgraphie commune à toutes les thèses (`iagraphie.html`), en fin de récit. Le même menu relie toutes les pages.
+- **Alternatives écartées :** garder une IAgraphie par page (le sujet demande un récit qui se termine par l'IAgraphie, pas une par thèse) ; tout mettre sur une seule page (trop longue avec quatre thèses et leurs graphiques).
+- **Raison :** l'accueil donne une vue d'ensemble des verdicts, chaque thèse se lit seule, et l'IAgraphie déclare en un seul endroit tous les usages de l'IA, y compris ceux qui touchent tout le site.
 
 ### Classement des thèses par difficulté (du plus au moins dur)
 
