@@ -12,11 +12,11 @@ Concevoir des visualisations de données pour le web et une application interact
 | Magueye Ngom | [@MagueyeNGOM](https://github.com/MagueyeNGOM) |
 
 **Paquet de thèses :** Mobilités et territoire  
-**Récit en ligne :** <https://omarhadjzekri.github.io/sae3.03-dataviz/site/> (premier livrable : thèse 1)
+**Récit en ligne :** <https://omarhadjzekri.github.io/sae3.03-dataviz/site/> (accueil, thèses 1 et 5, IAgraphie)
 
 ## Voir le récit en local
 
-Le site lit ses données dans `data/processed/` : il faut le servir depuis la racine du dépôt, pas ouvrir `index.html` directement.
+Le site lit ses données dans `data/processed/` : il faut le servir depuis la racine du dépôt, pas ouvrir les pages HTML directement.
 
 ```
 python -m http.server 8000
@@ -30,10 +30,10 @@ Pour refaire les données à partir des fichiers bruts : [scripts/README.md](scr
 
 | Thèse | Statut | Où lire |
 |---|---|---|
-| 1 | Traitée : récit en ligne, verdict « nuancée » | [journal](decisions/these-1.md), `site/`, `scripts/these-1/` |
+| 1 | Traitée : récit en ligne, verdict « nuancée » | [journal](decisions/these-1.md), `site/these-1.html`, `scripts/these-1/` |
 | 2, 3 | En cours | journaux dans `decisions/` |
 | 4 | Écartée (D-004) | [journal](decisions/these-4.md) |
-| 5 | Traitée : récit en ligne, verdict « confirmée » | [journal](decisions/these-5.md), `site/`, `scripts/these-5/` |
+| 5 | Traitée : récit en ligne, verdict « confirmée » | [journal](decisions/these-5.md), `site/these-5.html`, `scripts/these-5/` |
 
 ## Thèses du paquet
 
