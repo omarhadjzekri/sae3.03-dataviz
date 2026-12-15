@@ -31,7 +31,8 @@ Pour refaire les données à partir des fichiers bruts : [scripts/README.md](scr
 | Thèse | Statut | Où lire |
 |---|---|---|
 | 1 | Traitée : récit en ligne, verdict « nuancée » | [journal](decisions/these-1.md), `site/these-1.html`, `scripts/these-1/` |
-| 2, 3 | En cours | journaux dans `decisions/` |
+| 2 | En cours | [journal](decisions/these-2.md) |
+| 3 | Traitée : récit en ligne, verdict « confirmée » | [journal](decisions/these-3.md), `site/these-3.html`, `scripts/these-3/` |
 | 4 | Écartée (D-004) | [journal](decisions/these-4.md) |
 | 5 | Traitée : récit en ligne, verdict « confirmée » | [journal](decisions/these-5.md), `site/these-5.html`, `scripts/these-5/` |
 
