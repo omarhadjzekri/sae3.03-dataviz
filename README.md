@@ -12,7 +12,7 @@ Concevoir des visualisations de données pour le web et une application interact
 | Magueye Ngom | [@MagueyeNGOM](https://github.com/MagueyeNGOM) |
 
 **Paquet de thèses :** Mobilités et territoire  
-**Récit en ligne :** <https://omarhadjzekri.github.io/sae3.03-dataviz/site/> (accueil, thèses 1 et 5, IAgraphie)
+**Récit en ligne :** <https://omarhadjzekri.github.io/sae3.03-dataviz/site/> (accueil, thèses 1, 3 et 5, IAgraphie)
 
 ## Voir le récit en local
 

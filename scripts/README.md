@@ -12,6 +12,8 @@ Les thèses sont traitées l'une après l'autre, après le feu vert de chaque re
 
 - `commun.py` : chemins de `data/raw/`, fonction de téléchargement, règle de choix de la version GTFS pour un jour, jours vérifiés. Partagé par tous les scripts.
 - `these-1/` : thèse 1 (S1 et S5).
+- `these-3/` : thèse 3 (S2 et S6).
+- `these-5/` : thèse 5 (S2, S3 et S6).
 - `autres-theses/` : téléchargement de S2, S3 et S4 et vérification des chiffres des thèses 2, 3 et 5. Ces scripts seront rangés dans le dossier de chaque thèse avant sa revue.
 
 ## Thèse 1
@@ -30,6 +32,16 @@ python scripts/these-1/02_verifier_donnees.py
 python scripts/these-1/03_telecharger_archives_dvf.py
 python scripts/these-1/04_telecharger_inflation.py
 python scripts/these-1/05_courbe_mensuelle.py
+```
+
+## Thèse 3
+
+| Script | Ce qu'il fait | Durée |
+|---|---|---|
+| `these-3/01_offre_par_arret.py` | Compte les passages de bus prévus et les lignes de chaque zone d'arrêt située dans Limoges le mardi 24/11/2026 (S2, version du 20/11/2026 + S6) et calcule sa distance à l'arrêt *Mairie* : écrit `data/processed/these-3-arrets-limoges.csv` | quelques secondes |
+
+```
+python scripts/these-3/01_offre_par_arret.py
 ```
 
 ## Thèse 5
@@ -70,7 +82,7 @@ Un fichier déjà présent n'est pas retéléchargé. L'option `--ecraser` force
 - **S2 :** pour un jour donné, on utilise la dernière version publiée avant ce jour. Par défaut, le script ne télécharge que les versions utiles : une pour chaque jour de T5 (du 01/09/2025 au 31/08/2026) et celles des jours qui servent aux vérifications de T2 et T3 (liste dans `commun.py`). `--toutes` télécharge les 205 versions. Les versions publiées après le 07/12/2026, date de téléchargement de SOURCES.md, sont ignorées.
 - **S3 :** export CSV (séparateur `;`) limité à Limoges. Les dates sont en heure universelle (UTC) : voir SOURCES.md.
 - **S4 :** les chiffres utilisés sont recopiés à la main depuis les pages citées dans SOURCES.md. Le script ne fait que télécharger les PDF.
-- **S6 :** fichier GeoJSON du contour officiel de la commune de Limoges (`87085`), utilisé pour filtrer les arrêts de S2 en T5.
+- **S6 :** fichier GeoJSON du contour officiel de la commune de Limoges (`87085`), utilisé pour filtrer les arrêts de S2 en T3 et T5.
 
 ### Ce qui est versionné dans Git
 
