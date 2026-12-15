@@ -222,6 +222,7 @@ export function creerCarteArrets({
       .data(poles, (d) => d.id)
       .join("text")
       .attr("class", "carte__etiquette")
+      .attr("paint-order", "stroke")
       .attr("x", (d) => projectionActuelle([d.lon, d.lat])[0])
       .attr("y", (d) => {
         const [, py] = projectionActuelle([d.lon, d.lat]);
