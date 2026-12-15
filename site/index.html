@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logement et bus à Limoges : récit de données · SAÉ 3.03</title>
+  <meta name="description" content="Récit de données interactif sur Limoges : on vérifie des idées reçues avec les données publiques, une par une.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="entete__interieur">
+      <p class="surtitre">Récit de données · Limoges</p>
+      <h1>Logement et bus à Limoges, à l'épreuve des données</h1>
+      <p class="chapo">On vérifie des idées reçues sur Limoges avec les données publiques. Verdict pour chacune : confirmée, réfutée ou nuancée.</p>
+    </div>
+  </header>
+
+  <nav class="sommaire" aria-label="Navigation">
+    <ul>
+      <li><a href="index.html" aria-current="page">Accueil</a></li>
+      <li><a href="these-1.html">Thèse 1 · Prix des logements</a></li>
+      <li><a href="these-5.html">Thèse 5 · Bus et vacances scolaires</a></li>
+      <li><a href="iagraphie.html">IAgraphie</a></li>
+    </ul>
+  </nav>
+
+  <main id="contenu">
+    <section class="accueil" aria-labelledby="theses">
+      <h2 id="theses">Les cinq thèses</h2>
+      <p>Notre paquet, « Mobilités et territoire », compte cinq thèses. On en traite quatre. Chaque thèse a sa page, avec le même plan : la question, les sources, la preuve, les objections et limites, puis le verdict. Le récit se termine par l'<a href="iagraphie.html">IAgraphie</a>.</p>
+
+      <ol class="cartes">
+        <li class="carte">
+          <p class="these__numero">Thèse 1</p>
+          <h3>« Les prix des logements baissent à Limoges. »</h3>
+          <p class="carte__etat"><span class="tampon tampon--petit">Nuancée</span></p>
+          <p>Depuis 2022, les prix ont baissé jusqu'au niveau de 2016. Mais sur la dernière année, seules les maisons baissent encore.</p>
+          <p class="carte__lien"><a href="these-1.html">Lire la thèse 1</a></p>
+        </li>
+        <li class="carte carte--attente">
+          <p class="these__numero">Thèse 2</p>
+          <h3>« À Limoges, un logement proche d'une ligne de bus fréquente se vend plus cher. »</h3>
+          <p class="carte__etat"><span class="tampon tampon--petit tampon--attente">En cours</span></p>
+          <p>Page en préparation.</p>
+        </li>
+        <li class="carte carte--attente">
+          <p class="these__numero">Thèse 3</p>
+          <h3>« Le réseau de bus de Limoges concentre son offre dans le centre-ville. »</h3>
+          <p class="carte__etat"><span class="tampon tampon--petit tampon--attente">En cours</span></p>
+          <p>Page en préparation.</p>
+        </li>
+        <li class="carte carte--attente">
+          <p class="these__numero">Thèse 4</p>
+          <h3>« Toutes les lignes du réseau de bus de Limoges ne se valent pas. »</h3>
+          <p class="carte__etat"><span class="tampon tampon--petit tampon--attente">Écartée</span></p>
+          <p>« Se valoir » est trop flou, et aucune donnée ouverte ne donne la ponctualité ou la fréquentation récente de chaque ligne.</p>
+          <p class="carte__lien"><a href="https://github.com/omarhadjzekri/sae3.03-dataviz/blob/main/decisions/these-4.md">Lire la justification</a></p>
+        </li>
+        <li class="carte">
+          <p class="these__numero">Thèse 5</p>
+          <h3>« L'offre de bus à Limoges baisse fortement pendant les vacances scolaires. »</h3>
+          <p class="carte__etat"><span class="tampon tampon--petit">Confirmée</span></p>
+          <p>L'offre de bus baisse dans chaque période de vacances scolaires : autour de −16&nbsp;% aux petites vacances et −29&nbsp;% en été.</p>
+          <p class="carte__lien"><a href="these-5.html">Lire la thèse 5</a></p>
+        </li>
+      </ol>
+
+      <p class="renvoi">Pour aller plus loin : <a href="https://github.com/omarhadjzekri/sae3.03-dataviz/blob/main/SOURCES.md">fiches sources</a> · <a href="https://github.com/omarhadjzekri/sae3.03-dataviz/blob/main/decisions/DECISIONS.md">journal de décisions</a></p>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <p>SAÉ 3.DWeb-DI.03 · BUT2 MMI · Omar et Magueye Ngom</p>
+    <p>Données sous Licence Ouverte 2.0 · Graphique avec <a href="https://d3js.org">D3.js</a> · <a href="https://github.com/omarhadjzekri/sae3.03-dataviz">dépôt du projet</a></p>
+  </footer>
+</body>
+</html>

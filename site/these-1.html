@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Logement et bus à Limoges : récit de données · SAÉ 3.03</title>
-  <meta name="description" content="Récit de données interactif sur Limoges : on vérifie des idées reçues avec les données publiques, une par une.">
+  <title>Thèse 1 · Prix des logements à Limoges · SAÉ 3.03</title>
+  <meta name="description" content="Récit de données interactif sur Limoges : les prix des logements baissent-ils ?">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/graphiques.css">
 </head>
@@ -21,9 +21,10 @@
 
   <nav class="sommaire" aria-label="Navigation">
     <ul>
-      <li><a href="index.html" aria-current="page">Thèse 1 · Prix des logements</a></li>
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="these-1.html" aria-current="page">Thèse 1 · Prix des logements</a></li>
       <li><a href="these-5.html">Thèse 5 · Bus et vacances scolaires</a></li>
-      <li><a href="#iagraphie">IAgraphie</a></li>
+      <li><a href="iagraphie.html">IAgraphie</a></li>
     </ul>
   </nav>
 
@@ -124,81 +125,13 @@
         <h3 id="t1-verdict">Verdict <span class="tampon">Nuancée</span></h3>
         <p class="verdict__conclusion">Depuis 2022, les prix ont baissé jusqu'au niveau de 2016. Mais sur la dernière année, seules les maisons baissent encore.</p>
       </section>
+
+      <nav class="suite" aria-label="Thèses voisines">
+        <a href="index.html">← Accueil</a>
+        <a href="these-5.html">Thèse suivante : bus et vacances scolaires →</a>
+      </nav>
     </article>
 
-    <section id="iagraphie" class="iagraphie" aria-labelledby="ia">
-      <h2 id="ia">IAgraphie</h2>
-      <p>Ce projet suit la charte de bon usage de l'IA de l'Université de Limoges (Règlement général des études 2026-2027, annexe 7, section 3). L'équipe prend les décisions : sources, nettoyage des données, choix du graphique, verdict. Chacune est écrite dans le journal de décisions (dossier <code>decisions/</code> du dépôt) avant d'être appliquée. L'IA a servi à exécuter ces décisions, ce que résume le tableau.</p>
-      <p>Degré d'intervention de l'IA : <span class="picto">NIA</span> sans IA, <span class="picto">AIA</span> aidé par l'IA, <span class="picto">GIA</span> généré par l'IA puis relu par l'équipe.</p>
-      <div class="tableau-defilant">
-        <table>
-          <caption>Usages de l'IA pour la thèse 1</caption>
-          <thead>
-            <tr><th scope="col">Partie</th><th scope="col">Outil (modèle, version)</th><th scope="col">Nature de l'apport</th><th scope="col">Prompt principal</th><th scope="col">Degré</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Décisions</th>
-              <td>Aucun</td>
-              <td>Cadrage, sources, nettoyage, choix de la courbe, pronostic et verdict, décidés par l'équipe</td>
-              <td>Sans objet</td>
-              <td><span class="picto">NIA</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Scripts de préparation</th>
-              <td>Claude Code (Claude Opus 5.5)</td>
-              <td>Scripts Python de <code>scripts/these-1/</code> : téléchargement de DVF et de l'indice des prix, nettoyage selon D-006, médiane sur 12 mois, marge d'incertitude</td>
-              <td>« Écris un script Python sans dépendance qui applique le nettoyage de D-006 et calcule la médiane au m² des 12 derniers mois, en euros de juin 2026, avec une marge à 95 % » (résumé)</td>
-              <td><span class="picto">GIA</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Vérification des chiffres</th>
-              <td>Claude Code (Claude Opus 5.5)</td>
-              <td>Script qui recalcule les chiffres de la fiche source S1 et du journal de la thèse 1</td>
-              <td>« Vérifie que chaque chiffre de SOURCES.md et du journal de la thèse 1 se retrouve dans les données » (résumé)</td>
-              <td><span class="picto">GIA</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Journal et fiches sources</th>
-              <td>Claude Code (Claude Opus 5.5)</td>
-              <td>Mise en forme et reformulation des entrées rédigées par l'équipe</td>
-              <td>« Reformule cette entrée du journal en phrases courtes, sans changer la décision » (résumé)</td>
-              <td><span class="picto">AIA</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Courbe et récit</th>
-              <td>Claude Code (Claude Opus 5.5)</td>
-              <td>Code D3.js de la courbe, du récit en quatre étapes, du survol au clavier et du tableau des valeurs</td>
-              <td>« Construis en D3 la courbe décrite en T1-010 : récit en quatre étapes, survol à la souris et au clavier, tableau des valeurs comme alternative textuelle » (résumé)</td>
-              <td><span class="picto">GIA</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Mise en page</th>
-              <td>Claude Code (Claude Opus 5.5)</td>
-              <td>Feuilles de style du site, contrôle des contrastes et de l'affichage sur mobile</td>
-              <td>« Donne au site une vraie direction graphique, lisible par les daltoniens et valide W3C » (résumé)</td>
-              <td><span class="picto">GIA</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Textes du récit</th>
-              <td>Claude Code (Claude Opus 5.5)</td>
-              <td>Relecture du style des textes écrits par l'équipe</td>
-              <td>« Enlève les tournures qui font texte d'IA dans les textes du site » (résumé)</td>
-              <td><span class="picto">AIA</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Contrôle final</th>
-              <td>Claude Code (Claude Opus 5.5)</td>
-              <td>Comparaison du dépôt avec les consignes, liste des écarts à corriger</td>
-              <td>« Fais un check de la cohérence du projet avec tous les fichiers et check les consignes »</td>
-              <td><span class="picto">AIA</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <h3>Citation</h3>
-      <p class="citation">Anthropic. (2026). <cite>Claude Code</cite> (Claude Opus 5.5) [Modèle de langage]. https://claude.com/claude-code</p>
-    </section>
   </main>
 
   <footer class="pied">

@@ -447,6 +447,116 @@ thead th {
   line-height: 1.4;
 }
 
+/* Accueil : une fiche par thèse ---------------------------------------------- */
+
+.accueil {
+  max-width: var(--largeur-large);
+  margin: 0 auto;
+  padding: clamp(3rem, 8vw, 5rem) 0;
+}
+
+.accueil > p {
+  max-width: var(--largeur-texte);
+}
+
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 1.75rem;
+  margin: 2.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cartes li + li {
+  margin-top: 0;
+}
+
+.carte {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.25rem 1rem;
+  border: var(--trait);
+  background: var(--carte);
+  box-shadow: var(--ombre);
+}
+
+.carte h3 {
+  display: block;
+  margin: 1rem 0 0.75rem;
+  padding: 0;
+  font-family: var(--police-texte);
+  font-size: 1.3rem;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.25;
+  text-transform: none;
+  color: var(--encre);
+  background: none;
+}
+
+.carte p {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.carte__etat {
+  margin: 0.25rem 0 1rem;
+}
+
+.carte__lien {
+  margin: auto 0 0;
+  font-family: var(--police-titre);
+  font-weight: 700;
+}
+
+.carte--attente {
+  border-style: dashed;
+  background: transparent;
+  box-shadow: none;
+}
+
+.carte--attente h3,
+.carte--attente p {
+  color: var(--encre-douce);
+}
+
+.tampon--petit {
+  font-family: var(--police-titre);
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+}
+
+.tampon--attente {
+  border-color: var(--encre-douce);
+  color: var(--encre-douce);
+}
+
+/* Liens vers les thèses voisines -------------------------------------------- */
+
+.suite {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 4rem;
+  font-family: var(--police-titre);
+  font-weight: 700;
+}
+
+/* IAgraphie : titres de groupe du tableau ------------------------------------ */
+
+.iagraphie__groupe {
+  padding-top: 1.25rem;
+  border-bottom: var(--trait);
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 /* Pied de page ---------------------------------------------------------------- */
 
 .pied {
