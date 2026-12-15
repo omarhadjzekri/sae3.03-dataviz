@@ -21,9 +21,10 @@
 
   <nav class="sommaire" aria-label="Navigation">
     <ul>
-      <li><a href="index.html">Thèse 1 · Prix des logements</a></li>
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="these-1.html">Thèse 1 · Prix des logements</a></li>
       <li><a href="these-5.html" aria-current="page">Thèse 5 · Bus et vacances scolaires</a></li>
-      <li><a href="#iagraphie">IAgraphie</a></li>
+      <li><a href="iagraphie.html">IAgraphie</a></li>
     </ul>
   </nav>
 
@@ -108,47 +109,12 @@
         <h3 id="t5-verdict">Verdict <span class="tampon">Confirmée</span></h3>
         <p class="verdict__conclusion">L'offre de bus baisse dans chaque période de vacances scolaires : autour de −16&nbsp;% aux petites vacances et −29&nbsp;% en été.</p>
       </section>
-    </article>
 
-    <section id="iagraphie" class="iagraphie" aria-labelledby="ia">
-      <h2 id="ia">IAgraphie</h2>
-      <p>Ce projet suit la charte de bon usage de l'IA de l'Université de Limoges (Règlement général des études 2026-2027, annexe 7, section 3). L'équipe prend les décisions : sources, nettoyage des données, choix du graphique, verdict. Chacune est écrite dans le journal de décisions (dossier <code>decisions/</code> du dépôt) avant d'être appliquée. L'IA a servi à exécuter ces décisions, ce que résume le tableau.</p>
-      <p>Degré d'intervention de l'IA : <span class="picto">NIA</span> sans IA, <span class="picto">AIA</span> aidé par l'IA, <span class="picto">GIA</span> généré par l'IA puis relu par l'équipe.</p>
-      <div class="tableau-defilant">
-        <table>
-          <caption>Usages de l'IA pour la thèse 5</caption>
-          <thead>
-            <tr><th scope="col">Partie</th><th scope="col">Outil (modèle, version)</th><th scope="col">Nature de l'apport</th><th scope="col">Prompt principal</th><th scope="col">Degré</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Décisions</th>
-              <td>Aucun</td>
-              <td>Cadrage, sources, périmètre communal, exclusions, choix des graphiques, pronostic et verdict, décidés par l'équipe</td>
-              <td>Sans objet</td>
-              <td><span class="picto">NIA</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Scripts de préparation</th>
-              <td>Claude Code (Claude Opus 5.5)</td>
-              <td>Script Python de <code>scripts/these-5/</code> : filtrage des arrêts dans Limoges (S6) et comptage des passages par jour sur les 13 archives GTFS</td>
-              <td>« Compte les passages prévus chaque jour aux arrêts situés dans Limoges selon T5-006 » (résumé)</td>
-              <td><span class="picto">GIA</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Courbe, barres et page web</th>
-              <td>Antigravity (Gemini 4 Hydrogen)</td>
-              <td>Code D3.js de la courbe quotidienne, des barres par période, du tableau des moyennes, page <code>these-5.html</code> et mise à jour des journaux</td>
-              <td>« Fais exactement comme pour la thèse 1 mais pour la thèse 5, en 2 pages différentes » (résumé)</td>
-              <td><span class="picto">GIA</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <h3>Citation</h3>
-      <p class="citation">Anthropic. (2026). <cite>Claude Code</cite> (Claude Opus 5.5) [Modèle de langage]. https://claude.com/claude-code</p>
-      <p class="citation">Google. (2026). <cite>Antigravity</cite> (Gemini 4 Hydrogen) [Modèle de langage].</p>
-    </section>
+      <nav class="suite" aria-label="Thèses voisines">
+        <a href="these-1.html">← Thèse précédente : prix des logements</a>
+        <a href="iagraphie.html">IAgraphie →</a>
+      </nav>
+    </article>
   </main>
 
   <footer class="pied">
