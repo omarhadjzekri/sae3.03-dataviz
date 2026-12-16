@@ -90,7 +90,7 @@ Licence Ouverte 2.0 : réutilisation libre, à condition de citer « DGFiP, Dema
 - **T2** « À Limoges, un logement proche d'une ligne de bus fréquente se vend plus cher. »
   Usage : repérer les arrêts desservis par des lignes fréquentes.
 - **T3** « Le réseau de bus de Limoges concentre son offre dans le centre-ville. »
-  Usage : calculer l'intervalle typique entre deux bus (7 h – 19 h) aux arrêts situés dans la commune de Limoges (filtrés avec S6) le mardi 24/11/2026 (version du 20/11/2026), selon leur distance au centre-ville.
+  Usage : calculer le nombre moyen de bus entre 7 h et 19 h aux arrêts situés dans la commune de Limoges (filtrés avec S6) le mardi 24/11/2026 (version du 20/11/2026), selon leur distance au centre-ville.
   Définition du centre-ville : la zone à moins de 1 km de l'arrêt *Mairie* de S2, devant l'hôtel de ville (latitude 45,8272, longitude 1,2601). Ce cercle englobe l'hypercentre (place Winston-Churchill à 675 m ; la gare des Bénédictins, à 1,1 km, reste en dehors) ; l'hôtel de ville étant situé au bord sud des boulevards, le cercle déborde toutefois au sud de la Vienne. On prend l'hôtel de ville et non la place Winston-Churchill, où se croisent la plupart des lignes de bus, pour ne pas choisir un centre qui favorise d'avance la thèse ; sur le site, le rayon se règle de 0,5 à 2,5 km (T3-001, T3-002).
 - **T5** « L'offre de bus à Limoges baisse fortement pendant les vacances scolaires. »
   Usage : compter les passages aux arrêts situés dans la commune de Limoges (filtrés avec S6) les jours de vacances et les jours d'école, du 01/09/2025 au 31/08/2026.
