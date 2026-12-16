@@ -1,6 +1,6 @@
-// Thèse 3 — barres comparatives de l'intervalle entre deux bus (D3, SVG)
+// Thèse 3 — barres comparatives du nombre de bus entre 7 h et 19 h (D3, SVG)
 //
-// Compare l'intervalle typique entre deux bus (7 h – 19 h) dans le centre-ville
+// Compare le nombre moyen de bus par arrêt entre 7 h et 19 h dans le centre-ville
 // (rayon réglable autour de l'Hôtel de Ville) et dans le reste de Limoges.
 
 import { formatNombre } from "../commun/format.js";
@@ -9,10 +9,10 @@ const d3 = window.d3;
 
 const MARGES = { haut: 16, droite: 90, bas: 36, gauche: 140 };
 const MARGES_ETROIT = { haut: 16, droite: 70, bas: 34, gauche: 104 };
-const MAX_MINUTES = 25;
+const MAX_BUS = 150;
 
-function minutes(valeur) {
-  return `${valeur.toFixed(1).replace(".", ",")}\u202fmin`;
+function bus(valeur) {
+  return String(Math.round(valeur));
 }
 
 export function creerBarresConcentration({ zone, lecture, resume, statsInitiales }) {
@@ -36,9 +36,8 @@ export function creerBarresConcentration({ zone, lecture, resume, statsInitiales
 
   function majResume() {
     const texte =
-      `Rayon ${formatNombre(stats.rayonM)} m : au centre-ville, un bus passe typiquement toutes les ` +
-      `${minutes(stats.intervalleCentre)} ; ailleurs dans Limoges, toutes les ${minutes(stats.intervalleHors)} ` +
-      `(${stats.ratio.toFixed(1).replace(".", ",")} fois moins de temps entre deux bus au centre).`;
+      `Rayon ${formatNombre(stats.rayonM)} m : au centre-ville, un arrêt voit passer en moyenne ` +
+      `${bus(stats.busCentre)} bus entre 7 h et 19 h ; ailleurs dans Limoges, ${bus(stats.busHors)}.`;
     if (resume) resume.textContent = texte;
     if (lecture) lecture.textContent = texte;
   }
@@ -51,13 +50,13 @@ export function creerBarresConcentration({ zone, lecture, resume, statsInitiales
 
     svg.attr("viewBox", `0 0 ${largeur} ${hauteur}`).attr("width", largeur).attr("height", hauteur);
 
-    const x = d3.scaleLinear().domain([0, MAX_MINUTES]).range([m.gauche, largeur - m.droite]);
+    const x = d3.scaleLinear().domain([0, MAX_BUS]).range([m.gauche, largeur - m.droite]);
     const y = d3.scaleBand()
       .domain(stats.comparaison.map((d) => d.cle))
       .range([m.haut, hauteur - m.bas])
       .padding(0.32);
 
-    const graduations = [0, 5, 10, 15, 20, 25];
+    const graduations = [0, 25, 50, 75, 100, 125, 150];
 
     calques.grille
       .selectAll("line")
@@ -73,7 +72,7 @@ export function creerBarresConcentration({ zone, lecture, resume, statsInitiales
       .call(
         d3.axisBottom(x)
           .tickValues(graduations)
-          .tickFormat((d) => `${d}\u202fmin`)
+          .tickFormat((d) => `${d}`)
           .tickSizeOuter(0)
       );
 
@@ -96,14 +95,14 @@ export function creerBarresConcentration({ zone, lecture, resume, statsInitiales
       .attr("class", (d) => (d.centre ? "barre-centre" : "barre-hors"))
       .attr("x", x(0))
       .attr("y", (d) => y(d.cle))
-      .attr("width", (d) => Math.max(2, x(Math.min(d.minutes, MAX_MINUTES)) - x(0)))
+      .attr("width", (d) => Math.max(2, x(Math.min(d.valeur, MAX_BUS)) - x(0)))
       .attr("height", y.bandwidth());
 
     lignes.select("text")
-      .attr("x", (d) => x(Math.min(d.minutes, MAX_MINUTES)) + 8)
+      .attr("x", (d) => x(Math.min(d.valeur, MAX_BUS)) + 8)
       .attr("y", (d) => y(d.cle) + y.bandwidth() / 2 + 4)
       .attr("text-anchor", "start")
-      .text((d) => `1 bus / ${minutes(d.minutes)}`);
+      .text((d) => `${bus(d.valeur)} bus`);
   }
 
   let largeurPrecedente = 0;

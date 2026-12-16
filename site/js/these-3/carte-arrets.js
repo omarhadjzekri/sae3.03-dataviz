@@ -1,20 +1,20 @@
 // Thèse 3 — carte interactive et zoomable des arrêts de bus dans Limoges (D3, SVG)
 //
-// Affiche le contour de la commune (87085), chaque zone d'arrêt dimensionnée
-// par sa fréquence (bus par heure en journée), et le cercle du centre-ville autour
+// Affiche le contour de la commune (87085), chaque arrêt (un côté de rue) dimensionné
+// par son nombre de bus entre 7 h et 19 h, et le cercle du centre-ville autour
 // de l'Hôtel de Ville (arrêt Mairie), avec zoom/panoramique et raccourci centre-ville.
 
 import { formatNombre } from "../commun/format.js";
 
 const d3 = window.d3;
 
-// Fréquence d'un arrêt : nombre de bus par heure en journée (0 si aucun bus entre 7 h et 19 h)
+// Fréquence d'un arrêt : nombre de bus entre 7 h et 19 h
 function frequence(a) {
-  return a.intervalleMin ? 60 / a.intervalleMin : 0;
+  return a.busJour;
 }
 
-function texteIntervalle(a) {
-  return a.intervalleMin ? `un bus toutes les ${Math.round(a.intervalleMin)}\u00a0min` : "pas de bus entre 7 h et 19 h";
+function texteBus(a) {
+  return `${a.busJour}\u00a0bus entre 7\u00a0h et 19\u00a0h`;
 }
 
 const POLES_BASE = new Set([
@@ -84,7 +84,7 @@ export function creerCarteArrets({
   function annoncer(a) {
     if (!a) return;
     const dedans = a.distanceM <= rayonM ? "dans le centre-ville" : "hors centre-ville";
-    lecture.textContent = `${a.nom} (${dedans}, à ${formatNombre(a.distanceM)} m de la Mairie) : ${texteIntervalle(a)}, sur ${a.lignes} ligne${a.lignes > 1 ? "s" : ""}.`;
+    lecture.textContent = `${a.nom} (${dedans}, à ${formatNombre(a.distanceM)} m de la Mairie) : ${texteBus(a)}, sur ${a.lignes} ligne${a.lignes > 1 ? "s" : ""}.`;
   }
 
   function placerInfobulle(a) {
@@ -109,7 +109,7 @@ export function creerCarteArrets({
     cle.className = "infobulle__cle";
     cle.style.color = dedans ? "var(--serie-maison)" : "var(--serie-appartement)";
     const val = document.createElement("span");
-    val.innerHTML = `<span class="infobulle__valeur">${texteIntervalle(a)}</span> · ${a.lignes} ligne${a.lignes > 1 ? "s" : ""}`;
+    val.innerHTML = `<span class="infobulle__valeur">${texteBus(a)}</span> · ${a.lignes} ligne${a.lignes > 1 ? "s" : ""}`;
     l1.append(cle, val);
 
     const l2 = document.createElement("p");
@@ -225,7 +225,9 @@ export function creerCarteArrets({
         infobulle.hidden = true;
       });
 
-    const poles = arrets.filter((d) => POLES_ZOOM.has(d.nom));
+    // Un seul nom par pôle : on garde le côté de rue qui a le plus de bus entre 7 h et 19 h
+    const poles = [...d3.group(arrets.filter((d) => POLES_ZOOM.has(d.nom)), (d) => d.nom).values()]
+      .map((groupe) => groupe.reduce((m, d) => (d.busJour > m.busJour ? d : m)));
     calques.etiquettes
       .selectAll("text")
       .data(poles, (d) => d.id)

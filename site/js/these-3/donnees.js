@@ -1,5 +1,5 @@
 // Thèse 3 — lecture des données produites par scripts/these-3/01_offre_par_arret.py
-// et intervalle typique entre deux bus selon le rayon du centre-ville
+// et nombre moyen de bus entre 7 h et 19 h selon le rayon du centre-ville
 
 const d3 = window.d3;
 
@@ -8,7 +8,7 @@ export const FICHIER_CONTOUR = "../data/raw/s6_contour/limoges_87085.geojson";
 export const RAYON_DEFAUT_M = 1000;
 
 /**
- * Charge la liste des zones d'arrêt actives dans Limoges et le contour GeoJSON de la commune.
+ * Charge la liste des arrêts actifs dans Limoges et le contour GeoJSON de la commune.
  */
 export async function chargerDonneesThese3() {
   const [lignes, contour] = await Promise.all([
@@ -24,7 +24,7 @@ export async function chargerDonneesThese3() {
     distanceM: Number(l.distance_m),
     passages: Number(l.passages),
     lignes: Number(l.lignes),
-    intervalleMin: l.intervalle_min === "" ? null : Number(l.intervalle_min)
+    busJour: Number(l.bus_7h_19h)
   }));
 
   const mairie = arrets.find((a) => a.distanceM === 0) || {
@@ -40,31 +40,31 @@ export async function chargerDonneesThese3() {
   };
 }
 
-function mediane(valeurs) {
-  return valeurs.length ? d3.median(valeurs) : null;
+// Moyenne du nombre de bus entre 7 h et 19 h par arrêt (un arrêt = un côté de la rue, sans regroupement)
+function moyenneBus(arrets) {
+  return arrets.length ? d3.mean(arrets, (a) => a.busJour) : 0;
 }
 
 /**
- * Compare l'intervalle typique entre deux bus (en minutes, de 7 h à 19 h) à l'intérieur et à l'extérieur
+ * Compare le nombre moyen de bus par arrêt entre 7 h et 19 h à l'intérieur et à l'extérieur
  * d'un cercle de rayon donné autour de l'Hôtel de Ville.
  */
-export function calculerIntervalle(arrets, rayonM) {
+export function calculerOffre(arrets, rayonM) {
   const centre = arrets.filter((a) => a.distanceM <= rayonM);
   const hors = arrets.filter((a) => a.distanceM > rayonM);
-  const intervalleCentre = mediane(centre.filter((a) => a.intervalleMin !== null).map((a) => a.intervalleMin));
-  const intervalleHors = mediane(hors.filter((a) => a.intervalleMin !== null).map((a) => a.intervalleMin));
+  const busCentre = moyenneBus(centre);
+  const busHors = moyenneBus(hors);
 
   return {
     rayonM,
     nbCentre: centre.length,
     nbHors: hors.length,
     totalArrets: arrets.length,
-    intervalleCentre,
-    intervalleHors,
-    ratio: intervalleCentre > 0 ? intervalleHors / intervalleCentre : 0,
+    busCentre,
+    busHors,
     comparaison: [
-      { cle: "Centre-ville", centre: true, minutes: intervalleCentre, detail: `${centre.length} arrêts` },
-      { cle: "Hors centre-ville", centre: false, minutes: intervalleHors, detail: `${hors.length} arrêts` }
+      { cle: "Centre-ville", centre: true, valeur: busCentre, detail: `${centre.length} arrêts` },
+      { cle: "Hors centre-ville", centre: false, valeur: busHors, detail: `${hors.length} arrêts` }
     ]
   };
 }

@@ -9,7 +9,7 @@ import { chargerDonneesThese5 } from "./these-5/donnees.js";
 import { creerCourbePassages } from "./these-5/courbe-passages.js";
 import { creerBarresPeriodes } from "./these-5/barres-periodes.js";
 import { dessinerTableauThese5 } from "./these-5/tableau.js";
-import { RAYON_DEFAUT_M, calculerIntervalle, chargerDonneesThese3 } from "./these-3/donnees.js";
+import { RAYON_DEFAUT_M, calculerOffre, chargerDonneesThese3 } from "./these-3/donnees.js";
 import { creerCarteArrets } from "./these-3/carte-arrets.js";
 import { creerBarresConcentration } from "./these-3/barres-concentration.js";
 import { dessinerTableauThese3 } from "./these-3/tableau.js";
@@ -111,7 +111,7 @@ async function these3() {
       zone: zoneBarres,
       lecture: document.getElementById("t3-lecture-barres"),
       resume: document.getElementById("t3-resume"),
-      statsInitiales: calculerIntervalle(donnees.arrets, rayon)
+      statsInitiales: calculerOffre(donnees.arrets, rayon)
     });
 
     dessinerTableauThese3(document.getElementById("t3-tableau"), donnees);
@@ -120,7 +120,7 @@ async function these3() {
       rayon = Number(curseur.value);
       valeurRayon.textContent = `${formatNombre(rayon)}\u00a0m`;
       carte.majRayon(rayon);
-      barres.majStats(calculerIntervalle(donnees.arrets, rayon));
+      barres.majStats(calculerOffre(donnees.arrets, rayon));
     });
   } catch (erreur) {
     const message = document.createElement("p");
