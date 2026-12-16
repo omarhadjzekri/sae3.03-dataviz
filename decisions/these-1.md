@@ -80,7 +80,7 @@ Médiane des 12 derniers mois, en euros de juin 2026 (`data/processed/these-1-pr
 
 - **Pronostic :** nuancée, confiance moyenne. Hausse jusqu'en 2022 puis baisse, sans revenir aux prix d'avant 2020.
 - **Ce qui s'est passé :** la hausse jusqu'en 2022 et la baisse ensuite sont confirmées. L'écart avec le pronostic : les prix reviennent au niveau d'avant 2020, ce que nous n'attendions pas. Les maisons passent même sous juin 2019 (bandes séparées), le cas « confirmée sans réserve » de la partie 4 ; les appartements restent au niveau de juin 2019 (bandes qui se chevauchent) et ne baissent plus depuis fin 2024.
-- **Verdict : nuancée.** Les prix des logements ont nettement baissé à Limoges depuis 2022 et la baisse efface la hausse de 2016 à 2022. Mais elle ne vaut plus aujourd'hui que pour les maisons : le prix des appartements est stable depuis fin 2024.
+- **Verdict : nuancée** (voir T1-012). Les prix des logements ont nettement baissé à Limoges depuis 2022 : −22 % pour les maisons, −18 % pour les appartements. Mais prise dans son ensemble, la courbe se stabilise : la baisse efface la hausse de 2016 à 2022, et en juin 2026 les prix sont revenus au niveau de juin 2016 (bandes qui se chevauchent). Les prix ne baissent pas sur la durée : ils retombent après une flambée.
 
 ## Entrées
 
@@ -138,3 +138,8 @@ Médiane des 12 derniers mois, en euros de juin 2026 (`data/processed/these-1-pr
 - **Décision :** retirer le choix maisons / appartements / les deux : les deux courbes restent toujours affichées. Retirer la ligne verticale de juillet 2021 et écrire dans la légende que les ventes d'avant juillet 2021 viennent des anciennes livraisons (modifie T1-010 et la partie 3).
 - **Alternatives écartées :** garder le choix (masquer une courbe ne prouve rien de plus, et le verdict compare justement les deux types) ; garder la ligne verticale (une marque de plus sur la courbe, alors qu'aucun saut n'apparaît en juillet 2021, voir T1-008).
 - **Raison :** les consignes demandent une interaction qui sert la démonstration, pas une interaction décorative. Le récit en quatre étapes, le survol et le mois de référence suffisent à répondre aux trois questions du cadrage.
+
+### T1-012 — 2026-12-16 08:25 — Verdict fondé sur la courbe entière
+- **Décision :** justifier le verdict « nuancée » par la courbe prise dans son ensemble : les prix baissent entre 2022 et 2026, mais cette baisse ramène les prix au niveau de 2016, donc sur les 11 ans ils se stabilisent. Le verdict reste « nuancée » ; seule sa justification change (partie 6, page de la thèse 1, accueil et bilan de prédiction).
+- **Alternatives écartées :** garder « seules les maisons baissent encore » (la stabilité des appartements depuis fin 2024 est un détail de la dernière année : elle ne dit pas pourquoi la thèse est nuancée, et les maisons sont elles aussi revenues au niveau de 2016).
+- **Raison :** c'est la réponse à la question 3 du cadrage (la baisse efface-t-elle la hausse d'avant ?) qui nuance la thèse : la baisse est réelle depuis 2022, mais elle ne fait qu'annuler la flambée de 2020-2022.
