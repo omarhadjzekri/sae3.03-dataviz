@@ -27,7 +27,6 @@ export function dessinerTableauThese3(conteneur, donnees) {
   const entete = thead.insertRow();
   entete.append(
     cellule("th", "Rayon", { scope: "col" }),
-    cellule("th", "Part de la surface", { scope: "col" }),
     cellule("th", "Arrêts au centre", { scope: "col" }),
     cellule("th", "Passages au centre", { scope: "col" }),
     cellule("th", "Passages / arrêt (centre vs hors)", { scope: "col" })
@@ -39,7 +38,6 @@ export function dessinerTableauThese3(conteneur, donnees) {
     const ligne = tbody.insertRow();
     ligne.append(
       cellule("th", `${formatNombre(r)}\u00a0m`, { scope: "row" }),
-      cellule("td", pct(s.partSurfaceCentre), { class: "nombre" }),
       cellule("td", `${s.nbCentre}/${s.totalArrets} (${pct(s.partArretsCentre)})`, { class: "nombre" }),
       cellule("td", `${formatNombre(s.passagesCentre)} (${pct(s.partPassagesCentre)})`, { class: "nombre" }),
       cellule("td", `${formatNombre(s.moyCentre)} vs ${formatNombre(s.moyHors)} (×${s.ratioMoyenne.toFixed(1).replace(".", ",")})`, { class: "nombre" })

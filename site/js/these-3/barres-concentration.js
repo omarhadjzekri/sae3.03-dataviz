@@ -1,6 +1,6 @@
 // Thèse 3 — barres comparatives de concentration (D3, SVG)
 //
-// Compare la part de la surface, des arrêts et des passages captée par le
+// Compare la part des arrêts et des passages captée par le
 // centre-ville (rayon réglable autour de l'Hôtel de Ville) vs le reste de Limoges.
 
 import { formatNombre } from "../commun/format.js";
@@ -36,14 +36,14 @@ export function creerBarresConcentration({ zone, lecture, resume, statsInitiales
   function majResume() {
     if (resume) {
       resume.textContent =
-        `Rayon ${formatNombre(stats.rayonM)} m : ${pct(stats.partSurfaceCentre)} de la surface, ` +
-        `${pct(stats.partArretsCentre)} des arrêts (${stats.nbCentre}/${stats.totalArrets}), ` +
-        `${pct(stats.partPassagesCentre)} des passages (${formatNombre(stats.passagesCentre)}/${formatNombre(stats.totalPassages)}) — ` +
+        `Rayon ${formatNombre(stats.rayonM)} m : ` +
+        `${pct(stats.partArretsCentre)} des arrêts (${stats.nbCentre}/${stats.totalArrets}) ` +
+        `captent ${pct(stats.partPassagesCentre)} des passages (${formatNombre(stats.passagesCentre)}/${formatNombre(stats.totalPassages)}) — ` +
         `soit ${formatNombre(stats.moyCentre)} passages/arrêt au centre contre ${formatNombre(stats.moyHors)} hors centre (×${stats.ratioMoyenne.toFixed(1).replace(".", ",")}).`;
     }
     if (lecture) {
       lecture.textContent =
-        `Dans un rayon de ${formatNombre(stats.rayonM)} mètres : le centre-ville représente ${pct(stats.partSurfaceCentre)} de la surface de Limoges, ` +
+        `Dans un rayon de ${formatNombre(stats.rayonM)} mètres : le centre-ville regroupe ` +
         `${pct(stats.partArretsCentre)} des arrêts et ${pct(stats.partPassagesCentre)} des passages de bus.`;
     }
   }

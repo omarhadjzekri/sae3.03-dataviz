@@ -96,13 +96,6 @@ export function calculerConcentration(arrets, surfaceTotaleKm2, rayonM) {
     ratioDensite: densiteHors > 0 ? densiteCentre / densiteHors : 0,
     comparaison: [
       {
-        cle: "Surface",
-        centre: partSurfaceCentre,
-        hors: 1 - partSurfaceCentre,
-        detailCentre: `${surfaceCentreKm2.toFixed(1).replace(".", ",")} km²`,
-        detailHors: `${surfaceHorsKm2.toFixed(1).replace(".", ",")} km²`
-      },
-      {
         cle: "Arrêts",
         centre: partArretsCentre,
         hors: 1 - partArretsCentre,
