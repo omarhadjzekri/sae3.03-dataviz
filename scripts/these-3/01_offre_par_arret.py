@@ -4,11 +4,10 @@ Sources :
 - S2 : archive GTFS du réseau TCL (version du 20/11/2026, jour type : mardi 24/11/2026)
 - S6 : contour officiel de la commune de Limoges (87085)
 
-Pour chaque zone d'arrêt active située à l'intérieur du contour de Limoges (S6) :
-- regroupe les quais par `parent_station` ;
+Pour chaque arrêt actif (un quai : un côté de la rue, un sens, sans regroupement) situé à
+l'intérieur du contour de Limoges (S6) :
 - compte les passages de bus prévus et le nombre de lignes distinctes le 24/11/2026 ;
-- calcule l'intervalle typique entre deux bus en journée (7 h - 19 h) : pour chaque quai,
-  12 h divisées par le nombre de passages de la plage ; pour la zone, médiane des quais ;
+- compte les bus qui s'y arrêtent entre 7 h et 19 h (colonne bus_7h_19h), toutes lignes confondues ;
 - calcule la distance à vol d'oiseau jusqu'à l'Hôtel de Ville (arrêt Mairie).
 
 Sortie : data/processed/these-3-arrets-limoges.csv
@@ -144,44 +143,36 @@ def main():
                 passages_jour_quai[sid] += 1
             lignes_quai[sid].add(courses_actives[tid])
 
-    zones = {}
+    # Un arrêt = un quai (un côté de la rue, un sens) : aucun regroupement par zone.
+    zones_par_id = {a["stop_id"]: a for a in stops}
+    mairie = zones_par_id[ID_MAIRIE]
+    mairie_lon, mairie_lat = float(mairie["stop_lon"]), float(mairie["stop_lat"])
+
+    actives = []
     for a in stops:
-        est_zone = a.get("location_type") == "1" or not a.get("parent_station")
-        if not est_zone:
+        if a.get("location_type") == "1" or passages_quai[a["stop_id"]] == 0:
             continue
         lon, lat = float(a["stop_lon"]), float(a["stop_lat"])
-        if dans_polygone(lon, lat, anneau):
-            zones[a["stop_id"]] = {
-                "stop_id": a["stop_id"],
-                "nom": a["stop_name"],
-                "lat": lat,
-                "lon": lon,
-                "passages": 0,
-                "lignes": set(),
-                "intervalles_quais": [],
-            }
+        if not dans_polygone(lon, lat, anneau):
+            continue
+        actives.append({
+            "stop_id": a["stop_id"],
+            "nom": a["stop_name"],
+            "lat": lat,
+            "lon": lon,
+            "distance_m": round(distance_metres(mairie_lon, mairie_lat, lon, lat)),
+            "passages": passages_quai[a["stop_id"]],
+            "lignes": lignes_quai[a["stop_id"]],
+            "bus_jour": passages_jour_quai[a["stop_id"]],
+        })
+    ref = {"nom": mairie["stop_name"], "lon": mairie_lon, "lat": mairie_lat}
 
-    for a in stops:
-        pid = a.get("parent_station") or a["stop_id"]
-        if pid in zones:
-            zones[pid]["passages"] += passages_quai[a["stop_id"]]
-            zones[pid]["lignes"] |= lignes_quai[a["stop_id"]]
-            if passages_jour_quai[a["stop_id"]] > 0:
-                duree = JOURNEE_FIN_MIN - JOURNEE_DEBUT_MIN
-                zones[pid]["intervalles_quais"].append(duree / passages_jour_quai[a["stop_id"]])
-
-    ref = zones[ID_MAIRIE]
-    actives = [z for z in zones.values() if z["passages"] > 0]
-    for z in actives:
-        z["distance_m"] = round(distance_metres(ref["lon"], ref["lat"], z["lon"], z["lat"]))
-        z["intervalle_min"] = statistics.median(z["intervalles_quais"]) if z["intervalles_quais"] else None
-
-    actives.sort(key=lambda z: (-z["passages"], z["distance_m"], z["nom"]))
+    actives.sort(key=lambda z: (-z["bus_jour"], z["distance_m"], z["nom"]))
 
     SORTIE.parent.mkdir(parents=True, exist_ok=True)
     with open(SORTIE, "w", encoding="utf-8", newline="") as f:
         ecrivain = csv.writer(f)
-        ecrivain.writerow(["stop_id", "nom", "lat", "lon", "distance_m", "passages", "lignes", "intervalle_min"])
+        ecrivain.writerow(["stop_id", "nom", "lat", "lon", "distance_m", "passages", "lignes", "bus_7h_19h"])
         for z in actives:
             ecrivain.writerow([
                 z["stop_id"],
@@ -191,14 +182,14 @@ def main():
                 z["distance_m"],
                 z["passages"],
                 len(z["lignes"]),
-                "" if z["intervalle_min"] is None else f"{z['intervalle_min']:.1f}",
+                z["bus_jour"],
             ])
 
     tot_passages = sum(z["passages"] for z in actives)
     aire = surface_km2(anneau)
     dans_1km = [z for z in actives if z["distance_m"] <= 1000]
     p_1km = sum(z["passages"] for z in dans_1km)
-    print(f"Écrit : {SORTIE.relative_to(RACINE)} ({len(actives)} zones d'arrêt, {tot_passages} passages)")
+    print(f"Écrit : {SORTIE.relative_to(RACINE)} ({len(actives)} arrêts, {tot_passages} passages)")
     print(f"Surface Limoges : {aire:.2f} km²")
     print(
         f"Dans 1 000 m de {ref['nom']} : {len(dans_1km)}/{len(actives)} arrêts "
