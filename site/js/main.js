@@ -18,15 +18,29 @@ import { formatNombre } from "./commun/format.js";
 async function these1() {
   const zone = document.getElementById("t1-courbe");
   try {
-    const series = await chargerSeries();
+    const { corrigees, courantes } = await chargerSeries();
     const courbe = creerCourbePrix({
       zone,
       lecture: document.getElementById("t1-lecture"),
-      series
+      series: corrigees
     });
     const recit = creerRecit({ conteneur: document.getElementById("t1-recit"), courbe });
     courbe.surEchap = recit.passerEnLibre;
-    dessinerTableau(document.getElementById("t1-tableau"), series);
+    dessinerTableau(document.getElementById("t1-tableau"), corrigees);
+
+    // Case « Corriger l'inflation » (T1-013) : cochée par défaut.
+    const caseInflation = document.getElementById("t1-inflation");
+    const unite = document.getElementById("t1-unite");
+    const avertissement = document.getElementById("t1-avertissement");
+    caseInflation.disabled = false;
+    caseInflation.addEventListener("change", () => {
+      const corrige = caseInflation.checked;
+      const texteUnite = corrige ? "en euros de juin 2026" : "en euros courants (sans correction de l'inflation)";
+      unite.textContent = `Prix médian au m², ${texteUnite}`;
+      avertissement.hidden = corrige;
+      courbe.changerSeries(corrige ? corrigees : courantes);
+      dessinerTableau(document.getElementById("t1-tableau"), corrige ? corrigees : courantes, texteUnite);
+    });
   } catch (erreur) {
     const message = document.createElement("p");
     message.className = "graphique__attente";

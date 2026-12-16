@@ -75,6 +75,37 @@
 
 /* Zone de dessin ----------------------------------------------------------------- */
 
+/* Thèse 1 : case « Corriger l'inflation » */
+.graphique__options {
+  margin: 0 0 0.75rem;
+}
+
+.case {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  font-family: var(--police-titre);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.case input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  accent-color: var(--encre);
+  cursor: pointer;
+}
+
+.graphique__avertissement {
+  margin: 0.5rem 0 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 4px solid var(--tampon);
+  font-size: 0.9rem;
+  background: var(--jaune-pale);
+}
+
 .graphique__unite {
   margin: 0 0 0.25rem;
   font-family: var(--police-titre);

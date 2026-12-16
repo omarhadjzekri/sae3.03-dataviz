@@ -16,7 +16,9 @@ ventes retenues que l'identifiant d'Etalab (2 185 ventes en 2022).
 Pour chaque mois et chaque type de logement (maison, appartement), en euros de juin 2026 :
 - le nombre de ventes et le prix médian au m² du mois ;
 - le prix médian au m² des 12 derniers mois (médiane glissante) ;
-- la marge d'incertitude de cette médiane (intervalle à 95 %, par rééchantillonnage).
+- la marge d'incertitude de cette médiane (intervalle à 95 %, par rééchantillonnage) ;
+- la même médiane et la même marge sans correction de l'inflation (euros courants),
+  pour la case « Corriger l'inflation » du site (T1-013).
 
 Sortie : data/processed/these-1-prix-mensuels.csv
 
@@ -111,11 +113,12 @@ def ventes_octobre_2026():
 
 
 def euros_de_reference(ventes):
-    """Corrige l'inflation : exprime chaque prix au m² en euros de MOIS_REFERENCE."""
+    """Corrige l'inflation : exprime chaque prix au m² en euros de MOIS_REFERENCE.
+    Garde aussi le prix d'origine (euros courants)."""
     with open(INFLATION, encoding="utf-8", newline="") as f:
         indices = {l["mois"]: float(l["indice"]) for l in csv.DictReader(f)}
     reference = indices[MOIS_REFERENCE]
-    return [(m, type_local, prix * reference / indices[m]) for m, type_local, prix in ventes]
+    return [(m, type_local, prix * reference / indices[m], prix) for m, type_local, prix in ventes]
 
 
 def marge(prix, hasard):
@@ -128,15 +131,20 @@ def main():
     print(f"{len(anciennes)} ventes de juillet 2015 à juin 2021 (anciennes livraisons)")
     print(f"{len(recentes)} ventes de juillet 2021 à juin 2026 (livraison d'octobre 2026)")
     par_mois = collections.defaultdict(list)
-    for m, type_local, prix in euros_de_reference(anciennes + recentes):
+    courants = collections.defaultdict(list)
+    for m, type_local, prix, prix_courant in euros_de_reference(anciennes + recentes):
         par_mois[(m, type_local)].append(prix)
+        courants[(m, type_local)].append(prix_courant)
     mois = sorted({m for m, _ in par_mois})
     hasard = random.Random(2026)
+    # Tirages à part pour les euros courants : les colonnes corrigées ne changent pas.
+    hasard_courants = random.Random(2026)
     SORTIE.parent.mkdir(parents=True, exist_ok=True)
     with open(SORTIE, "w", encoding="utf-8", newline="") as f:
         sortie = csv.writer(f, lineterminator="\n")
         sortie.writerow(["mois", "type", "ventes_du_mois", "mediane_du_mois",
-                         "ventes_12_mois", "mediane_12_mois", "marge_basse", "marge_haute"])
+                         "ventes_12_mois", "mediane_12_mois", "marge_basse", "marge_haute",
+                         "mediane_12_mois_courants", "marge_basse_courants", "marge_haute_courants"])
         for type_local in LOGEMENTS:
             for i, m in enumerate(mois):
                 du_mois = par_mois[(m, type_local)]
@@ -145,8 +153,11 @@ def main():
                     fenetre = [p for mm in mois[i - FENETRE + 1:i + 1] for p in par_mois[(mm, type_local)]]
                     bas, haut = marge(fenetre, hasard)
                     ligne += [len(fenetre), round(statistics.median(fenetre)), round(bas), round(haut)]
+                    fenetre_c = [p for mm in mois[i - FENETRE + 1:i + 1] for p in courants[(mm, type_local)]]
+                    bas_c, haut_c = marge(fenetre_c, hasard_courants)
+                    ligne += [round(statistics.median(fenetre_c)), round(bas_c), round(haut_c)]
                 else:
-                    ligne += ["", "", "", ""]
+                    ligne += ["", "", "", "", "", "", ""]
                 sortie.writerow(ligne)
     print(f"Écrit : {SORTIE.relative_to(RACINE)} ({len(mois)} mois)")
 

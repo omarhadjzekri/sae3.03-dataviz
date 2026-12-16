@@ -3,7 +3,8 @@
 // Interactions (journal, T1-010) :
 // - survoler un mois (souris, toucher ou flèches du clavier) pour lire sa médiane ;
 // - fixer un mois de référence (clic, Entrée) pour lire l'écart en % ;
-// - les étapes du récit (recit.js) surlignent une période et posent une comparaison.
+// - les étapes du récit (recit.js) surlignent une période et posent une comparaison ;
+// - changer de séries (case « Corriger l'inflation », T1-013) sans perdre l'étape en cours.
 
 import {
   cleMois,
@@ -25,14 +26,16 @@ function bandesSeChevauchent(a, b) {
   return a.basse <= b.haute && b.basse <= a.haute;
 }
 
-export function creerCourbePrix({ zone, lecture, series }) {
+export function creerCourbePrix({ zone, lecture, series: seriesInitiales }) {
+  let series = seriesInitiales;
   const mois = series[0].points.map((p) => p.date);
   const indexDe = new Map(series[0].points.map((p, i) => [p.cle, i]));
 
   const etat = {
     curseur: null,
     references: new Map(),
-    periode: null
+    periode: null,
+    etape: null
   };
 
   // Structure fixe : SVG + infobulle -------------------------------------------------
@@ -337,6 +340,7 @@ export function creerCourbePrix({ zone, lecture, series }) {
    * niveau de chaque type) et mois affiché. Sans argument, retour à l'exploration libre.
    */
   function montrerEtape(etape) {
+    etat.etape = etape ?? null;
     if (!etape) {
       etat.periode = null;
       etat.references = new Map();
@@ -426,7 +430,19 @@ export function creerCourbePrix({ zone, lecture, series }) {
     }
   }).observe(zone);
 
-  const api = { montrerEtape, surEchap: null };
+  /** Remplace les séries (mêmes mois, autre unité) et redessine, étape en cours comprise. */
+  function changerSeries(nouvelles) {
+    series = nouvelles;
+    infobulle.hidden = true;
+    dessiner();
+    if (etat.etape) {
+      montrerEtape(etat.etape);
+    } else if (etat.curseur !== null) {
+      montrer(etat.curseur, { bulle: false });
+    }
+  }
+
+  const api = { montrerEtape, changerSeries, surEchap: null };
 
   dessiner();
 

@@ -82,7 +82,14 @@
             </div>
           </div>
 
-          <p class="graphique__unite" id="t1-unite">Prix médian au m², en euros de juin 2026</p>
+          <div class="graphique__options">
+            <label class="case">
+              <input type="checkbox" id="t1-inflation" checked disabled>
+              Corriger l'inflation (prix en euros de juin 2026)
+            </label>
+            <p class="graphique__avertissement" id="t1-avertissement" hidden>Sans correction, un euro de 2016 compte autant qu'un euro de 2026 alors que les prix à la consommation ont pris 22&nbsp;% : la hausse paraît plus forte et la baisse plus faible. Les chiffres du récit restent en euros de juin 2026 ; les écarts lus sur la courbe suivent la case.</p>
+          </div>
+          <p class="graphique__unite" id="t1-unite" aria-live="polite">Prix médian au m², en euros de juin 2026</p>
           <div class="graphique__zone" id="t1-courbe">
             <p class="graphique__attente">Chargement de la courbe…</p>
           </div>

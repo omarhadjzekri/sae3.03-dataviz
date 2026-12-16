@@ -13,9 +13,9 @@ function cellule(balise, texte, attributs = {}) {
  * Remplace le contenu de `conteneur` par un tableau :
  * une ligne par mois, et pour chaque type la médiane, la marge et le nombre de ventes.
  */
-export function dessinerTableau(conteneur, series) {
+export function dessinerTableau(conteneur, series, unite = "en euros de juin 2026") {
   const table = document.createElement("table");
-  table.append(cellule("caption", "Prix médian au m² des 12 derniers mois, en euros de juin 2026, avec la marge d'incertitude à 95 % et le nombre de ventes"));
+  table.append(cellule("caption", `Prix médian au m² des 12 derniers mois, ${unite}, avec la marge d'incertitude à 95 % et le nombre de ventes`));
 
   const thead = table.createTHead();
   const ligneTypes = thead.insertRow();
