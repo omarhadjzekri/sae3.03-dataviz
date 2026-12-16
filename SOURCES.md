@@ -20,7 +20,7 @@ Six sources couvrent les quatre thèses traitées (T1, T2, T3, T5). Toutes sont 
 - **T1** « Les prix des logements baissent à Limoges. »
   Usage : évolution du prix au m² des logements vendus, corrigé de l'inflation avec S5.
 - **T2** « À Limoges, un logement proche d'une ligne de bus fréquente se vend plus cher. »
-  Usage : prix au m² selon la distance aux arrêts des lignes fréquentes (S2), grâce aux coordonnées de chaque vente. Seulement les ventes du 01/10/2024 au 30/06/2026, la période où les lignes fréquentes ne changent pas (voir S2).
+  Usage : prix au m² de chaque vente, rattachée grâce à ses coordonnées à l'arrêt de bus le plus proche (S2). Seulement les ventes du 01/10/2024 au 30/06/2026, la période où les lignes les plus desservies ne changent pas (voir S2).
 
 ### Producteur et lien
 
@@ -88,7 +88,7 @@ Licence Ouverte 2.0 : réutilisation libre, à condition de citer « DGFiP, Dema
 ### Thèse(s) concernée(s)
 
 - **T2** « À Limoges, un logement proche d'une ligne de bus fréquente se vend plus cher. »
-  Usage : repérer les arrêts desservis par des lignes fréquentes.
+  Usage : position de chaque arrêt et nombre de bus qui s'y arrêtent entre 7 h et 19 h, dans le réseau en service à la date de chaque vente (octobre 2024, puis novembre 2025).
 - **T3** « Le réseau de bus de Limoges concentre son offre dans le centre-ville. »
   Usage : calculer le nombre moyen de bus entre 7 h et 19 h aux arrêts situés dans la commune de Limoges (filtrés avec S6) le mardi 24/11/2026 (version du 20/11/2026), selon leur distance au centre-ville.
   Définition du centre-ville : la zone à moins de 1 km de l'arrêt *Mairie* de S2, devant l'hôtel de ville (latitude 45,8272, longitude 1,2601). Ce cercle englobe l'hypercentre (place Winston-Churchill à 675 m ; la gare des Bénédictins, à 1,1 km, reste en dehors) ; l'hôtel de ville étant situé au bord sud des boulevards, le cercle déborde toutefois au sud de la Vienne. On prend l'hôtel de ville et non la place Winston-Churchill, où se croisent la plupart des lignes de bus, pour ne pas choisir un centre qui favorise d'avance la thèse ; sur le site, le rayon se règle de 0,5 à 2,5 km (T3-001, T3-002).
@@ -148,7 +148,7 @@ ODbL (Open Database License).
 Le réseau a été restructuré plusieurs fois depuis 2020 (dates dans la fiche S4). En comparant les versions archivées :
 
 - **T5 :** la période du 01/09/2025 au 31/08/2026 commence juste après la dernière restructuration (septembre 2025), donc tout se passe sur le même réseau. En semaine de période scolaire, l'offre reste stable toute l'année (2 109 courses par jour en septembre 2025, 2 128 en mai 2026). Seuls changements : la fin des lignes 14, 21 et 22 en octobre 2025 (49 lignes, puis 46), l'ajout de la ligne AERO en mars 2026 (47 lignes) et une légère baisse à partir de mi-juin 2026 (2 016 courses par jour). On commence bien le 01/09/2025 : avant, c'était l'ancien réseau (1 938 courses par jour en octobre 2024). On s'arrête au 31/08/2026 : à partir du 01/09/2026, c'est la rentrée 2026-2027.
-- **T2 :** 66 % des ventes DVF de 2021 à 2026 ont eu lieu avant octobre 2024, et le réseau a été restructuré deux fois pendant cette période (2022, puis 2023-2024). On ne garde donc que les ventes du 01/10/2024 au 30/06/2026. Sur cette période, les 7 lignes fréquentes (1, 2, 4, 5, 6, 8 et 10 : au moins 4 bus par heure dans un sens, de 7 h à 19 h) sont les mêmes en octobre 2024, en septembre 2025 et en novembre 2026. À l'échelle du réseau complet, 6 zones d'arrêt sur 529 (octobre 2024) ont disparu, 1 a bougé de plus de 100 m et 10 ont été créées (soit 533 zones en novembre 2026). Sur les 7 lignes fréquentes uniquement, seuls 3 arrêts ont été perdus (C.H.U. Dupuytren, Laboratoire Départemental, Campus Marcland) et 1 ajouté (C.H.U. Dupuytren 2).
+- **T2 :** 66 % des ventes DVF de 2021 à 2026 ont eu lieu avant octobre 2024, et le réseau a été restructuré deux fois pendant cette période (2022, puis 2023-2024). On ne garde donc que les ventes du 01/10/2024 au 30/06/2026. Sur cette période, les 7 lignes fréquentes (1, 2, 4, 5, 6, 8 et 10 : au moins 4 bus par heure dans un sens, de 7 h à 19 h ; cette règle sert seulement à vérifier la stabilité du réseau, pas à trancher la thèse, voir T2-002) sont les mêmes en octobre 2024, en septembre 2025 et en novembre 2026. À l'échelle du réseau complet, 6 zones d'arrêt sur 529 (octobre 2024) ont disparu, 1 a bougé de plus de 100 m et 10 ont été créées (soit 533 zones en novembre 2026). Sur les 7 lignes fréquentes uniquement, seuls 3 arrêts ont été perdus (C.H.U. Dupuytren, Laboratoire Départemental, Campus Marcland) et 1 ajouté (C.H.U. Dupuytren 2).
 
 ### Pourquoi celle-ci
 

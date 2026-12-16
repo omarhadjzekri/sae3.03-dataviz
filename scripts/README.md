@@ -12,6 +12,7 @@ Les thèses sont traitées l'une après l'autre, après le feu vert de chaque re
 
 - `commun.py` : chemins de `data/raw/`, fonction de téléchargement, règle de choix de la version GTFS pour un jour, jours vérifiés. Partagé par tous les scripts.
 - `these-1/` : thèse 1 (S1 et S5).
+- `these-2/` : thèse 2 (S1, S2 et S5).
 - `these-3/` : thèse 3 (S2 et S6).
 - `these-5/` : thèse 5 (S2, S3 et S6).
 - `autres-theses/` : téléchargement de S2, S3 et S4 et vérification des chiffres des thèses 2, 3 et 5. Ces scripts seront rangés dans le dossier de chaque thèse avant sa revue.
@@ -32,6 +33,18 @@ python scripts/these-1/02_verifier_donnees.py
 python scripts/these-1/03_telecharger_archives_dvf.py
 python scripts/these-1/04_telecharger_inflation.py
 python scripts/these-1/05_courbe_mensuelle.py
+```
+
+## Thèse 2
+
+| Script | Ce qu'il fait | Durée |
+|---|---|---|
+| `these-2/01_ventes_et_bus.py` | Pour chaque vente d'un seul logement du 01/10/2024 au 30/06/2026 (S1, nettoyage D-006) : prix au m² en euros de juin 2026 (S5), arrêt le plus proche dans le réseau en service à la date de la vente (S2, mardi 15/10/2024 ou mardi 18/11/2025), sa distance, son nombre de bus entre 7 h et 19 h et la distance à l'arrêt *Mairie* : écrit `data/processed/these-2-ventes-bus.csv` | quelques secondes |
+
+Il a besoin de `these-1/01_telecharger_dvf.py`, `these-1/04_telecharger_inflation.py` et `autres-theses/02_telecharger_gtfs.py`.
+
+```
+python scripts/these-2/01_ventes_et_bus.py
 ```
 
 ## Thèse 3
