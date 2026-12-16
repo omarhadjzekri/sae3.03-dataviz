@@ -111,6 +111,13 @@
           <tbody>
             <tr><th scope="colgroup" colspan="5" class="iagraphie__groupe">Thèse 3 · Bus et centre-ville</th></tr>
             <tr>
+              <th scope="row">Scripts de téléchargement</th>
+              <td>Claude Code (Claude Opus 5.5)</td>
+              <td>Scripts Python de <code>scripts/autres-theses/</code> : téléchargement des archives GTFS (S2) et du contour de Limoges (S6)</td>
+              <td>« Écris un script Python sans dépendance qui télécharge les versions GTFS utiles et le contour de la commune 87085 » (résumé)</td>
+              <td><span class="picto">GIA</span></td>
+            </tr>
+            <tr>
               <th scope="row">Script de préparation</th>
               <td>Antigravity (Gemini 4 Hydrogen)</td>
               <td>Script Python de <code>scripts/these-3/</code> : filtrage des arrêts dans Limoges (S6), comptage des passages et des lignes par zone d'arrêt le 24/11/2026, distance à l'arrêt <em>Mairie</em></td>
@@ -118,9 +125,23 @@
               <td><span class="picto">GIA</span></td>
             </tr>
             <tr>
+              <th scope="row">Vérification des chiffres</th>
+              <td>Claude Code (Claude Opus 5.5)</td>
+              <td>Script <code>05_verifier_sources.py</code> qui recalcule les chiffres de la fiche source S2 pour le réseau du 24/11/2026</td>
+              <td>« Vérifie que chaque chiffre de SOURCES.md se retrouve dans les données » (résumé)</td>
+              <td><span class="picto">GIA</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Journal et fiches sources</th>
+              <td>Antigravity (Gemini 4 Hydrogen), Claude Code (Claude Opus 5.5)</td>
+              <td>Mise en forme et reformulation des entrées rédigées par l'équipe (T3-001, T3-002, fiches S2 et S6)</td>
+              <td>« Reformule cette entrée du journal en phrases courtes, sans changer la décision » (résumé)</td>
+              <td><span class="picto">AIA</span></td>
+            </tr>
+            <tr>
               <th scope="row">Carte, barres et page web</th>
               <td>Antigravity (Gemini 4 Hydrogen)</td>
-              <td>Code D3.js de la carte zoomable, du curseur de rayon, des barres de concentration, du tableau des valeurs, page <code>these-3.html</code> et mise à jour des journaux</td>
+              <td>Code D3.js de la carte zoomable, du curseur de rayon, des barres de concentration, du tableau des valeurs et page <code>these-3.html</code></td>
               <td>« Fais comme pour les thèses 1 et 5 pour la thèse 3 : une carte des arrêts avec un rayon réglable autour de la mairie » (résumé)</td>
               <td><span class="picto">GIA</span></td>
             </tr>
@@ -128,16 +149,37 @@
           <tbody>
             <tr><th scope="colgroup" colspan="5" class="iagraphie__groupe">Thèse 5 · Bus et vacances scolaires</th></tr>
             <tr>
-              <th scope="row">Scripts de préparation</th>
+              <th scope="row">Scripts de téléchargement</th>
+              <td>Claude Code (Claude Opus 5.5)</td>
+              <td>Scripts Python de <code>scripts/autres-theses/</code> : téléchargement des archives GTFS (S2), du calendrier scolaire (S3) et du contour de Limoges (S6)</td>
+              <td>« Écris un script Python sans dépendance qui télécharge une version GTFS par jour du 01/09/2025 au 31/08/2026 et le calendrier scolaire de Limoges » (résumé)</td>
+              <td><span class="picto">GIA</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Script de préparation</th>
               <td>Claude Code (Claude Opus 5.5)</td>
               <td>Script Python de <code>scripts/these-5/</code> : filtrage des arrêts dans Limoges (S6) et comptage des passages par jour sur les 13 archives GTFS</td>
               <td>« Compte les passages prévus chaque jour aux arrêts situés dans Limoges selon T5-006 » (résumé)</td>
               <td><span class="picto">GIA</span></td>
             </tr>
             <tr>
+              <th scope="row">Vérification des chiffres</th>
+              <td>Claude Code (Claude Opus 5.5)</td>
+              <td>Script <code>05_verifier_sources.py</code> qui recalcule les chiffres des fiches sources S2 et S3 : 13 versions GTFS utilisées, jours couverts, jours sans bus, dates des vacances</td>
+              <td>« Vérifie que chaque chiffre de SOURCES.md se retrouve dans les données » (résumé)</td>
+              <td><span class="picto">GIA</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Journal et fiches sources</th>
+              <td>Antigravity (Gemini 4 Hydrogen)</td>
+              <td>Mise en forme et reformulation des entrées rédigées par l'équipe (journal de la thèse 5, fiches S2, S3 et S6)</td>
+              <td>« Reformule cette entrée du journal en phrases courtes, sans changer la décision » (résumé)</td>
+              <td><span class="picto">AIA</span></td>
+            </tr>
+            <tr>
               <th scope="row">Courbe, barres et page web</th>
               <td>Antigravity (Gemini 4 Hydrogen)</td>
-              <td>Code D3.js de la courbe quotidienne, des barres par période, du tableau des moyennes, page <code>these-5.html</code> et mise à jour des journaux</td>
+              <td>Code D3.js de la courbe quotidienne, des barres par période, du tableau des moyennes et page <code>these-5.html</code></td>
               <td>« Fais exactement comme pour la thèse 1 mais pour la thèse 5, en 2 pages différentes » (résumé)</td>
               <td><span class="picto">GIA</span></td>
             </tr>
