@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Thèse 3 · Concentration des bus au centre-ville · SAÉ 3.03</title>
+  <title>Thèse 3 · Fréquence des bus au centre-ville · SAÉ 3.03</title>
   <meta name="description" content="Récit de données interactif sur Limoges : le réseau de bus concentre-t-il son offre dans le centre-ville ?">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/graphiques.css">
@@ -38,13 +38,14 @@
 
       <section aria-labelledby="t3-question">
         <h3 id="t3-question">La question</h3>
-        <p>Le réseau TCL dessert-il surtout le cœur de Limoges au détriment du reste de la commune&nbsp;? Aucun contour officiel du «&nbsp;centre-ville&nbsp;» n'existe dans les données publiques. On mesure donc l'offre prévue sur un jour de semaine scolaire ordinaire (mardi 24&nbsp;novembre 2026) aux 274&nbsp;zones d'arrêt situées dans Limoges, et on compare l'intérieur et l'extérieur d'un cercle centré sur l'Hôtel de Ville (arrêt <em>Mairie</em>), avec un rayon réglable de 500&nbsp;m à 2&nbsp;500&nbsp;m (1&nbsp;000&nbsp;m par défaut).</p>
+        <p>Quand on va à un arrêt de bus, on regarde combien de temps il faut attendre le prochain. Le réseau TCL est-il plus fréquent au cœur de Limoges que dans le reste de la commune&nbsp;? Aucun contour officiel du «&nbsp;centre-ville&nbsp;» n'existe dans les données publiques. On calcule donc, pour chacun des 274&nbsp;arrêts de Limoges, le temps moyen entre deux bus en journée (de 7&nbsp;h à 19&nbsp;h, un mardi scolaire ordinaire&nbsp;: le 24&nbsp;novembre 2026), et on compare l'intérieur et l'extérieur d'un cercle centré sur l'Hôtel de Ville (arrêt <em>Mairie</em>), avec un rayon réglable de 500&nbsp;m à 2&nbsp;500&nbsp;m (1&nbsp;000&nbsp;m par défaut).</p>
+        <p>Pour un arrêt, on prend chacun de ses quais (un quai = un côté de la rue, donc un sens de circulation), toutes lignes confondues, et on divise les 12&nbsp;heures de la journée par le nombre de bus qui s'y arrêtent. On retient ensuite la valeur médiane des quais de l'arrêt. Par exemple, 12 bus en 12&nbsp;heures donnent «&nbsp;un bus toutes les 60&nbsp;minutes&nbsp;».</p>
       </section>
 
       <section aria-labelledby="t3-sources">
         <h3 id="t3-sources">Les sources</h3>
         <ul>
-          <li><strong>Horaires GTFS du réseau TCL</strong> (Limoges Métropole) : version publiée le 20&nbsp;novembre 2026, pour compter les passages prévus et les lignes à chaque arrêt.</li>
+          <li><strong>Horaires GTFS du réseau TCL</strong> (Limoges Métropole) : version publiée le 20&nbsp;novembre 2026, pour connaître l'heure de chaque bus prévu à chaque arrêt.</li>
           <li><strong>Contour de la commune de Limoges</strong> (IGN, Admin-Express) : pour ne garder que les arrêts situés dans Limoges (code 87085, 79,75&nbsp;km²).</li>
         </ul>
         <p class="renvoi">Détails : <a href="https://github.com/omarhadjzekri/sae3.03-dataviz/blob/main/SOURCES.md">fiches sources</a> · <a href="https://github.com/omarhadjzekri/sae3.03-dataviz/blob/main/decisions/these-3.md">journal de la thèse 3</a></p>
@@ -76,14 +77,14 @@
             </div>
           </div>
 
-          <p class="graphique__unite" id="t3-unite-carte">Passages de bus par zone d'arrêt dans Limoges (mardi 24 novembre 2026)</p>
+          <p class="graphique__unite" id="t3-unite-carte">Fréquence des bus par arrêt dans Limoges, de 7 h à 19 h (mardi 24 novembre 2026)</p>
           <div class="graphique__zone graphique__zone--carte" id="t3-carte">
             <p class="graphique__attente">Chargement de la carte…</p>
           </div>
-          <p class="graphique__aide">Molette ou boutons pour zoomer, cliquer-glisser pour déplacer la carte, survoler un arrêt pour lire ses passages.</p>
+          <p class="graphique__aide">Molette ou boutons pour zoomer, cliquer-glisser pour déplacer la carte, survoler un arrêt pour lire l'intervalle entre deux bus.</p>
           <p class="visuellement-cache" id="t3-lecture" aria-live="polite"></p>
 
-          <p class="graphique__sous-titre" id="t3-unite-barres">Part du centre-ville dans les arrêts et les passages</p>
+          <p class="graphique__sous-titre" id="t3-unite-barres">Intervalle typique entre deux bus, de 7 h à 19 h</p>
           <p class="resume-concentration" id="t3-resume"></p>
           <div class="graphique__zone graphique__zone--barres" id="t3-barres">
             <p class="graphique__attente">Chargement des barres…</p>
@@ -92,7 +93,7 @@
 
           <figcaption id="t3-description">
             <span class="source">Sources : GTFS TCL du 20/11/2026 (transport.data.gouv.fr) ; contour IGN de Limoges (87085). Calculs de l'équipe.</span>
-            274&nbsp;zones d'arrêt actives (43&nbsp;852&nbsp;passages prévus) dans la commune de Limoges (79,75&nbsp;km²) le mardi 24&nbsp;novembre 2026. La taille des cercles croît avec le nombre de passages (rayon minimal de 2&nbsp;pixels pour que les petits arrêts restent visibles).
+            274&nbsp;arrêts actifs dans la commune de Limoges le mardi 24&nbsp;novembre 2026 (272 ont au moins un bus entre 7&nbsp;h et 19&nbsp;h). La taille des cercles croît avec la fréquence, c'est-à-dire le nombre de bus par heure (rayon minimal de 2&nbsp;pixels pour que les arrêts peu desservis restent visibles). Les barres comparent la valeur médiane des arrêts du centre et celle des autres.
           </figcaption>
         </figure>
 
@@ -109,15 +110,19 @@
         <dl class="objections">
           <div>
             <dt>Pourquoi un cercle autour de l'Hôtel de Ville&nbsp;?</dt>
-            <dd>Aucune donnée ouverte ne délimite le «&nbsp;centre-ville&nbsp;». Un rayon réglable permet de vérifier que le constat reste vrai à 500&nbsp;m, 1&nbsp;km, 1,5&nbsp;km ou 2&nbsp;km.</dd>
+            <dd>Aucune donnée ouverte ne délimite le «&nbsp;centre-ville&nbsp;». Un rayon réglable permet de vérifier que le constat reste vrai de 500&nbsp;m à 2,5&nbsp;km.</dd>
           </div>
           <div>
-            <dt>À 1&nbsp;km, 79&nbsp;% des passages ont lieu hors du centre-ville&nbsp;: est-ce vraiment une concentration&nbsp;?</dt>
-            <dd>Oui, au sens de la thèse&nbsp;: le centre-ville ne regroupe que 8,4&nbsp;% des arrêts, mais reçoit 21,3&nbsp;% des passages. Le reste de la commune représente plus de 91&nbsp;% des arrêts, et chacun d'eux voit passer trois fois moins de bus qu'au centre.</dd>
+            <dt>Pourquoi 7&nbsp;h – 19&nbsp;h&nbsp;?</dt>
+            <dd>C'est la plage où l'on prend le plus souvent le bus. Les services du soir et de la nuit sont rares partout et fausseraient la comparaison.</dd>
+          </div>
+          <div>
+            <dt>L'intervalle entre deux bus change-t-il d'une ligne à l'autre&nbsp;?</dt>
+            <dd>Oui. On compte tous les bus qui s'arrêtent à un quai, toutes lignes confondues&nbsp;: c'est ce que voit un voyageur qui accepte n'importe quelle ligne. Pour une ligne précise, l'intervalle est plus long.</dd>
           </div>
           <div>
             <dt>Et les quartiers périphériques densément peuplés&nbsp;?</dt>
-            <dd>La thèse porte sur la concentration spatiale de l'offre de bus, pas sur le nombre de passages par habitant. On repère toutefois des pôles relais hors centre (La Bastide, St-Lazare, Le Cluzeau).</dd>
+            <dd>La thèse porte sur la fréquence des bus selon l'endroit, pas sur le nombre d'habitants desservis. On repère toutefois des pôles relais hors centre (La Bastide, St-Lazare, Le Cluzeau).</dd>
           </div>
           <div>
             <dt>Et les communes voisines de l'agglomération&nbsp;?</dt>
@@ -128,7 +133,7 @@
 
       <section class="verdict" aria-labelledby="t3-verdict">
         <h3 id="t3-verdict">Verdict <span class="tampon">Confirmée</span></h3>
-        <p class="verdict__conclusion">À 1&nbsp;km autour de l'Hôtel de Ville, 8,4&nbsp;% des arrêts captent 21,3&nbsp;% des bus (407&nbsp;passages par arrêt contre 137&nbsp;ailleurs). Quel que soit le rayon (500&nbsp;m à 2,5&nbsp;km), un arrêt du centre voit passer 2,3 à 3,2&nbsp;fois plus de bus qu'ailleurs.</p>
+        <p class="verdict__conclusion">À 1&nbsp;km autour de l'Hôtel de Ville, un bus passe typiquement toutes les 6,3&nbsp;minutes en journée, contre 18,5&nbsp;minutes ailleurs dans Limoges. Quel que soit le rayon (500&nbsp;m à 2,5&nbsp;km), l'intervalle entre deux bus au centre est 2 à 3&nbsp;fois plus court qu'ailleurs.</p>
       </section>
 
       <nav class="suite" aria-label="Thèses voisines">

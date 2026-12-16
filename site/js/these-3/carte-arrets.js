@@ -1,12 +1,21 @@
 // Thèse 3 — carte interactive et zoomable des arrêts de bus dans Limoges (D3, SVG)
 //
 // Affiche le contour de la commune (87085), chaque zone d'arrêt dimensionnée
-// par son nombre de passages quotidiens, et le cercle du centre-ville autour
+// par sa fréquence (bus par heure en journée), et le cercle du centre-ville autour
 // de l'Hôtel de Ville (arrêt Mairie), avec zoom/panoramique et raccourci centre-ville.
 
 import { formatNombre } from "../commun/format.js";
 
 const d3 = window.d3;
+
+// Fréquence d'un arrêt : nombre de bus par heure en journée (0 si aucun bus entre 7 h et 19 h)
+function frequence(a) {
+  return a.intervalleMin ? 60 / a.intervalleMin : 0;
+}
+
+function texteIntervalle(a) {
+  return a.intervalleMin ? `un bus toutes les ${Math.round(a.intervalleMin)}\u00a0min` : "pas de bus entre 7 h et 19 h";
+}
 
 const POLES_BASE = new Set([
   "Pl. W. Churchill",
@@ -38,7 +47,7 @@ export function creerCarteArrets({
 }) {
   const { arrets, contour, mairie } = donnees;
   // Petits arrêts d'abord, grands pôles par-dessus pour éviter qu'ils soient masqués
-  const arretsTries = [...arrets].sort((a, b) => a.passages - b.passages);
+  const arretsTries = [...arrets].sort((a, b) => frequence(a) - frequence(b));
 
   let rayonM = rayonInitial;
   let selection = null;
@@ -69,13 +78,13 @@ export function creerCarteArrets({
     mairie: monde.append("g").attr("class", "carte-mairie")
   };
 
-  const maxPassages = d3.max(arrets, (d) => d.passages);
-  const echelleRayonPoint = d3.scaleSqrt().domain([0, maxPassages]).range([2, 11]);
+  const maxFrequence = d3.max(arrets, frequence);
+  const echelleRayonPoint = d3.scaleSqrt().domain([0, maxFrequence]).range([2, 11]);
 
   function annoncer(a) {
     if (!a) return;
     const dedans = a.distanceM <= rayonM ? "dans le centre-ville" : "hors centre-ville";
-    lecture.textContent = `${a.nom} (${dedans}, à ${formatNombre(a.distanceM)} m de la Mairie) : ${formatNombre(a.passages)} passages par jour sur ${a.lignes} ligne${a.lignes > 1 ? "s" : ""}.`;
+    lecture.textContent = `${a.nom} (${dedans}, à ${formatNombre(a.distanceM)} m de la Mairie) : ${texteIntervalle(a)}, sur ${a.lignes} ligne${a.lignes > 1 ? "s" : ""}.`;
   }
 
   function placerInfobulle(a) {
@@ -100,7 +109,7 @@ export function creerCarteArrets({
     cle.className = "infobulle__cle";
     cle.style.color = dedans ? "var(--serie-maison)" : "var(--serie-appartement)";
     const val = document.createElement("span");
-    val.innerHTML = `<span class="infobulle__valeur">${formatNombre(a.passages)} passages/j</span> · ${a.lignes} ligne${a.lignes > 1 ? "s" : ""}`;
+    val.innerHTML = `<span class="infobulle__valeur">${texteIntervalle(a)}</span> · ${a.lignes} ligne${a.lignes > 1 ? "s" : ""}`;
     l1.append(cle, val);
 
     const l2 = document.createElement("p");
@@ -125,7 +134,7 @@ export function creerCarteArrets({
     const facteurRayon = 1 / Math.pow(k, 0.55);
     calques.arrets
       .selectAll("circle")
-      .attr("r", (d) => echelleRayonPoint(d.passages) * facteurRayon)
+      .attr("r", (d) => echelleRayonPoint(frequence(d)) * facteurRayon)
       .style("stroke-width", `${1 / k}px`);
 
     calques.commune.selectAll("path").style("stroke-width", `${1.8 / k}px`);
@@ -143,7 +152,7 @@ export function creerCarteArrets({
       .attr("display", (d) => (largeurActuelle >= 420 && ensembleEtiquettes.has(d.nom) ? null : "none"))
       .style("font-size", `${11 / k}px`)
       .style("stroke-width", `${3 / k}px`)
-      .attr("dx", (d) => (echelleRayonPoint(d.passages) * facteurRayon) + 4 / k);
+      .attr("dx", (d) => (echelleRayonPoint(frequence(d)) * facteurRayon) + 4 / k);
 
     if (selection) {
       placerInfobulle(selection);
@@ -273,7 +282,7 @@ export function creerCarteArrets({
   }
 
   svg.on("keydown", (evenement) => {
-    const tries = [...arrets].sort((a, b) => b.passages - a.passages);
+    const tries = [...arrets].sort((a, b) => frequence(b) - frequence(a));
     const indexActuel = selection ? tries.findIndex((a) => a.id === selection.id) : -1;
     let suivant = null;
     if (evenement.key === "ArrowRight" || evenement.key === "ArrowDown") {

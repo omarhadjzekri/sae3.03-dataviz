@@ -9,24 +9,24 @@ Statut : traitée
 - **Espace :** la commune de Limoges uniquement (code `87085`, comme en Thèse 1 et Thèse 5). Les arrêts de S2 sont filtrés à l'intérieur du contour officiel de Limoges (S6).
 - **Définition du « centre-ville » :** aucun contour officiel du centre-ville n'existe dans les données ouvertes. On retient un cercle centré sur l'Hôtel de Ville (arrêt *Mairie* de S2 : `45.827202° N, 1.260131° E`), avec un **rayon par défaut de 1 km**. Pour ne pas dépendre d'un seul rayon arbitraire, la visualisation permet de faire varier ce rayon de **0,5 km à 2,5 km** (par pas de 0,25 km).
 - **Temps :** un jour de semaine scolaire ordinaire sur le réseau actuel (mardi 24 novembre 2026, version GTFS publiée le 20/11/2026, déjà identifiée dans `scripts/commun.py` pour T2 et T3).
-- **Ce qu'on mesure :** le nombre de passages de bus prévus ce jour-là à chaque zone d'arrêt active située dans Limoges (regroupement des quais par `parent_station`, comme en Thèse 5), ainsi que le nombre de lignes desservant chaque arrêt.
-- **Comment on tranche :** on compare la part des arrêts du centre-ville à sa part des passages de bus (et le nombre moyen de passages par arrêt, dedans vs dehors), en faisant varier le rayon de **0,5 à 2,5 km**. Si le centre-ville reçoit nettement plus de passages que sa part d'arrêts quel que soit le rayon, la thèse est confirmée ; si les deux parts sont proches ou s'inversent selon le rayon, elle est nuancée ou réfutée.
+- **Ce qu'on mesure :** l'intervalle typique entre deux bus à chaque zone d'arrêt active située dans Limoges, de 7 h à 19 h ce jour-là : pour chaque quai, 12 h divisées par le nombre de bus prévus dans la plage (toutes lignes confondues) ; pour la zone, médiane de ses quais (regroupement par `parent_station`, comme en Thèse 5). Le nombre de passages par jour et le nombre de lignes restent dans le CSV (T3-004).
+- **Comment on tranche :** on compare l'intervalle typique (médiane des arrêts) dans le cercle et hors du cercle, en faisant varier le rayon de **0,5 à 2,5 km**. Si l'intervalle au centre est plus courte qu'ailleurs à tous les rayons, la thèse est confirmée ; si elle est proche ou s'inverse selon le rayon, elle est nuancée ou réfutée (modifié par T3-004).
 
 ## 2. Données retenues et justification
 
-- **S2, GTFS du réseau TCL (version du 20/11/2026) :** horaires théoriques du réseau actuel, permettant de compter les passages prévus et les lignes distinctes à chaque arrêt pour le mardi 24/11/2026.
+- **S2, GTFS du réseau TCL (version du 20/11/2026) :** horaires théoriques du réseau actuel, permettant de lire l'heure de chaque bus prévu à chaque quai le mardi 24/11/2026, donc de calculer l'intervalle entre deux bus.
 - **S6, contour officiel de la commune de Limoges (`87085`) :** pour ne garder que les 274 zones d'arrêt actives situées dans Limoges.
-- On mesure l'offre de transport (passages prévus) et non la population ou les emplois desservis (les données IRIS/INSEE ont été écartées en D-003).
+- On mesure l'offre de transport (fréquence des bus) et non la population ou les emplois desservis (les données IRIS/INSEE ont été écartées en D-003).
 
 ## 3. Visualisations envisagées et choix retenu
 
 | Visualisation | Pour | Contre |
 |---|---|---|
-| Carte des arrêts de Limoges (points proportionnels et colorés par passages/jour) + cercle du centre-ville | Montre immédiatement où se trouvent les gros pôles et le vide relatif en périphérie | Ne donne pas à elle seule les parts exactes en % |
-| Barres comparatives (arrêts vs passages : centre-ville vs hors centre-ville) | Chiffre directement la concentration (ex. 8,4 % des arrêts pour 21,3 % des passages) | Cache la répartition géographique fine |
+| Carte des arrêts de Limoges (points proportionnels à la fréquence) + cercle du centre-ville | Montre immédiatement où les bus sont fréquents et le vide relatif en périphérie | Ne donne pas à elle seule les intervalles exacts |
+| Barres comparatives (intervalle typique : centre-ville vs hors centre-ville) | Une seule question, un seul nombre : « un bus toutes les X minutes » | Cache la répartition géographique fine |
 | Heatmap / grille hexagonale | Lisse les arrêts proches | Cache les arrêts réels et les pôles nommés |
 
-**Choix retenu :** la **carte des arrêts de Limoges** (contour S6 + les 274 arrêts dimensionnés/colorés par passages/jour + cercle du centre-ville autour de l'Hôtel de Ville) couplée aux **barres comparatives** (arrêts, passages et moyenne par arrêt). **Interaction :** un curseur permet de régler le rayon du centre-ville (de 0,5 km à 2,5 km, 1 km par défaut) et met à jour en direct le cercle sur la carte et les barres de concentration ; le survol d'un arrêt affiche son nom, ses passages/jour, son nombre de lignes et sa distance à l'Hôtel de Ville.
+**Choix retenu :** la **carte des arrêts de Limoges** (contour S6 + les 274 arrêts dimensionnés par leur fréquence + cercle du centre-ville autour de l'Hôtel de Ville) couplée aux **deux barres d'intervalle** (centre vs hors centre). **Interaction :** un curseur règle le rayon du centre-ville (de 0,5 km à 2,5 km, 1 km par défaut) et met à jour en direct le cercle et les barres ; le survol d'un arrêt affiche son nom, « un bus toutes les X min », son nombre de lignes et sa distance à l'Hôtel de Ville.
 
 ## 4. Pronostic (verdict pressenti, confiance, ce qui ferait changer d'avis)
 
@@ -42,24 +42,24 @@ Statut : traitée
 
 ## 6. Après exécution : pronostic vs résultats
 
-Passages de bus prévus le mardi 24/11/2026 aux 274 zones d'arrêt actives de Limoges, soit 43 852 passages (`data/processed/these-3-arrets-limoges.csv`).
+Intervalle typique entre deux bus, de 7 h à 19 h le mardi 24/11/2026, aux 272 zones d'arrêt de Limoges qui ont au moins un bus dans la plage (2 des 274 zones actives n'en ont aucun : D. Ellington et Zénith). Médiane de la commune : un bus toutes les 17,6 min (`data/processed/these-3-arrets-limoges.csv`).
 
-| Rayon autour de *Mairie* | Part des arrêts | Part des passages | Passages par arrêt, centre vs hors centre |
-|---|---|---|---|
-| 500 m | 2,2 % (6) | 5,1 % | 376 vs 155 (×2,4) |
-| 750 m | 5,8 % (16) | 16,6 % | 456 vs 142 (×3,2) |
-| 1 000 m | 8,4 % (23) | 21,3 % | 407 vs 137 (×3,0) |
-| 1 500 m | 18,2 % (50) | 35,2 % | 309 vs 127 (×2,4) |
-| 2 000 m | 27,7 % (76) | 46,4 % | 268 vs 119 (×2,3) |
-| 2 500 m | 40,5 % (111) | 62,4 % | 247 vs 101 (×2,4) |
+| Rayon autour de *Mairie* | Arrêts au centre | Intervalle au centre vs hors centre |
+|---|---|---|
+| 500 m | 6 | 6,9 vs 17,6 min (×2,6) |
+| 750 m | 16 | 5,9 vs 18,0 min (×3,0) |
+| 1 000 m | 23 | 6,3 vs 18,5 min (×2,9) |
+| 1 500 m | 50 | 7,7 vs 18,9 min (×2,5) |
+| 2 000 m | 76 | 9,2 vs 18,9 min (×2,1) |
+| 2 500 m | 111 | 9,6 vs 20,0 min (×2,1) |
 
-1. **Le centre-ville reçoit-il plus que sa part ?** Oui : à 1 km, il ne regroupe que 8,4 % des arrêts, mais reçoit 21,3 % des passages.
-2. **Le constat dépend-il du rayon ?** Non : à chaque cran du curseur, de 500 m à 2,5 km, un arrêt du centre voit passer 2,3 à 3,2 fois plus de bus qu'un arrêt hors centre. L'écart le plus fort est à 750 m (×3,2), pas au rayon par défaut.
-3. **Existe-t-il de gros pôles hors du centre ?** Oui, mais moins chargés : le premier arrêt du réseau est la place Winston-Churchill (1 054 passages, 20 lignes, à 675 m de la mairie) ; le premier hors du cercle de 1 km est le pôle La Bastide (652 passages, à 3,3 km), puis la gare des Bénédictins (507 passages, à 1,1 km).
+1. **Le centre-ville est-il plus fréquent ?** Oui : à 1 km, un bus passe typiquement toutes les 6,3 min, contre 18,5 min dans le reste de Limoges.
+2. **Le constat dépend-il du rayon ?** Non : de 500 m à 2,5 km (pas de 250 m), l'intervalle au centre est 2,0 à 3,0 fois plus court. L'écart le plus fort est à 750 m (×3,0), le plus faible vers 2,25 km (×2,0).
+3. **Existe-t-il des pôles fréquents hors du centre ?** Oui, mais peu nombreux : par exemple La Bastide (3,3 km), St-Lazare ou Le Cluzeau, qui restent des pôles relais.
 
 - **Pronostic :** confirmée, confiance forte.
-- **Ce qui s'est passé :** la part des passages au centre est nettement au-dessus de sa part d'arrêts, quel que soit le rayon. Les pôles périphériques existent mais ne rivalisent pas avec l'hypercentre.
-- **Verdict : confirmée.** Le réseau de bus de Limoges concentre son offre dans le centre-ville : à 1 km de l'Hôtel de Ville, 8,4 % des arrêts reçoivent 21,3 % des passages, et chaque arrêt du centre voit passer 2,3 à 3,2 fois plus de bus qu'ailleurs selon le rayon.
+- **Ce qui s'est passé :** l'intervalle typique est plus courte au centre quel que soit le rayon. Les pôles périphériques existent mais ne changent pas la médiane.
+- **Verdict : confirmée.** Le réseau de bus de Limoges concentre son offre dans le centre-ville : à 1 km de l'Hôtel de Ville, un bus passe typiquement toutes les 6,3 min en journée contre 18,5 min ailleurs, et l'intervalle entre deux bus au centre est 2 à 3 fois plus court selon le rayon.
 
 ## Entrées
 
@@ -77,3 +77,8 @@ Passages de bus prévus le mardi 24/11/2026 aux 274 zones d'arrêt actives de Li
 - **Décision :** retirer la part de surface et la densité au km² du critère pour trancher et des graphiques/tableaux du site, et ne pas fixer de seuil chiffré arbitraire. On compare uniquement la part des arrêts du centre-ville à sa part des passages (et la moyenne de passages par arrêt, dedans vs dehors) sur toute la plage 0,5 – 2,5 km.
 - **Alternatives écartées :** garder la surface et les passages/km² (inclure des zones non bâties de la commune n'apporte pas de sens pour mesurer l'offre aux arrêts) ; fixer un ratio seuil (ex. ×2).
 - **Raison :** critère plus direct, plus lisible et sans valeur artificielle, aligné sur T1-006 et T5.
+
+### T3-004 — 2026-12-16 11:24 — Critère de la thèse 3 : l'intervalle entre deux bus au lieu des passages par zone
+- **Décision :** remplacer le critère « part des arrêts vs part des passages, passages par arrêt » par l'**intervalle typique entre deux bus** de 7 h à 19 h, comparée dans et hors du cercle du centre-ville (de 0,5 à 2,5 km). Pour chaque quai : 12 h divisées par le nombre de bus de la plage, toutes lignes confondues ; pour la zone d'arrêt : médiane de ses quais ; pour le cercle : médiane des arrêts. Le critère pour trancher devient : l'intervalle est-elle plus courte au centre qu'ailleurs à tous les rayons.
+- **Alternatives écartées :** garder les passages par zone d'arrêt (additionne tous les quais, toutes les lignes et les deux sens sur 5 h – 24 h : « 456 passages par arrêt » se lit comme un bus toutes les 3 minutes alors que c'est environ un bus toutes les 7 minutes par quai, et la moyenne baisse mécaniquement quand le cercle grandit, ce qui a embrouillé la lecture à l'oral) ; l'intervalle de la meilleure ligne de chaque arrêt (ignore les autres lignes) ; une moyenne plutôt qu'une médiane (tirée par quelques arrêts à un bus par jour, jusqu'à 300 min d'intervalle).
+- **Raison :** c'est ce que regarde un voyageur : « combien de temps avant le prochain bus ». Un seul nombre en minutes, sans unité à expliquer. Le verdict ne change pas (confirmée), seule la mesure change. Le script (`scripts/these-3/01_offre_par_arret.py`) ajoute la colonne `intervalle_min` ; les passages et les lignes restent dans le CSV.

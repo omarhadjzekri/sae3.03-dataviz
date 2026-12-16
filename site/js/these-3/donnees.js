@@ -1,10 +1,10 @@
 // Thèse 3 — lecture des données produites par scripts/these-3/01_offre_par_arret.py
+// et intervalle typique entre deux bus selon le rayon du centre-ville
 
 const d3 = window.d3;
 
 export const FICHIER_ARRETS = "../data/processed/these-3-arrets-limoges.csv";
 export const FICHIER_CONTOUR = "../data/raw/s6_contour/limoges_87085.geojson";
-export const SURFACE_LIMOGES_KM2 = 79.75;
 export const RAYON_DEFAUT_M = 1000;
 
 /**
@@ -23,7 +23,8 @@ export async function chargerDonneesThese3() {
     lon: Number(l.lon),
     distanceM: Number(l.distance_m),
     passages: Number(l.passages),
-    lignes: Number(l.lignes)
+    lignes: Number(l.lignes),
+    intervalleMin: l.intervalle_min === "" ? null : Number(l.intervalle_min)
   }));
 
   const mairie = arrets.find((a) => a.distanceM === 0) || {
@@ -35,80 +36,35 @@ export async function chargerDonneesThese3() {
   return {
     arrets,
     contour,
-    mairie,
-    surfaceTotaleKm2: SURFACE_LIMOGES_KM2
+    mairie
   };
 }
 
+function mediane(valeurs) {
+  return valeurs.length ? d3.median(valeurs) : null;
+}
+
 /**
- * Calcule les indicateurs de concentration pour un rayon donné autour de l'Hôtel de Ville.
+ * Compare l'intervalle typique entre deux bus (en minutes, de 7 h à 19 h) à l'intérieur et à l'extérieur
+ * d'un cercle de rayon donné autour de l'Hôtel de Ville.
  */
-export function calculerConcentration(arrets, surfaceTotaleKm2, rayonM) {
-  const rayonKm = rayonM / 1000;
-  const surfaceCentreKm2 = Math.min(surfaceTotaleKm2, Math.PI * rayonKm * rayonKm);
-  const surfaceHorsKm2 = Math.max(0.01, surfaceTotaleKm2 - surfaceCentreKm2);
-
-  let nbCentre = 0;
-  let passagesCentre = 0;
-  let nbHors = 0;
-  let passagesHors = 0;
-
-  for (const a of arrets) {
-    if (a.distanceM <= rayonM) {
-      nbCentre += 1;
-      passagesCentre += a.passages;
-    } else {
-      nbHors += 1;
-      passagesHors += a.passages;
-    }
-  }
-
-  const totalArrets = nbCentre + nbHors;
-  const totalPassages = passagesCentre + passagesHors;
-
-  const partSurfaceCentre = surfaceCentreKm2 / surfaceTotaleKm2;
-  const partArretsCentre = nbCentre / totalArrets;
-  const partPassagesCentre = passagesCentre / totalPassages;
-
-  const moyCentre = nbCentre > 0 ? passagesCentre / nbCentre : 0;
-  const moyHors = nbHors > 0 ? passagesHors / nbHors : 0;
-  const densiteCentre = passagesCentre / surfaceCentreKm2;
-  const densiteHors = passagesHors / surfaceHorsKm2;
+export function calculerIntervalle(arrets, rayonM) {
+  const centre = arrets.filter((a) => a.distanceM <= rayonM);
+  const hors = arrets.filter((a) => a.distanceM > rayonM);
+  const intervalleCentre = mediane(centre.filter((a) => a.intervalleMin !== null).map((a) => a.intervalleMin));
+  const intervalleHors = mediane(hors.filter((a) => a.intervalleMin !== null).map((a) => a.intervalleMin));
 
   return {
     rayonM,
-    surfaceCentreKm2,
-    surfaceHorsKm2,
-    nbCentre,
-    nbHors,
-    totalArrets,
-    passagesCentre,
-    passagesHors,
-    totalPassages,
-    partSurfaceCentre,
-    partArretsCentre,
-    partPassagesCentre,
-    moyCentre,
-    moyHors,
-    densiteCentre,
-    densiteHors,
-    ratioMoyenne: moyHors > 0 ? moyCentre / moyHors : 0,
-    ratioDensite: densiteHors > 0 ? densiteCentre / densiteHors : 0,
+    nbCentre: centre.length,
+    nbHors: hors.length,
+    totalArrets: arrets.length,
+    intervalleCentre,
+    intervalleHors,
+    ratio: intervalleCentre > 0 ? intervalleHors / intervalleCentre : 0,
     comparaison: [
-      {
-        cle: "Arrêts",
-        centre: partArretsCentre,
-        hors: 1 - partArretsCentre,
-        detailCentre: `${nbCentre} arrêts`,
-        detailHors: `${nbHors} arrêts`
-      },
-      {
-        cle: "Passages / jour",
-        centre: partPassagesCentre,
-        hors: 1 - partPassagesCentre,
-        detailCentre: `${passagesCentre.toLocaleString("fr-FR")} passages`,
-        detailHors: `${passagesHors.toLocaleString("fr-FR")} passages`
-      }
+      { cle: "Centre-ville", centre: true, minutes: intervalleCentre, detail: `${centre.length} arrêts` },
+      { cle: "Hors centre-ville", centre: false, minutes: intervalleHors, detail: `${hors.length} arrêts` }
     ]
   };
 }

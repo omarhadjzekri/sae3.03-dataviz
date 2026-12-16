@@ -7,6 +7,8 @@ Sources :
 Pour chaque zone d'arrêt active située à l'intérieur du contour de Limoges (S6) :
 - regroupe les quais par `parent_station` ;
 - compte les passages de bus prévus et le nombre de lignes distinctes le 24/11/2026 ;
+- calcule l'intervalle typique entre deux bus en journée (7 h - 19 h) : pour chaque quai,
+  12 h divisées par le nombre de passages de la plage ; pour la zone, médiane des quais ;
 - calcule la distance à vol d'oiseau jusqu'à l'Hôtel de Ville (arrêt Mairie).
 
 Sortie : data/processed/these-3-arrets-limoges.csv
@@ -20,6 +22,7 @@ import datetime
 import io
 import json
 import math
+import statistics
 import sys
 import zipfile
 from pathlib import Path
@@ -36,6 +39,8 @@ CONTOUR_LIMOGES = DOSSIER_S6 / "limoges_87085.geojson"
 SORTIE = RACINE / "data" / "processed" / "these-3-arrets-limoges.csv"
 JOUR_TYPE = "2026-11-24"
 ID_MAIRIE = "MOBIITI:StopPlace:59053"
+JOURNEE_DEBUT_MIN = 7 * 60
+JOURNEE_FIN_MIN = 19 * 60
 
 
 def charger_polygone_limoges():
@@ -126,12 +131,17 @@ def main():
     courses_actives = {t["trip_id"]: t["route_id"] for t in trips if t["service_id"] in actifs}
 
     passages_quai = collections.Counter()
+    passages_jour_quai = collections.Counter()
     lignes_quai = collections.defaultdict(set)
     for st in stop_times:
         tid = st["trip_id"]
         if tid in courses_actives:
             sid = st["stop_id"]
             passages_quai[sid] += 1
+            heure = (st["departure_time"] or st["arrival_time"]).split(":")
+            minutes = int(heure[0]) * 60 + int(heure[1])
+            if JOURNEE_DEBUT_MIN <= minutes < JOURNEE_FIN_MIN:
+                passages_jour_quai[sid] += 1
             lignes_quai[sid].add(courses_actives[tid])
 
     zones = {}
@@ -148,6 +158,7 @@ def main():
                 "lon": lon,
                 "passages": 0,
                 "lignes": set(),
+                "intervalles_quais": [],
             }
 
     for a in stops:
@@ -155,18 +166,22 @@ def main():
         if pid in zones:
             zones[pid]["passages"] += passages_quai[a["stop_id"]]
             zones[pid]["lignes"] |= lignes_quai[a["stop_id"]]
+            if passages_jour_quai[a["stop_id"]] > 0:
+                duree = JOURNEE_FIN_MIN - JOURNEE_DEBUT_MIN
+                zones[pid]["intervalles_quais"].append(duree / passages_jour_quai[a["stop_id"]])
 
     ref = zones[ID_MAIRIE]
     actives = [z for z in zones.values() if z["passages"] > 0]
     for z in actives:
         z["distance_m"] = round(distance_metres(ref["lon"], ref["lat"], z["lon"], z["lat"]))
+        z["intervalle_min"] = statistics.median(z["intervalles_quais"]) if z["intervalles_quais"] else None
 
     actives.sort(key=lambda z: (-z["passages"], z["distance_m"], z["nom"]))
 
     SORTIE.parent.mkdir(parents=True, exist_ok=True)
     with open(SORTIE, "w", encoding="utf-8", newline="") as f:
         ecrivain = csv.writer(f)
-        ecrivain.writerow(["stop_id", "nom", "lat", "lon", "distance_m", "passages", "lignes"])
+        ecrivain.writerow(["stop_id", "nom", "lat", "lon", "distance_m", "passages", "lignes", "intervalle_min"])
         for z in actives:
             ecrivain.writerow([
                 z["stop_id"],
@@ -176,6 +191,7 @@ def main():
                 z["distance_m"],
                 z["passages"],
                 len(z["lignes"]),
+                "" if z["intervalle_min"] is None else f"{z['intervalle_min']:.1f}",
             ])
 
     tot_passages = sum(z["passages"] for z in actives)

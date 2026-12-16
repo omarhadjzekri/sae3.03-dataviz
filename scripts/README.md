@@ -38,7 +38,7 @@ python scripts/these-1/05_courbe_mensuelle.py
 
 | Script | Ce qu'il fait | Durée |
 |---|---|---|
-| `these-3/01_offre_par_arret.py` | Compte les passages de bus prévus et les lignes de chaque zone d'arrêt située dans Limoges le mardi 24/11/2026 (S2, version du 20/11/2026 + S6) et calcule sa distance à l'arrêt *Mairie* : écrit `data/processed/these-3-arrets-limoges.csv` | quelques secondes |
+| `these-3/01_offre_par_arret.py` | Compte les passages de bus prévus et les lignes de chaque zone d'arrêt située dans Limoges le mardi 24/11/2026 (S2, version du 20/11/2026 + S6), calcule l'intervalle typique entre deux bus de 7 h à 19 h et la distance à l'arrêt *Mairie* : écrit `data/processed/these-3-arrets-limoges.csv` | quelques secondes |
 
 ```
 python scripts/these-3/01_offre_par_arret.py

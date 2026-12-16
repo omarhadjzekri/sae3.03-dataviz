@@ -1,17 +1,18 @@
-// Thèse 3 — barres comparatives de concentration (D3, SVG)
+// Thèse 3 — barres comparatives de l'intervalle entre deux bus (D3, SVG)
 //
-// Compare la part des arrêts et des passages captée par le
-// centre-ville (rayon réglable autour de l'Hôtel de Ville) vs le reste de Limoges.
+// Compare l'intervalle typique entre deux bus (7 h – 19 h) dans le centre-ville
+// (rayon réglable autour de l'Hôtel de Ville) et dans le reste de Limoges.
 
 import { formatNombre } from "../commun/format.js";
 
 const d3 = window.d3;
 
-const MARGES = { haut: 24, droite: 24, bas: 36, gauche: 120 };
-const MARGES_ETROIT = { haut: 22, droite: 14, bas: 34, gauche: 94 };
+const MARGES = { haut: 16, droite: 90, bas: 36, gauche: 140 };
+const MARGES_ETROIT = { haut: 16, droite: 70, bas: 34, gauche: 104 };
+const MAX_MINUTES = 25;
 
-function pct(ratio) {
-  return `${(ratio * 100).toFixed(1).replace(".", ",")}\u202f%`;
+function minutes(valeur) {
+  return `${valeur.toFixed(1).replace(".", ",")}\u202fmin`;
 }
 
 export function creerBarresConcentration({ zone, lecture, resume, statsInitiales }) {
@@ -20,7 +21,7 @@ export function creerBarresConcentration({ zone, lecture, resume, statsInitiales
   const svg = d3.create("svg")
     .attr("tabindex", "0")
     .attr("role", "group")
-    .attr("aria-roledescription", "graphique en barres empilées")
+    .attr("aria-roledescription", "graphique en barres")
     .attr("aria-labelledby", "t3-unite-barres")
     .attr("aria-describedby", "t3-description t3-lecture-barres");
 
@@ -34,37 +35,33 @@ export function creerBarresConcentration({ zone, lecture, resume, statsInitiales
   };
 
   function majResume() {
-    if (resume) {
-      resume.textContent =
-        `Rayon ${formatNombre(stats.rayonM)} m : ` +
-        `${pct(stats.partArretsCentre)} des arrêts (${stats.nbCentre}/${stats.totalArrets}) ` +
-        `captent ${pct(stats.partPassagesCentre)} des passages (${formatNombre(stats.passagesCentre)}/${formatNombre(stats.totalPassages)}) — ` +
-        `soit ${formatNombre(stats.moyCentre)} passages/arrêt au centre contre ${formatNombre(stats.moyHors)} hors centre (×${stats.ratioMoyenne.toFixed(1).replace(".", ",")}).`;
-    }
-    if (lecture) {
-      lecture.textContent =
-        `Dans un rayon de ${formatNombre(stats.rayonM)} mètres : le centre-ville regroupe ` +
-        `${pct(stats.partArretsCentre)} des arrêts et ${pct(stats.partPassagesCentre)} des passages de bus.`;
-    }
+    const texte =
+      `Rayon ${formatNombre(stats.rayonM)} m : au centre-ville, un bus passe typiquement toutes les ` +
+      `${minutes(stats.intervalleCentre)} ; ailleurs dans Limoges, toutes les ${minutes(stats.intervalleHors)} ` +
+      `(${stats.ratio.toFixed(1).replace(".", ",")} fois moins de temps entre deux bus au centre).`;
+    if (resume) resume.textContent = texte;
+    if (lecture) lecture.textContent = texte;
   }
 
   function dessiner() {
     const largeur = Math.max(zone.clientWidth, 280);
     const etroit = largeur < 520;
     const m = etroit ? MARGES_ETROIT : MARGES;
-    const hauteur = etroit ? 210 : 230;
+    const hauteur = etroit ? 150 : 160;
 
     svg.attr("viewBox", `0 0 ${largeur} ${hauteur}`).attr("width", largeur).attr("height", hauteur);
 
-    const x = d3.scaleLinear().domain([0, 1]).range([m.gauche, largeur - m.droite]);
+    const x = d3.scaleLinear().domain([0, MAX_MINUTES]).range([m.gauche, largeur - m.droite]);
     const y = d3.scaleBand()
       .domain(stats.comparaison.map((d) => d.cle))
       .range([m.haut, hauteur - m.bas])
       .padding(0.32);
 
+    const graduations = [0, 5, 10, 15, 20, 25];
+
     calques.grille
       .selectAll("line")
-      .data([0, 0.25, 0.5, 0.75, 1])
+      .data(graduations)
       .join("line")
       .attr("x1", (d) => x(d))
       .attr("x2", (d) => x(d))
@@ -75,8 +72,8 @@ export function creerBarresConcentration({ zone, lecture, resume, statsInitiales
       .attr("transform", `translate(0,${hauteur - m.bas})`)
       .call(
         d3.axisBottom(x)
-          .tickValues([0, 0.25, 0.5, 0.75, 1])
-          .tickFormat((d) => `${Math.round(d * 100)}\u202f%`)
+          .tickValues(graduations)
+          .tickFormat((d) => `${d}\u202fmin`)
           .tickSizeOuter(0)
       );
 
@@ -90,45 +87,23 @@ export function creerBarresConcentration({ zone, lecture, resume, statsInitiales
       .data(stats.comparaison, (d) => d.cle)
       .join((enter) => {
         const g = enter.append("g").attr("class", "ligne-barre");
-        g.append("rect").attr("class", "barre-centre");
-        g.append("rect").attr("class", "barre-hors");
-        g.append("text").attr("class", "barre-label-centre");
+        g.append("rect");
         g.append("text").attr("class", "barre-label-hors");
         return g;
       });
 
-    lignes.select(".barre-centre")
+    lignes.select("rect")
+      .attr("class", (d) => (d.centre ? "barre-centre" : "barre-hors"))
       .attr("x", x(0))
       .attr("y", (d) => y(d.cle))
-      .attr("width", (d) => Math.max(2, x(d.centre) - x(0)))
+      .attr("width", (d) => Math.max(2, x(Math.min(d.minutes, MAX_MINUTES)) - x(0)))
       .attr("height", y.bandwidth());
 
-    lignes.select(".barre-hors")
-      .attr("x", (d) => x(d.centre))
-      .attr("y", (d) => y(d.cle))
-      .attr("width", (d) => Math.max(0, x(1) - x(d.centre)))
-      .attr("height", y.bandwidth());
-
-    lignes.select(".barre-label-centre")
-      .attr("x", (d) => {
-        const w = x(d.centre) - x(0);
-        return w > 54 ? x(d.centre / 2) : x(d.centre) + 6;
-      })
+    lignes.select("text")
+      .attr("x", (d) => x(Math.min(d.minutes, MAX_MINUTES)) + 8)
       .attr("y", (d) => y(d.cle) + y.bandwidth() / 2 + 4)
-      .attr("text-anchor", (d) => (x(d.centre) - x(0) > 54 ? "middle" : "start"))
-      .attr("class", (d) =>
-        x(d.centre) - x(0) > 54
-          ? "barre-label-centre barre-label--clair"
-          : "barre-label-centre barre-label--sombre"
-      )
-      .text((d) => pct(d.centre));
-
-    lignes.select(".barre-label-hors")
-      .attr("x", x(1) - 8)
-      .attr("y", (d) => y(d.cle) + y.bandwidth() / 2 + 4)
-      .attr("text-anchor", "end")
-      .attr("display", (d) => (x(1) - x(d.centre) > 72 ? null : "none"))
-      .text((d) => (etroit ? pct(d.hors) : `${pct(d.hors)} hors centre`));
+      .attr("text-anchor", "start")
+      .text((d) => `1 bus / ${minutes(d.minutes)}`);
   }
 
   let largeurPrecedente = 0;
