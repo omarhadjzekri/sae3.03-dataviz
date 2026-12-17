@@ -2,7 +2,7 @@
 
 > « À Limoges, un logement proche d'une ligne de bus fréquente se vend plus cher. »
 
-Statut : en cours
+Statut : traitée
 
 ## 1. Cadrage (espace, temps, critères pour trancher)
 
