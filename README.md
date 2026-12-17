@@ -12,7 +12,7 @@ Concevoir des visualisations de données pour le web et une application interact
 | Magueye Ngom | [@MagueyeNGOM](https://github.com/MagueyeNGOM) |
 
 **Paquet de thèses :** Mobilités et territoire  
-**Récit en ligne :** <https://omarhadjzekri.github.io/sae3.03-dataviz/site/> (accueil, thèses 1, 2, 3 et 5, IAgraphie)
+**Récit en ligne :** <https://omarhadjzekri.github.io/sae3.03-dataviz/site/> (accueil, une page par thèse, IAgraphie)
 
 ## Voir le récit en local
 
@@ -33,7 +33,7 @@ Pour refaire les données à partir des fichiers bruts : [scripts/README.md](scr
 | 1 | Traitée : récit en ligne, verdict « nuancée » | [journal](decisions/these-1.md), `site/these-1.html`, `scripts/these-1/` |
 | 2 | Traitée : récit en ligne, verdict « nuancée » | [journal](decisions/these-2.md), `site/these-2.html`, `scripts/these-2/` |
 | 3 | Traitée : récit en ligne, verdict « confirmée » | [journal](decisions/these-3.md), `site/these-3.html`, `scripts/these-3/` |
-| 4 | Écartée (D-004) | [journal](decisions/these-4.md) |
+| 4 | Écartée (D-004) | [journal](decisions/these-4.md), `site/these-4.html` |
 | 5 | Traitée : récit en ligne, verdict « confirmée » | [journal](decisions/these-5.md), `site/these-5.html`, `scripts/these-5/` |
 
 ## Thèses du paquet
