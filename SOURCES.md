@@ -8,8 +8,8 @@ Six sources couvrent les quatre thèses traitées (T1, T2, T3, T5). Toutes sont 
 | S2 | Horaires théoriques du réseau de bus TCL (GTFS) | Nouvelle-Aquitaine Mobilités | T2, T3, T5 |
 | S3 | Calendrier scolaire de Limoges | Ministère de l'Éducation nationale | T5 |
 | S4 | Rapports annuels de l'exploitant du réseau TCL | STCLM, publiés par Limoges Métropole | T2, T5 (contexte) |
-| S5 | Indice des prix à la consommation | INSEE | T1 |
-| S6 | Contour officiel de la commune de Limoges (`87085`) | IGN / Etalab (`geo.api.gouv.fr`) | T3, T5 |
+| S5 | Indice des prix à la consommation | INSEE | T1, T2 |
+| S6 | Contour officiel de la commune de Limoges (`87085`) | IGN / Etalab (`geo.api.gouv.fr`) | T2, T3, T5 |
 
 ---
 
@@ -296,6 +296,8 @@ Document public publié par Limoges Métropole, sans licence ouverte explicite. 
 
 - **T1** « Les prix des logements baissent à Limoges. »
   Usage : corriger l'inflation, pour exprimer tous les prix de vente de juillet 2015 à juin 2026 en euros de juin 2026.
+- **T2** « À Limoges, un logement proche d'une ligne de bus fréquente se vend plus cher. »
+  Usage : exprimer les prix des ventes du 01/10/2024 au 30/06/2026 en euros de juin 2026.
 
 ### Producteur et lien
 
@@ -344,6 +346,8 @@ Licence Ouverte 2.0 : réutilisation libre, à condition de citer « INSEE, indi
 
 ### Thèse(s) concernée(s)
 
+- **T2** « À Limoges, un logement proche d'une ligne de bus fréquente se vend plus cher. »
+  Usage : dessiner la commune sur la carte et n'y afficher que les arrêts de S2 situés dans Limoges.
 - **T3** « Le réseau de bus de Limoges concentre son offre dans le centre-ville. »
   Usage : ne garder que les arrêts de S2 situés dans Limoges, dessiner la commune sur la carte et calculer sa surface (79,75 km²).
 - **T5** « L'offre de bus à Limoges baisse fortement pendant les vacances scolaires. »

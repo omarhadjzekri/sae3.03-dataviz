@@ -40,11 +40,15 @@ python scripts/these-1/05_courbe_mensuelle.py
 | Script | Ce qu'il fait | Durée |
 |---|---|---|
 | `these-2/01_ventes_et_bus.py` | Pour chaque vente d'un seul logement du 01/10/2024 au 30/06/2026 (S1, nettoyage D-006) : prix au m² en euros de juin 2026 (S5), arrêt le plus proche dans le réseau en service à la date de la vente (S2, mardi 15/10/2024 ou mardi 18/11/2025), sa distance, son nombre de bus entre 7 h et 19 h et la distance à l'arrêt *Mairie* : écrit `data/processed/these-2-ventes-bus.csv` | quelques secondes |
+| `these-2/02_arrets_carte.py` | Arrêts de Limoges (S6) du réseau du mardi 18/11/2025 (S2) et leur nombre de bus entre 7 h et 19 h, pour la carte : écrit `data/processed/these-2-arrets-carte.csv` | quelques secondes |
+| `these-2/03_verdict.py` | Applique le critère T2-003 : dans chaque zone de distance à l'Hôtel de Ville, prix médian au m² et marge à 95 % de la moitié des ventes la mieux desservie et de l'autre moitié, maisons et appartements séparés : écrit `data/processed/these-2-verdict.csv` | quelques secondes |
 
-Il a besoin de `these-1/01_telecharger_dvf.py`, `these-1/04_telecharger_inflation.py` et `autres-theses/02_telecharger_gtfs.py`.
+Ils ont besoin de `these-1/01_telecharger_dvf.py`, `these-1/04_telecharger_inflation.py`, `autres-theses/02_telecharger_gtfs.py` et `autres-theses/06_telecharger_contour.py`.
 
 ```
 python scripts/these-2/01_ventes_et_bus.py
+python scripts/these-2/02_arrets_carte.py
+python scripts/these-2/03_verdict.py
 ```
 
 ## Thèse 3
