@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thèse 4 · Les lignes de bus de Limoges (écartée) · SAÉ 3.03</title>
+  <meta name="description" content="Récit de données sur Limoges : pourquoi la thèse « Toutes les lignes du réseau de bus de Limoges ne se valent pas » a été écartée.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="entete__interieur">
+      <p class="surtitre">Récit de données · Limoges</p>
+      <h1>Logement et bus à Limoges, à l'épreuve des données</h1>
+      <p class="chapo">On vérifie des idées reçues sur Limoges avec les données publiques. Verdict pour chacune : confirmée, réfutée ou nuancée.</p>
+    </div>
+  </header>
+
+  <nav class="sommaire" aria-label="Navigation">
+    <ul>
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="these-1.html">Thèse 1 · Prix des logements</a></li>
+      <li><a href="these-2.html">Thèse 2 · Bus et prix des logements</a></li>
+      <li><a href="these-3.html">Thèse 3 · Bus et centre-ville</a></li>
+      <li><a href="these-4.html" aria-current="page">Thèse 4 · Lignes de bus (écartée)</a></li>
+      <li><a href="these-5.html">Thèse 5 · Bus et vacances scolaires</a></li>
+      <li><a href="iagraphie.html">IAgraphie</a></li>
+    </ul>
+  </nav>
+
+  <main id="contenu">
+    <article id="these-4" class="these" aria-labelledby="t4-titre">
+      <header class="these__entete">
+        <p class="these__numero">Thèse 4</p>
+        <h2 id="t4-titre">« Toutes les lignes du réseau de bus de Limoges ne se valent pas. »</h2>
+      </header>
+
+      <section aria-labelledby="t4-question">
+        <h3 id="t4-question">La question</h3>
+        <p>Que veut dire «&nbsp;se valoir&nbsp;» pour une ligne de bus&nbsp;? Ça peut être la fréquence (nombre de bus par jour), l'heure du premier et du dernier bus, la couverture (nombre d'arrêts, longueur de la ligne), la fréquentation ou la ponctualité. La thèse ne dit pas quel sens elle vise, et si on en choisit un seul, on change la thèse. On n'a donc pas pu fixer de critère pour trancher.</p>
+      </section>
+
+      <section aria-labelledby="t4-sources">
+        <h3 id="t4-sources">Les sources</h3>
+        <ul>
+          <li><strong>Horaires GTFS du réseau TCL</strong> (Limoges Métropole) : ils permettent de mesurer la fréquence, les horaires et la couverture des lignes.</li>
+          <li><strong>Ponctualité par ligne</strong> : aucune donnée publique.</li>
+          <li><strong>Fréquentation par ligne</strong> : aucune donnée ouverte réutilisable. Les rapports annuels PDF de la STCLM ne donnent un total annuel par ligne fiable que pour 2024 (2025 est inexploitable).</li>
+        </ul>
+        <p class="renvoi">Détails : <a href="https://github.com/omarhadjzekri/sae3.03-dataviz/blob/main/SOURCES.md">fiches sources</a> · <a href="https://github.com/omarhadjzekri/sae3.03-dataviz/blob/main/decisions/these-4.md">journal de la thèse 4</a> · <a href="https://github.com/omarhadjzekri/sae3.03-dataviz/blob/main/decisions/DECISIONS.md">décision D-004</a></p>
+      </section>
+
+      <section aria-labelledby="t4-pourquoi">
+        <h3 id="t4-pourquoi">Pourquoi on l'a écartée</h3>
+        <p>Pour un usager, ce qui fait qu'une ligne vaut plus qu'une autre, c'est surtout sa ponctualité et sa fréquentation réelle. Ce sont justement les deux critères qu'on ne peut pas mesurer avec des données ouvertes.</p>
+        <p>Avec les seuls critères mesurables dans les horaires, la thèse est vraie d'avance : à Limoges, certaines lignes font quelques allers-retours par jour et d'autres passent plusieurs fois par heure, comme dans n'importe quel réseau. La démontrer n'apprendrait rien.</p>
+        <p>Elle ferait aussi doublon avec la <a href="these-3.html">thèse 3</a>, qui utilise la même source et le même indicateur (le nombre de passages de bus), mais par quartier au lieu de par ligne. Le sujet demande au moins quatre thèses sur cinq : on a préféré passer ce temps sur les thèses 1, 2, 3 et 5.</p>
+      </section>
+
+      <section aria-labelledby="t4-limites">
+        <h3 id="t4-limites">Objections et limites</h3>
+        <dl class="objections">
+          <div>
+            <dt>Pourquoi ne pas garder seulement la fréquence&nbsp;?</dt>
+            <dd>Ce choix serait arbitraire et le résultat connu d'avance : certaines lignes ont beaucoup plus de bus que d'autres.</dd>
+          </div>
+          <div>
+            <dt>Quel aurait été le pronostic&nbsp;?</dt>
+            <dd>Traitée avec les horaires, on l'aurait pressentie vraie, avec une confiance forte.</dd>
+          </div>
+          <div>
+            <dt>Qu'est-ce qui la rendrait traitable&nbsp;?</dt>
+            <dd>La publication de données ouvertes et régulières de ponctualité et de fréquentation par ligne.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="verdict" aria-labelledby="t4-verdict">
+        <h3 id="t4-verdict">Verdict <span class="tampon tampon--attente">Écartée</span></h3>
+        <p class="verdict__conclusion">«&nbsp;Se valoir&nbsp;» est trop flou, et aucune donnée ouverte ne donne la ponctualité ou la fréquentation récente de chaque ligne. On ne la tranche pas.</p>
+      </section>
+
+      <nav class="suite" aria-label="Thèses voisines">
+        <a href="these-3.html">← Thèse précédente : bus et centre-ville</a>
+        <a href="these-5.html">Thèse suivante : bus et vacances scolaires →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="pied">
+    <p>SAÉ 3.DWeb-DI.03 · BUT2 MMI · Omar et Magueye Ngom</p>
+    <p>Données sous Licence Ouverte 2.0 et ODbL (horaires de bus) · <a href="https://github.com/omarhadjzekri/sae3.03-dataviz">dépôt du projet</a></p>
+  </footer>
+</body>
+</html>
