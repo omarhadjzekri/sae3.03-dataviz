@@ -1,0 +1,13 @@
+type,zone,nom_zone,distance_min_m,distance_max_m,moitie,ventes,bus_min,bus_max,prix_m2_median,marge_basse,marge_haute
+Appartement,1,Près du centre,50,972,moins desservie,388,25,96,1555,1524,1596
+Appartement,1,Près du centre,50,972,mieux desservie,388,96,356,1670,1619,1729
+Appartement,2,Entre les deux,972,1734,moins desservie,388,11,75,1496,1454,1540
+Appartement,2,Entre les deux,972,1734,mieux desservie,388,75,169,1585,1516,1661
+Appartement,3,Loin du centre,1734,9590,moins desservie,388,5,69,1397,1286,1448
+Appartement,3,Loin du centre,1734,9590,mieux desservie,389,69,226,1390,1318,1424
+Maison,1,Près du centre,168,1904,moins desservie,152,11,75,2020,1902,2205
+Maison,1,Près du centre,168,1904,mieux desservie,153,75,226,1953,1840,2061
+Maison,2,Entre les deux,1909,2961,moins desservie,153,4,72,1853,1755,1921
+Maison,2,Entre les deux,1909,2961,mieux desservie,153,72,169,1894,1815,1969
+Maison,3,Loin du centre,2961,10884,moins desservie,153,0,24,1865,1781,1940
+Maison,3,Loin du centre,2961,10884,mieux desservie,153,24,218,1676,1589,1727
