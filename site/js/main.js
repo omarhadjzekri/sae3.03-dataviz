@@ -13,6 +13,9 @@ import { RAYON_DEFAUT_M, calculerOffre, chargerDonneesThese3 } from "./these-3/d
 import { creerCarteArrets } from "./these-3/carte-arrets.js";
 import { creerBarresConcentration } from "./these-3/barres-concentration.js";
 import { dessinerTableauThese3 } from "./these-3/tableau.js";
+import { chargerDonneesThese2 } from "./these-2/donnees.js";
+import { creerCartePrix } from "./these-2/carte-prix.js";
+import { creerEcarts } from "./these-2/ecarts.js";
 import { formatNombre } from "./commun/format.js";
 
 async function these1() {
@@ -134,4 +137,50 @@ async function these3() {
 
 if (document.getElementById("t3-carte")) {
   these3();
+}
+
+async function these2() {
+  const zoneCarte = document.getElementById("t2-carte");
+  const zoneEcarts = document.getElementById("t2-ecarts");
+  try {
+    const donnees = await chargerDonneesThese2();
+    const carte = creerCartePrix({
+      zone: zoneCarte,
+      legende: document.getElementById("t2-legende"),
+      unite: document.getElementById("t2-unite"),
+      lecture: document.getElementById("t2-lecture"),
+      donnees,
+      caseArrets: document.getElementById("t2-voir-arrets"),
+      boutonsZoom: {
+        plus: document.getElementById("t2-zoom-plus"),
+        moins: document.getElementById("t2-zoom-moins"),
+        centre: document.getElementById("t2-zoom-centre"),
+        reset: document.getElementById("t2-zoom-reset")
+      }
+    });
+    const ecarts = creerEcarts({ zone: zoneEcarts, verdict: donnees.verdict });
+
+    // Boutons Appartements / Maisons / Maisons et appartements : la carte et les écarts suivent
+    const boutons = { Appartement: "t2-appartements", Maison: "t2-maisons", Tous: "t2-tous" };
+    for (const [type, id] of Object.entries(boutons)) {
+      document.getElementById(id).addEventListener("click", () => {
+        for (const [autre, idAutre] of Object.entries(boutons)) {
+          document.getElementById(idAutre).setAttribute("aria-pressed", String(autre === type));
+        }
+        carte.changerType(type);
+        ecarts.changerType(type);
+      });
+    }
+  } catch (erreur) {
+    const message = document.createElement("p");
+    message.className = "graphique__attente";
+    message.textContent = "Les graphiques n'ont pas pu être chargés. Les valeurs sont dans data/processed/these-2-verdict.csv.";
+    zoneCarte.replaceChildren(message);
+    zoneEcarts.replaceChildren();
+    console.error(erreur);
+  }
+}
+
+if (document.getElementById("t2-carte")) {
+  these2();
 }

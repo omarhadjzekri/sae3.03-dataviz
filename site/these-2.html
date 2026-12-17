@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thèse 2 · Bus et prix des logements · SAÉ 3.03</title>
+  <meta name="description" content="Récit de données interactif sur Limoges : un logement proche d'une ligne de bus fréquente se vend-il plus cher ?">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/graphiques.css">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="entete__interieur">
+      <p class="surtitre">Récit de données · Limoges</p>
+      <h1>Logement et bus à Limoges, à l'épreuve des données</h1>
+      <p class="chapo">On vérifie des idées reçues sur Limoges avec les données publiques. Verdict pour chacune : confirmée, réfutée ou nuancée.</p>
+    </div>
+  </header>
+
+  <nav class="sommaire" aria-label="Navigation">
+    <ul>
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="these-1.html">Thèse 1 · Prix des logements</a></li>
+      <li><a href="these-2.html" aria-current="page">Thèse 2 · Bus et prix des logements</a></li>
+      <li><a href="these-3.html">Thèse 3 · Bus et centre-ville</a></li>
+      <li><a href="these-5.html">Thèse 5 · Bus et vacances scolaires</a></li>
+      <li><a href="iagraphie.html">IAgraphie</a></li>
+    </ul>
+  </nav>
+
+  <main id="contenu">
+    <article id="these-2" class="these" aria-labelledby="t2-titre">
+      <header class="these__entete">
+        <p class="these__numero">Thèse 2</p>
+        <h2 id="t2-titre">« À Limoges, un logement proche d'une ligne de bus fréquente se vend plus cher. »</h2>
+      </header>
+
+      <section aria-labelledby="t2-question">
+        <h3 id="t2-question">La question</h3>
+        <p>Habiter près d'un arrêt où le bus passe souvent, cela se paie-t-il au moment d'acheter&nbsp;? Pour chaque logement vendu, on cherche <strong>l'arrêt le plus proche</strong> et on compte les bus qui s'y arrêtent <strong>entre 7&nbsp;h et 19&nbsp;h</strong>. On ne fixe ni distance «&nbsp;proche&nbsp;», ni nombre de bus «&nbsp;fréquent&nbsp;»&nbsp;: on compare la moitié des ventes la mieux desservie à l'autre moitié.</p>
+        <p><strong>Un arrêt</strong> est un poteau, d'un seul côté de la rue, comme en thèse&nbsp;3&nbsp;: un carrefour peut donc compter plusieurs arrêts du même nom, chacun avec ses propres bus.</p>
+      </section>
+
+      <section aria-labelledby="t2-sources">
+        <h3 id="t2-sources">Les sources</h3>
+        <ul>
+          <li><strong>Ventes de logements DVF</strong> (DGFiP)&nbsp;: 3&nbsp;246 ventes d'une maison ou d'un appartement à Limoges, du 1<sup>er</sup>&nbsp;octobre 2024 au 30&nbsp;juin 2026, avec leur position.</li>
+          <li><strong>Horaires GTFS du réseau TCL</strong>&nbsp;: le réseau en service à la date de chaque vente.</li>
+          <li><strong>Indice des prix de l'INSEE</strong>&nbsp;: tous les prix sont ramenés en euros de juin 2026.</li>
+        </ul>
+        <p class="renvoi">Détails : <a href="https://github.com/omarhadjzekri/sae3.03-dataviz/blob/main/SOURCES.md">fiches sources</a> · <a href="https://github.com/omarhadjzekri/sae3.03-dataviz/blob/main/decisions/these-2.md">journal de la thèse 2</a></p>
+      </section>
+
+      <section aria-labelledby="t2-preuve">
+        <h3 id="t2-preuve">La preuve</h3>
+
+        <figure class="graphique" id="t2-figure">
+          <p class="graphique__sous-titre">Où sont les prix élevés, et où passent les bus&nbsp;?</p>
+
+          <div class="graphique__controles" role="group" aria-label="Type de logement">
+            <button type="button" class="bouton-filtre" id="t2-appartements" aria-pressed="true">Appartements</button>
+            <button type="button" class="bouton-filtre" id="t2-maisons" aria-pressed="false">Maisons</button>
+            <button type="button" class="bouton-filtre" id="t2-tous" aria-pressed="false">Maisons et appartements</button>
+            <label class="case-arrets"><input type="checkbox" id="t2-voir-arrets" checked> Afficher les arrêts</label>
+          </div>
+
+          <div class="carte-barre">
+            <div class="legende-carte" id="t2-legende" aria-hidden="true"></div>
+            <div class="carte-outils" role="group" aria-label="Zoom de la carte">
+              <button type="button" class="bouton-filtre" id="t2-zoom-centre">Zoom centre-ville</button>
+              <button type="button" class="bouton-filtre" id="t2-zoom-reset">Vue entière</button>
+              <button type="button" class="bouton-filtre" id="t2-zoom-plus" aria-label="Zoomer">+</button>
+              <button type="button" class="bouton-filtre" id="t2-zoom-moins" aria-label="Dézoomer">−</button>
+            </div>
+          </div>
+
+          <p class="graphique__unite" id="t2-unite">Prix médian au m² des appartements vendus, et bus par arrêt entre 7 h et 19 h</p>
+          <div class="graphique__zone graphique__zone--carte" id="t2-carte">
+            <p class="graphique__attente">Chargement de la carte…</p>
+          </div>
+          <p class="graphique__aide">Hexagone de 500&nbsp;m&nbsp;: plus il est foncé, plus c'est cher. Cercle bleu&nbsp;: un arrêt, plus il est grand, plus il passe de bus. Pointillés&nbsp;: les trois zones comparées ci-dessous (zoomer pour lire leur nom).</p>
+          <p class="visuellement-cache" id="t2-lecture" aria-live="polite"></p>
+
+          <p class="graphique__sous-titre">À même distance du centre, les mieux desservis se vendent-ils plus cher&nbsp;?</p>
+          <p class="graphique__unite"><span class="legende-point legende-point--mieux"></span> Moitié des ventes la mieux desservie &nbsp; <span class="legende-point legende-point--moins"></span> Autre moitié</p>
+          <div class="graphique__zone" id="t2-ecarts"></div>
+          <p class="graphique__aide">Point&nbsp;: prix médian au m². Trait&nbsp;: marge d'incertitude. Si les traits bleu et gris ne se chevauchent pas, l'écart est net.</p>
+
+          <figcaption>
+            <span class="source">Sources : ventes DVF (DGFiP) ; horaires du réseau TCL (GTFS) ; indice des prix INSEE ; contour IGN. Calculs de l'équipe.</span>
+            Zones&nbsp;: trois groupes de même nombre de ventes, selon la distance à l'Hôtel de Ville.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="t2-limites">
+        <h3 id="t2-limites">Objections et limites</h3>
+        <dl class="objections">
+          <div>
+            <dt>Pourquoi comparer par zone&nbsp;?</dt>
+            <dd>Les arrêts les plus desservis sont presque tous au centre (thèse 3), et le centre a ses propres prix. Comparer à même distance du centre évite de confondre l'effet du bus avec celui du quartier.</dd>
+          </div>
+          <div>
+            <dt>Le bus est-il la cause des écarts&nbsp;?</dt>
+            <dd>Pas forcément. Dans une même zone, les quartiers diffèrent encore (bruit, type de rue, état des logements).</dd>
+          </div>
+          <div>
+            <dt>Pourquoi plusieurs cercles portent le même nom&nbsp;?</dt>
+            <dd>Un grand arrêt comme <em>Mal Joffre</em> a plusieurs poteaux, un par ligne ou par sens. Chaque vente est rattachée au poteau le plus proche, comme pour les arrêts de la thèse&nbsp;3.</dd>
+          </div>
+          <div>
+            <dt>Pourquoi «&nbsp;à vol d'oiseau&nbsp;»&nbsp;?</dt>
+            <dd>La distance à pied réelle demanderait le plan des rues. À l'échelle de Limoges, l'arrêt le plus proche reste presque toujours le même.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="verdict" aria-labelledby="t2-verdict">
+        <h3 id="t2-verdict">Verdict <span class="tampon">Nuancée</span></h3>
+        <p class="verdict__conclusion">Un logement bien desservi ne se vend pas plus cher partout. C'est vrai pour les appartements proches du centre. Ailleurs, l'écart se perd dans le hasard des ventes, et loin du centre les maisons bien desservies se vendent même moins cher.</p>
+      </section>
+
+      <nav class="suite" aria-label="Thèses voisines">
+        <a href="these-1.html">← Thèse précédente : prix des logements</a>
+        <a href="these-3.html">Thèse suivante : bus et centre-ville →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="pied">
+    <p>SAÉ 3.DWeb-DI.03 · BUT2 MMI · Omar et Magueye Ngom</p>
+    <p>Données sous Licence Ouverte 2.0 et ODbL (horaires de bus) · Graphique avec <a href="https://d3js.org">D3.js</a> · <a href="https://github.com/omarhadjzekri/sae3.03-dataviz">dépôt du projet</a></p>
+  </footer>
+
+  <script src="js/vendor/d3.min.js" defer></script>
+  <script src="js/main.js" type="module"></script>
+</body>
+</html>

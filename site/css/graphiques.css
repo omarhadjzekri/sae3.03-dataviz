@@ -546,3 +546,155 @@
 .barre-label-hors {
   fill: var(--encre-douce);
 }
+
+/* Thèse 2 — carte des prix et graphique des écarts --------------------------------- */
+
+.legende-degrade {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.legende-degrade__barre {
+  width: 8rem;
+  height: 0.75rem;
+  border: 1.5px solid var(--encre);
+}
+
+.legende-carte__pastille--arret {
+  background: transparent;
+  border: 2px solid var(--cobalt);
+}
+
+.legende-carte__pastille--vide {
+  border-radius: 0;
+  background: #e2ddcf;
+}
+
+.legende-carte__trait {
+  display: inline-block;
+  width: 1.4rem;
+  border-top: 2px dashed var(--encre);
+  vertical-align: middle;
+}
+
+.legende-point {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  vertical-align: -0.1rem;
+}
+
+.legende-point--mieux {
+  background: var(--cobalt);
+}
+
+.legende-point--moins {
+  background: #8a8473;
+}
+
+.case-arrets {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: 1rem;
+  font-family: var(--police-titre);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.hexa {
+  stroke: var(--carte);
+  stroke-width: 0.8;
+}
+
+.hexa--vide {
+  fill: #e2ddcf;
+}
+
+.hexa--actif {
+  stroke: var(--encre);
+  stroke-width: 2.5;
+}
+
+.arret-t2 {
+  fill: none;
+  stroke: var(--cobalt);
+  stroke-opacity: 0.8;
+  stroke-width: 1;
+  cursor: pointer;
+  pointer-events: visible;
+}
+
+.arret-t2--actif {
+  fill: var(--cobalt);
+  fill-opacity: 0.5;
+  stroke: var(--encre);
+}
+
+.contour-dessus {
+  fill: none;
+  stroke: var(--encre);
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.zone-t2 {
+  fill: none;
+  stroke: var(--encre);
+  pointer-events: none;
+}
+
+.zone-t2__nom {
+  pointer-events: none;
+}
+
+#t2-carte .infobulle__mois {
+  text-transform: none;
+}
+
+.ecart__fond {
+  stroke: var(--encre);
+  stroke-opacity: 0.15;
+}
+
+.ecart__zone,
+.ecart__type {
+  font-family: var(--police-titre);
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--encre);
+}
+
+.ecart__type {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.ecart__marge {
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.ecart__marge.ecart--mieux {
+  stroke: var(--cobalt);
+}
+
+.ecart__marge.ecart--moins {
+  stroke: #8a8473;
+}
+
+.ecart__point {
+  stroke: var(--carte);
+  stroke-width: 1.5;
+}
+
+.ecart__point.ecart--mieux {
+  fill: var(--cobalt);
+}
+
+.ecart__point.ecart--moins {
+  fill: #8a8473;
+}
