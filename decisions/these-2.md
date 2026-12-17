@@ -29,7 +29,7 @@ Statut : en cours
 - **S1, DVF** : prix, surface, type et coordonnées de chaque vente. Même nettoyage que la thèse 1 (D-006) : 3 251 ventes du 01/10/2024 au 30/06/2026, dont 5 sans coordonnées, écartées.
 - **S2, GTFS du réseau TCL** : position de chaque arrêt et heure de chaque bus, pour les deux réseaux de la période.
 - **S5, indice des prix de l'INSEE** : pour exprimer les prix en euros de juin 2026.
-- **S6** n'est pas utilisé : les ventes de DVF sont déjà filtrées sur la commune `87085`.
+- **S6, contour de Limoges** : seulement pour la carte (contour, arrêts dans Limoges). Les ventes de DVF sont déjà filtrées sur la commune `87085`.
 
 ## 3. Visualisations envisagées et choix retenu
 
@@ -46,7 +46,9 @@ Pistes testées en maquette (prix simulés, pour ne pas voir le résultat avant 
 | Carte en hexagones (prix) qui bascule vers les arrêts (bus), dans le style de la thèse 3 | Même fond que la thèse 3, une seule carte | Ne sépare pas l'effet du centre ; beaucoup d'hexagones sans vente |
 | Tableau croisé : tiers de distance au centre × moitiés de desserte, prix médian dans chaque case | Sépare l'effet du centre, lecture ligne par ligne | Moins visuel qu'une carte |
 
-**Choix retenu :** à décider par Magueye, qui se charge des visualisations.
+**Choix retenu (T2-004) :** deux graphiques l'un sous l'autre.
+1. La carte en hexagones de 500 m (prix médian au m², un bouton par type de logement et un pour les deux), avec les arrêts en cercles (taille selon le nombre de bus) et les trois zones de distance en pointillés : elle montre où sont les prix et les bus.
+2. Le graphique des écarts : dans chaque zone, le prix médian de la moitié la mieux desservie face à l'autre moitié, avec leur marge. Il montre directement le critère de T2-003, sans phrase chiffrée.
 
 ## 4. Pronostic (verdict pressenti, confiance, ce qui ferait changer d'avis)
 
@@ -59,11 +61,25 @@ Rédigé avant tout calcul sur les ventes réelles : les maquettes n'utilisent q
 ## 5. Choix techniques (stack, librairies, justification)
 
 - **Préparation des données :** un script Python avec la bibliothèque standard seulement (`scripts/these-2/01_ventes_et_bus.py`). Il reprend le nettoyage de la thèse 1, le comptage des bus de la thèse 3 et la correction de l'inflation de la thèse 1, puis écrit une ligne par vente dans `data/processed/these-2-ventes-bus.csv`. Il n'affiche aucun prix médian : les résultats seront calculés après la revue.
-- **Visualisation :** D3.js, à préciser par Magueye.
+- **Arrêts de la carte et verdict :** `scripts/these-2/02_arrets_carte.py` écrit les 610 arrêts de Limoges du réseau du 18/11/2025 (`data/processed/these-2-arrets-carte.csv`) ; `scripts/these-2/03_verdict.py` applique le critère et écrit `data/processed/these-2-verdict.csv` (graine 2026 pour la marge, comme en thèse 1).
+- **Visualisation :** D3.js pour la carte (hexagones calculés sur une grille fixe en mètres, arrêts, zones, zoom, survol) et le graphique des écarts, dans le style des thèses 1 et 3.
 
 ## 6. Après exécution : pronostic vs résultats
 
-À compléter après la revue de la thèse.
+Prix médian au m² (euros de juin 2026) de la moitié des ventes la mieux desservie et de l'autre moitié, avec la marge à 95 %. Zones : trois groupes de même nombre de ventes selon la distance à l'Hôtel de Ville, calculés pour chaque type.
+
+| Type | Zone | Mieux desservie | Moins desservie | Écart net ? |
+|---|---|---|---|---|
+| Appartements | Près du centre (moins de 1 km) | 1 670 € (1 619 – 1 729) | 1 555 € (1 524 – 1 596) | Oui, plus cher |
+| Appartements | Entre les deux (1 à 1,7 km) | 1 585 € (1 516 – 1 661) | 1 496 € (1 454 – 1 540) | Non |
+| Appartements | Loin du centre (plus de 1,7 km) | 1 390 € (1 318 – 1 424) | 1 397 € (1 286 – 1 448) | Non |
+| Maisons | Près du centre (moins de 1,9 km) | 1 953 € (1 840 – 2 061) | 2 020 € (1 902 – 2 205) | Non |
+| Maisons | Entre les deux (1,9 à 3 km) | 1 894 € (1 815 – 1 969) | 1 853 € (1 755 – 1 921) | Non |
+| Maisons | Loin du centre (plus de 3 km) | 1 676 € (1 589 – 1 727) | 1 865 € (1 781 – 1 940) | Oui, moins cher |
+
+- **Pronostic :** nuancée, confiance faible.
+- **Ce qui s'est passé :** un seul écart net en faveur du bus (appartements près du centre) ; un écart net dans l'autre sens (maisons loin du centre) ; ailleurs, les marges se chevauchent.
+- **Verdict : nuancée.** Un logement bien desservi ne se vend pas plus cher partout : c'est vrai pour les appartements proches du centre, pas ailleurs, et loin du centre les maisons bien desservies se vendent même moins cher.
 
 ## Entrées
 
@@ -81,3 +97,13 @@ Rédigé avant tout calcul sur les ventes réelles : les maquettes n'utilisent q
 - **Décision :** trancher en comparant, dans chaque tiers de distance à l'Hôtel de Ville, le prix médian au m² des deux moitiés de desserte, avec la marge à 95 % de chaque médiane, maisons et appartements séparés (détail en section 1).
 - **Alternatives écartées :** comparer les deux moitiés sur toute la ville (les arrêts les mieux desservis sont au centre : on mesurerait l'effet du centre) ; un modèle de régression (difficile à expliquer sur le site) ; un écart minimal en % pour conclure (seuil arbitraire).
 - **Raison :** à distance égale du centre, une différence de prix ne vient plus de la position dans la ville ; la marge d'incertitude dit si l'écart dépasse le hasard des ventes, comme en thèse 1.
+
+### T2-004 — 2026-12-17 10:16 — Visualisation : carte des prix et graphique des écarts
+- **Décision :** une carte en hexagones de 500 m (prix médian au m²) avec les arrêts et les trois zones de distance, puis un graphique des écarts par zone (point = prix médian, trait = marge). Un arrêt reste un poteau, comme en thèse 3, même si un carrefour en compte plusieurs du même nom. Verdict rédigé sans chiffres : c'est le graphique qui les montre.
+- **Alternatives écartées :** celles de la section 3 ; un tableau chiffré dans le verdict (texte trop lourd) ; regrouper les poteaux d'un même arrêt (s'écarte de la thèse 3, T3-006).
+- **Raison :** la carte seule ne sépare pas l'effet du centre ; le graphique des écarts montre le critère de T2-003 tel quel.
+
+### T2-005 — 2026-12-17 10:16 — Départage des ventes ex aequo à la coupure des moitiés
+- **Décision :** quand plusieurs ventes d'une zone ont le même nombre de bus à la coupure entre les deux moitiés, les départager par leur identifiant DVF.
+- **Alternatives écartées :** couper au nombre de bus médian (moitiés de tailles inégales) ; tirer au sort (résultat qui change à chaque calcul).
+- **Raison :** l'identifiant n'a aucun lien avec le prix ni avec la desserte, et le calcul reste identique à chaque exécution.
