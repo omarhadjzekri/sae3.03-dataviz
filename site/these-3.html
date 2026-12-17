@@ -40,14 +40,14 @@
 
       <section aria-labelledby="t3-question">
         <h3 id="t3-question">La question</h3>
-        <p>Quand on va à un arrêt de bus, on espère qu'un bus passe souvent. Le réseau TCL est-il plus fréquent au cœur de Limoges que dans le reste de la commune&nbsp;? Aucun contour officiel du «&nbsp;centre-ville&nbsp;» n'existe dans les données publiques. On trace donc un cercle centré sur l'Hôtel de Ville (arrêt <em>Mairie</em>), dont on peut régler le rayon de 500&nbsp;m à 2&nbsp;500&nbsp;m (1&nbsp;000&nbsp;m par défaut), et on compare les arrêts à l'intérieur et à l'extérieur.</p>
+        <p>Quand on va à un arrêt de bus, on espère qu'un bus passe souvent. Le réseau de bus TCL (Transports en commun de Limoges) est-il plus fréquent au cœur de Limoges que dans le reste de la commune&nbsp;? Aucun contour officiel du «&nbsp;centre-ville&nbsp;» n'existe dans les données publiques. On trace donc un cercle centré sur l'Hôtel de Ville (arrêt <em>Mairie</em>), dont on peut régler le rayon de 500&nbsp;m à 2&nbsp;500&nbsp;m (1&nbsp;000&nbsp;m par défaut), et on compare les arrêts à l'intérieur et à l'extérieur.</p>
         <p><strong>Un arrêt</strong> est un poteau, d'un seul côté de la rue&nbsp;: l'aller et le retour sont deux arrêts, comptés chacun une fois. Pour chaque arrêt de Limoges, on compte les bus qui s'y arrêtent <strong>entre 7&nbsp;h et 19&nbsp;h</strong> un mardi ordinaire (le 24&nbsp;novembre 2026), toutes lignes confondues. On affiche ensuite le nombre moyen de bus par arrêt dans le cercle et en dehors.</p>
       </section>
 
       <section aria-labelledby="t3-sources">
         <h3 id="t3-sources">Les sources</h3>
         <ul>
-          <li><strong>Horaires GTFS du réseau TCL</strong> (Limoges Métropole) : version publiée le 20&nbsp;novembre 2026, pour connaître l'heure de chaque bus prévu à chaque arrêt.</li>
+          <li><strong>Horaires des bus du réseau TCL</strong> (format GTFS, Limoges Métropole) : version publiée le 20&nbsp;novembre 2026, pour connaître l'heure de chaque bus prévu à chaque arrêt.</li>
           <li><strong>Contour de la commune de Limoges</strong> (IGN, Admin-Express) : pour ne garder que les arrêts situés dans Limoges (code 87085, 79,75&nbsp;km²).</li>
         </ul>
         <p class="renvoi">Détails : <a href="https://github.com/omarhadjzekri/sae3.03-dataviz/blob/main/SOURCES.md">fiches sources</a> · <a href="https://github.com/omarhadjzekri/sae3.03-dataviz/blob/main/decisions/these-3.md">journal de la thèse 3</a></p>
@@ -94,7 +94,7 @@
           <p class="visuellement-cache" id="t3-lecture-barres" aria-live="polite"></p>
 
           <figcaption id="t3-description">
-            <span class="source">Sources : GTFS TCL du 20/11/2026 (transport.data.gouv.fr) ; contour IGN de Limoges (87085). Calculs de l'équipe.</span>
+            <span class="source">Sources : horaires TCL (GTFS) du 20/11/2026 (transport.data.gouv.fr) ; contour IGN de Limoges (87085). Calculs de l'équipe.</span>
             613&nbsp;arrêts actifs (chacun est un côté de rue) dans la commune de Limoges le mardi 24&nbsp;novembre 2026. La taille des cercles croît avec le nombre de bus entre 7&nbsp;h et 19&nbsp;h (rayon minimal de 2&nbsp;pixels pour que les arrêts peu desservis restent visibles). Les barres comparent la moyenne des arrêts du centre et celle des autres.
           </figcaption>
         </figure>
@@ -124,7 +124,7 @@
           </div>
           <div>
             <dt>Et les quartiers périphériques densément peuplés&nbsp;?</dt>
-            <dd>La thèse porte sur la fréquence des bus selon l'endroit, pas sur le nombre d'habitants desservis. On repère toutefois des pôles relais hors centre (La Bastide, St-Lazare, Le Cluzeau).</dd>
+            <dd>La thèse porte sur la fréquence des bus selon l'endroit, pas sur le nombre d'habitants desservis. On repère toutefois quelques arrêts très desservis hors du centre (La Bastide, St-Lazare, Le Cluzeau).</dd>
           </div>
           <div>
             <dt>Et les communes voisines de l'agglomération&nbsp;?</dt>

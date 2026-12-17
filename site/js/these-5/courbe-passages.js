@@ -194,7 +194,7 @@ export function creerCourbePassages({ zone, lecture, boutonExclus, donnees }) {
       return "Période scolaire";
     }
     const ecart = (jour.passages - moyenneScolaire) / moyenneScolaire;
-    return `${formatEcart(ecart)} vs moyenne scolaire`;
+    return `${formatEcart(ecart)} par rapport à la période scolaire`;
   }
 
   function ecrireLecture() {

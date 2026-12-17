@@ -40,16 +40,16 @@
 
       <section aria-labelledby="t5-question">
         <h3 id="t5-question">La question</h3>
-        <p>Le réseau TCL fait-il circuler beaucoup moins de bus pendant les vacances scolaires&nbsp;? On compte les passages de bus prévus chaque jour aux arrêts situés dans la commune de Limoges, du 1<sup>er</sup>&nbsp;septembre 2025 au 31&nbsp;août 2026 (l'année scolaire complète après la restructuration de septembre 2025). On compare uniquement les jours de semaine ordinaires, du lundi au vendredi, entre la période scolaire (174&nbsp;jours) et les 5&nbsp;grandes vacances (76&nbsp;jours). Les week-ends, les jours fériés et deux jours isolés (pont de l'Ascension du 15&nbsp;mai et pré-rentrée du 31&nbsp;août) sont écartés de la comparaison.</p>
+        <p>Le réseau de bus TCL (Transports en commun de Limoges) fait-il circuler beaucoup moins de bus pendant les vacances scolaires&nbsp;? On compte les passages de bus prévus chaque jour aux arrêts situés dans la commune de Limoges (un passage = un bus qui s'arrête à un arrêt), du 1<sup>er</sup>&nbsp;septembre 2025 au 31&nbsp;août 2026 (l'année scolaire complète qui suit la refonte du réseau de septembre 2025). On compare uniquement les jours de semaine ordinaires, du lundi au vendredi, entre la période scolaire (174&nbsp;jours) et les 5&nbsp;grandes vacances (76&nbsp;jours). Les week-ends, les jours fériés et deux jours isolés (pont de l'Ascension du 15&nbsp;mai et pré-rentrée du 31&nbsp;août) sont écartés de la comparaison.</p>
       </section>
 
       <section aria-labelledby="t5-sources">
         <h3 id="t5-sources">Les sources</h3>
         <ul>
-          <li><strong>Horaires GTFS du réseau TCL</strong> (Limoges Métropole) : 13&nbsp;versions archivées couvrant toute l'année 2025-2026.</li>
+          <li><strong>Horaires des bus du réseau TCL</strong> (format GTFS, Limoges Métropole) : 13&nbsp;versions archivées couvrant toute l'année 2025-2026.</li>
           <li><strong>Calendrier scolaire</strong> (Ministère de l'Éducation nationale) : dates officielles de la zone A (académie de Limoges).</li>
           <li><strong>Contour de la commune de Limoges</strong> (IGN, Admin-Express) : pour ne garder que les arrêts situés dans Limoges (code 87085).</li>
-          <li><strong>Rapports d'exploitation</strong> (STCLM) : pour situer la restructuration de septembre 2025 et les évolutions du réseau.</li>
+          <li><strong>Rapports annuels de l'exploitant du réseau</strong> (STCLM) : pour dater la refonte de septembre 2025 et les autres changements du réseau.</li>
         </ul>
         <p class="renvoi">Détails : <a href="https://github.com/omarhadjzekri/sae3.03-dataviz/blob/main/SOURCES.md">fiches sources</a> · <a href="https://github.com/omarhadjzekri/sae3.03-dataviz/blob/main/decisions/these-5.md">journal de la thèse 5</a></p>
       </section>
@@ -76,7 +76,7 @@
           <p class="visuellement-cache" id="t5-lecture-barres" aria-live="polite"></p>
 
           <figcaption id="t5-description">
-            <span class="source">Sources : GTFS TCL (transport.data.gouv.fr) ; calendrier scolaire zone A ; contour IGN de Limoges (87085). Calculs de l'équipe.</span>
+            <span class="source">Sources : horaires TCL (GTFS, transport.data.gouv.fr) ; calendrier scolaire zone A ; contour IGN de Limoges (87085). Calculs de l'équipe.</span>
             Passages prévus aux arrêts situés dans la commune de Limoges, du 1<sup>er</sup>&nbsp;septembre 2025 au 31&nbsp;août 2026. Par défaut, les 115&nbsp;jours exclus (104&nbsp;week-ends, 9&nbsp;jours fériés, 15&nbsp;mai et 31&nbsp;août) sont masqués sur la courbe et écartés des moyennes. Axes à partir de 0.
           </figcaption>
         </figure>
@@ -102,7 +102,7 @@
           </div>
           <div>
             <dt>Et la fréquentation réelle&nbsp;?</dt>
-            <dd>Le GTFS mesure l'offre prévue, pas les bus supprimés le jour même ni le nombre de voyageurs (non publié par période).</dd>
+            <dd>Les horaires publiés donnent les bus prévus, pas les bus supprimés le jour même ni le nombre de voyageurs (non publié par période).</dd>
           </div>
         </dl>
         <p>Le réseau évolue peu sur l'année étudiée : fin des lignes 14, 21 et 22 en octobre 2025, ajout de la ligne AERO en mars 2026. Deux jours isolés où calendrier scolaire et horaires TCL divergent ou ne forment pas de vacances (pont du 15&nbsp;mai et pré-rentrée du 31&nbsp;août) sont écartés des moyennes.</p>

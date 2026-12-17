@@ -26,7 +26,7 @@ export function dessinerTableauThese5(conteneur, moyennes) {
     cellule("th", "Période", { scope: "col" }),
     cellule("th", "Jours", { scope: "col" }),
     cellule("th", "Moyenne / jour", { scope: "col" }),
-    cellule("th", "Écart vs scolaire", { scope: "col" }),
+    cellule("th", "Écart avec la période scolaire", { scope: "col" }),
     cellule("th", "Min – Max", { scope: "col" })
   );
 
