@@ -40,16 +40,17 @@
 
       <section aria-labelledby="t2-question">
         <h3 id="t2-question">La question</h3>
-        <p>Habiter près d'un arrêt où le bus passe souvent, cela se paie-t-il au moment d'acheter&nbsp;? Pour chaque logement vendu, on cherche <strong>l'arrêt le plus proche</strong> et on compte les bus qui s'y arrêtent <strong>entre 7&nbsp;h et 19&nbsp;h</strong>. On ne fixe ni distance «&nbsp;proche&nbsp;», ni nombre de bus «&nbsp;fréquent&nbsp;»&nbsp;: on compare la moitié des ventes la mieux desservie à l'autre moitié.</p>
+        <p>Habiter près d'un arrêt où le bus passe souvent, cela se paie-t-il au moment d'acheter&nbsp;? Pour chaque logement vendu, on cherche <strong>l'arrêt le plus proche</strong> à vol d'oiseau et on compte les bus qui s'y arrêtent <strong>entre 7&nbsp;h et 19&nbsp;h</strong>. On ne fixe ni distance «&nbsp;proche&nbsp;», ni nombre de bus «&nbsp;fréquent&nbsp;»&nbsp;: on compare la moitié des ventes la mieux desservie à l'autre moitié.</p>
         <p><strong>Un arrêt</strong> est un poteau, d'un seul côté de la rue, comme en thèse&nbsp;3&nbsp;: un carrefour peut donc compter plusieurs arrêts du même nom, chacun avec ses propres bus.</p>
       </section>
 
       <section aria-labelledby="t2-sources">
         <h3 id="t2-sources">Les sources</h3>
         <ul>
-          <li><strong>Ventes de logements DVF</strong> (DGFiP)&nbsp;: 3&nbsp;246 ventes d'une maison ou d'un appartement à Limoges, du 1<sup>er</sup>&nbsp;octobre 2024 au 30&nbsp;juin 2026, avec leur position.</li>
-          <li><strong>Horaires GTFS du réseau TCL</strong>&nbsp;: le réseau en service à la date de chaque vente.</li>
-          <li><strong>Indice des prix de l'INSEE</strong>&nbsp;: tous les prix sont ramenés en euros de juin 2026.</li>
+          <li><strong>DVF, «&nbsp;Demandes de valeurs foncières&nbsp;»</strong> (DGFiP, Etalab)&nbsp;: 3&nbsp;246 ventes d'une maison ou d'un appartement à Limoges, du 1<sup>er</sup>&nbsp;octobre 2024 au 30&nbsp;juin 2026, avec leur position.</li>
+          <li><strong>Horaires des bus du réseau TCL</strong> (format GTFS, Limoges Métropole)&nbsp;: le réseau en service à la date de chaque vente.</li>
+          <li><strong>Indice des prix à la consommation</strong> (INSEE)&nbsp;: tous les prix sont ramenés en euros de juin 2026, comme en thèse&nbsp;1.</li>
+          <li><strong>Contour de la commune de Limoges</strong> (IGN, Admin-Express)&nbsp;: pour la carte.</li>
         </ul>
         <p class="renvoi">Détails : <a href="https://github.com/omarhadjzekri/sae3.03-dataviz/blob/main/SOURCES.md">fiches sources</a> · <a href="https://github.com/omarhadjzekri/sae3.03-dataviz/blob/main/decisions/these-2.md">journal de la thèse 2</a></p>
       </section>
@@ -91,9 +92,16 @@
 
           <figcaption>
             <span class="source">Sources : ventes DVF (DGFiP) ; horaires du réseau TCL (GTFS) ; indice des prix INSEE ; contour IGN. Calculs de l'équipe.</span>
-            Zones&nbsp;: trois groupes de même nombre de ventes, selon la distance à l'Hôtel de Ville.
+            Zones&nbsp;: trois groupes de même nombre de ventes, selon la distance à l'Hôtel de Ville. Les maisons étant plus loin du centre, leurs zones sont plus larges (près du centre&nbsp;: moins de 1&nbsp;km pour les appartements, moins de 1,9&nbsp;km pour les maisons). Point&nbsp;: prix médian au m², en euros de juin 2026.
           </figcaption>
         </figure>
+
+        <details class="depliant">
+          <summary>Voir les valeurs en tableau</summary>
+          <div class="tableau-defilant" id="t2-tableau">
+            <p>Le tableau s'affiche une fois les données chargées.</p>
+          </div>
+        </details>
       </section>
 
       <section aria-labelledby="t2-limites">

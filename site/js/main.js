@@ -16,6 +16,7 @@ import { dessinerTableauThese3 } from "./these-3/tableau.js";
 import { chargerDonneesThese2 } from "./these-2/donnees.js";
 import { creerCartePrix } from "./these-2/carte-prix.js";
 import { creerEcarts } from "./these-2/ecarts.js";
+import { dessinerTableauThese2 } from "./these-2/tableau.js";
 import { formatNombre } from "./commun/format.js";
 
 async function these1() {
@@ -159,6 +160,7 @@ async function these2() {
       }
     });
     const ecarts = creerEcarts({ zone: zoneEcarts, verdict: donnees.verdict });
+    dessinerTableauThese2(document.getElementById("t2-tableau"), donnees.verdict);
 
     // Boutons Appartements / Maisons / Maisons et appartements : la carte et les écarts suivent
     const boutons = { Appartement: "t2-appartements", Maison: "t2-maisons", Tous: "t2-tous" };
